@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width">
+  <title>Modèle de mod | InscryptionAPI</title>
+  <link rel="shortcut icon" href="../images/favicon.ico"><link rel="stylesheet" href="../styles/docfx.vendor.css"><link rel="stylesheet" href="../styles/docfx.css"><link rel="stylesheet" href="../styles/main.css">
+  <meta property="docfx:navrel" content="../toc.html"><meta property="docfx:tocrel" content="toc.html"><meta property="docfx:rel" content="../">
+</head>
+<body data-spy="scroll" data-target="#affix" data-offset="120"><div id="wrapper">
+  <header><nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation"><div class="container">
+    <div class="navbar-header"><button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar"><span class="sr-only">Afficher la navigation</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button><a class="navbar-brand" href="../index.html"><img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding API"></a></div>
+    <div class="collapse navbar-collapse" id="navbar"><form class="navbar-form navbar-right" role="search" id="search"><div class="form-group"><input type="text" class="form-control" id="search-query" placeholder="Rechercher" autocomplete="off"></div></form></div>
+  </div></nav></header>
+  <div class="container body-content"><div id="search-results"><div class="search-list">Résultats de recherche pour <span></span></div><div class="sr-items"><p><i class="glyphicon glyphicon-refresh index-loading"></i></p></div><ul id="pagination" data-first="Premier" data-prev="Précédent" data-next="Suivant" data-last="Dernier"></ul></div></div>
+  <div role="main" class="container body-content hide-when-search">
+    <div class="sidenav hide-when-search"><a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Afficher / masquer la table des matières</a><div class="sidetoggle collapse" id="sidetoggle"><div id="sidetoc"></div></div></div>
+    <div class="article row grid-right"><div class="col-md-10"><article class="content wrap" id="_content">
+      <h1>Exemple de mod : base à personnaliser</h1>
+      <p>Cette base réunit une carte, une capacité spéciale, une tribu pour les totems, un deck de départ, un nœud et un boss. Les comportements sont volontairement vides : ce n’est pas un mod complet prêt à jouer.</p>
+      <p>Créez un projet en suivant les <a href="../wiki/getting_started.html#modding-with-c">premiers pas</a>, puis placez ce code dans <code>Plugin.cs</code>. Remplacez le GUID et les noms avant de publier votre propre mod.</p>
+      <pre><code class="lang-csharp">using System.Collections;
+using BepInEx;
+using BepInEx.Logging;
+using DiskCardGame;
+using InscryptionAPI;
+using InscryptionAPI.Ascension;
+using InscryptionAPI.Card;
+using InscryptionAPI.Encounters;
+using InscryptionAPI.Nodes;
+using InscryptionAPI.Totems;
+using UnityEngine;
+
+namespace ExempleMod
+{
+    [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
+    [BepInDependency(InscryptionAPIPlugin.ModGUID)]
+    public class Plugin : BaseUnityPlugin
+    {
+        internal const string PluginGuid = "exemple.modele.inscryption";
+        private const string PluginName = "Modèle de mod";
+        private const string PluginVersion = "1.0.0";
+        internal static ManualLogSource Log { get; private set; }
+        internal static Opponent.Type BossId { get; private set; }
+
+        private void Awake()
+        {
+            Log = Logger;
+
+            // Une tribu personnalisée utilise le sommet de totem par défaut de l’API.
+            Tribe tribu = TribeManager.Add(PluginGuid, "TribuVierge", (Texture2D)null);
+
+            // La capacité spéciale est invisible et n’a encore aucun effet.
+            SpecialTriggeredAbility capacite = SpecialTriggeredAbilityManager.Add(
+                PluginGuid, "CapaciteVierge", typeof(CapaciteVierge)).Id;
+
+            CardInfo carte = CardManager.New(
+                PluginGuid, "CarteVierge", "Carte vierge", 0, 1, "À personnaliser.")
+                .SetDefaultPart1Card()
+                .AddTribes(tribu)
+                .AddSpecialAbilities(capacite);
+
+            // Icône provisoire : remplacez-la par votre propre illustration.
+            Texture2D iconeDeck = new Texture2D(35, 44);
+            Color[] pixels = new Color[35 * 44];
+            for (int i = 0; i &lt; pixels.Length; i++)
+                pixels[i] = Color.white;
+            iconeDeck.SetPixels(pixels);
+            iconeDeck.Apply();
+
+            StarterDeckManager.New(PluginGuid, "Deck vierge", iconeDeck,
+                new string[] { carte.name, carte.name, carte.name });
+
+            // None enregistre le nœud sans le générer automatiquement.
+            NewNodeManager.New&lt;NoeudVierge&gt;(
+                PluginGuid, "NoeudVierge", GenerationType.None);
+
+            string sequenceur = SpecialSequenceManager.Add(
+                PluginGuid, "SequenceurBossVierge", typeof(SequenceurBossVierge)).Id;
+            BossId = OpponentManager.Add(
+                PluginGuid, "BossVierge", sequenceur, typeof(BossVierge)).Id;
+
+            Log.LogInfo($"{PluginName} chargé.");
+        }
+
+        // À appeler après avoir chargé un prefab de sommet de totem valide.
+        internal static void EnregistrerTotem(Tribe tribu, GameObject prefab)
+        {
+            if (prefab == null)
+                throw new System.ArgumentNullException(nameof(prefab));
+
+            TotemManager.NewTopPiece&lt;CustomIconTotemTopPiece&gt;(
+                "TotemVierge", PluginGuid, tribu, prefab);
+        }
+    }
+
+    public class CapaciteVierge : SpecialCardBehaviour
+    {
+        public override bool RespondsToResolveOnBoard() =&gt; false;
+
+        public override IEnumerator OnResolveOnBoard()
+        {
+            // Ajoutez ici l’effet de votre capacité spéciale.
+            yield break;
+        }
+    }
+
+    public class NoeudVierge : CustomNodeSequencer
+    {
+        public override IEnumerator DoCustomSequence(CustomSpecialNodeData node)
+        {
+            // Ajoutez ici l’événement du nœud.
+            yield break;
+        }
+    }
+
+    public class SequenceurBossVierge : Part1BossBattleSequencer
+    {
+        public override Opponent.Type BossType =&gt; Plugin.BossId;
+        protected override StoryEvent DefeatedStoryEvent =&gt;
+            throw new System.NotImplementedException("Définissez l’événement de victoire du boss.");
+
+        // Ajoutez ici les séquences du combat.
+    }
+
+    public class BossVierge : Part1BossOpponent
+    {
+        protected override string DefeatedPlayerDialogue =&gt; string.Empty;
+
+        // Ajoutez ici le comportement de l’adversaire.
+    }
+}</code></pre>
+      <h2>À personnaliser</h2>
+      <ul>
+        <li><strong>Carte et capacité spéciale :</strong> ajoutez un portrait et vos effets ; la capacité ne se déclenche pas tant que sa méthode <code>RespondsToResolveOnBoard</code> renvoie <code>false</code>.</li>
+        <li><strong>Totem :</strong> la carte reçoit la tribu personnalisée. L’API peut utiliser son sommet de totem par défaut pour les tribus personnalisées, selon sa configuration. Pour votre propre sommet, chargez un prefab valide et appelez <code>EnregistrerTotem(tribu, prefab)</code> dans <code>Awake</code> ; ce modèle ne fournit pas de prefab. Pour afficher l’icône, le prefab doit contenir un enfant nommé <code>Icon</code> avec un <code>Renderer</code>.</li>
+        <li><strong>Deck :</strong> il contient trois fois la même carte et une icône temporaire ; remplacez-les par vos propres cartes et image.</li>
+        <li><strong>Nœud :</strong> <code>GenerationType.None</code> ne le place pas sur la carte. Avant de le rendre générable, implémentez sa séquence et fournissez une animation adaptée.</li>
+        <li><strong>Boss :</strong> l’adversaire et son séquenceur sont enregistrés, mais aucune rencontre ne les place dans une partie. Définissez notamment <code>DefeatedStoryEvent</code>, qui lève volontairement une exception, puis configurez le combat et son apparition avant de pouvoir l’affronter.</li>
+      </ul>
+      <p>Pour les détails, consultez les guides des <a href="../wiki/card_management.html">cartes</a>, <a href="../wiki/ability_management.html#special-triggered-abilities">capacités spéciales</a>, <a href="../wiki/totems.html">totems</a>, <a href="../wiki/map.html#adding-map-nodes">nœuds</a> et <a href="../wiki/opponent.html">boss</a>.</p>
+    </article></div></div>
+  </div>
+  <footer><div class="grad-bottom"></div><div class="footer"><div class="container"><a class="pull-right" href="#top">Retour en haut</a><span>InscryptionAPI</span>
+    <div class="toggle-mode pull-right hidden-sm hidden-xs"><span class="icon">☀</span> <label class="switch"><input type="checkbox" id="switch-style" aria-label="Activer le thème sombre"><span class="slider round"></span></label> <span class="icon">☾</span></div>
+    <div class="toggle-mode pull-right visible-sm visible-xs"><span class="icon">☀</span> <label class="switch"><input type="checkbox" id="switch-style-m" aria-label="Activer le thème sombre"><span class="slider round"></span></label> <span class="icon">☾</span></div>
+  </div></div><script src="../styles/toggle-theme.js"></script></footer>
+</div><script src="../styles/docfx.vendor.js"></script><script src="../styles/docfx.js"></script><script src="../styles/main.js"></script></body>
+</html>
