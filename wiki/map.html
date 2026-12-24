@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="fr">
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Cartes et rencontres personnalisées | InscryptionAPI</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Cartes et rencontres personnalisées | InscryptionAPI ">
+    <meta name="generator" content="docfx 2.59.0.0">
+    
+    <link rel="shortcut icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    <meta property="docfx:newtab" content="true">
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Afficher la navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding API">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Rechercher" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Résultats de recherche pour <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="Premier" data-prev="Précédent" data-next="Suivant" data-last="Dernier"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Afficher / masquer la table des matières</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h2 id="custom-maps-and-encounters">Cartes et rencontres personnalisées</h2>
+
+<hr>
+<p>Contrairement aux capacités, les rencontres sont représentées dans les données du jeu par une combinaison d’énumérations et de chaînes. Par exemple, les adversaires sont désignés par l’énumération Opponent.Type, tandis que les séquenceurs spéciaux et les règles d’IA particulières sont enregistrés sous forme de chaînes dans les données de chaque rencontre.</p>
+<p>Pour créer une rencontre personnalisée (par exemple, un combat de boss), vous devrez combiner des adversaires, des séquenceurs spéciaux et une IA.</p>
+<h3 id="encounter-turn-plans">Plans de tours des rencontres</h3>
+<p>Lorsque vous créez une rencontre, vous voudrez également définir un plan de jeu qui détermine quelles cartes sont jouées au cours du combat.</p>
+<p>L’API fournit plusieurs méthodes pour simplifier cette opération.</p>
+<p>Dans cet exemple, nous allons créer un plan de 14 tours avec la séquence de cartes suivante :
+Tour 1 — jouer 2 Bonehounds ; le jeu choisit leurs emplacements, que vous ne pouvez pas définir dans le plan de jeu.
+Tour 2 — ne rien jouer.
+Tour 3 — ne rien jouer.
+Tour 4 — jouer 1 Bonepile.
+Tour 5 — jouer 1 Bonepile, remplacé par un Bonehound à partir du niveau de difficulté 10.
+Tour 6 — ne rien jouer.
+Tour 7 — jouer 1 Bonepile.
+Répéter une fois les tours 1 à 7.</p>
+<pre><code class="lang-c#">using static InscryptionAPI.Encounters.EncounterManager;
+
+private void AddEncounters()
+{
+    CardBlueprint bonePile_rp = NewCardBlueprint(&quot;Bonepile&quot;).SetReplacement(&quot;Bonehound&quot;, 10);
+
+    List&lt;List&lt;CardBlueprint&gt;&gt; turnPlan = new()
+    {
+        CreateTurn(&quot;Bonehound&quot;, &quot;Bonehound&quot;),
+        CreateTurn(),
+        CreateTurn(),
+        CreateTurn(&quot;Bonepile&quot;),
+        CreateTurn(bonePile_rp),
+        CreateTurn(),
+        CreateTurn(&quot;Bonepile&quot;)
+    };
+
+    New(&quot;ExampleEncounter&quot;).AddTurns(turnPlan).DuplicateTurns(1);
+}
+</code></pre><p>Les méthodes suivantes sont fournies pour plus de commodité :</p>
+<ul>
+<li><strong>New:</strong> Crée une instance d’EncounterBlueprintData et l’ajoute à l’API (sans ajouter l’EBD à une région).</li>
+<li><strong>NewCardBlueprint:</strong> Crée un CardBlueprint.</li>
+<li><strong>CreateTurn:</strong> Crée une List&lt;CardBlueprint&gt; représentant un tour du plan de rencontre. Vous pouvez fournir des noms de cartes, des CardBlueprint ou rien pour créer un tour vide.</li>
+</ul>
+<p>Les extensions suivantes permettent de créer des plans de rencontre ; elles sont classées selon la classe concernée :</p>
+<ul>
+<li>EncounterBlueprintData<ul>
+<li><strong>SetDifficulty:</strong> Définit les niveaux de difficulté minimal et maximal auxquels la rencontre peut être utilisée.</li>
+<li><strong>AddDominantTribes:</strong> Utilisé lors des combats de totems pour déterminer les sommets de totem susceptibles d’être employés.</li>
+<li><strong>SetRegionSpecific:</strong> N’est pas utilisé par le jeu ; conservé à titre indicatif (sauf si vous souhaitez l’utiliser vous-même).</li>
+<li><strong>AddRandomReplacementCards:</strong> Lors de la création d’un modèle de carte, vous pouvez autoriser son remplacement aléatoire. Ce champ détermine les cartes susceptibles de la remplacer.</li>
+<li><strong>SetRedundantAbilities:</strong> Définit les capacités que Leshy ne peut pas choisir pour son totem lors des combats de totems.</li>
+<li><strong>SetUnlockedCardPrerequisites:</strong> Définit les cartes qui doivent être débloquées pour être utilisées dans cette rencontre.</li>
+<li><strong>AddTurnMods:</strong> Utilisé dans la partie 3 pour surcadencer les cartes jouées au-dessus de la difficulté indiquée, au tour spécifié.</li>
+<li><strong>AddTurn:</strong> Ajoute un tour au plan de jeu.</li>
+<li><strong>AddTurns:</strong> Ajoute des tours au plan de jeu.</li>
+<li><strong>DuplicateTurns:</strong> Répète le nombre de fois indiqué tous les tours déjà présents dans le plan.</li>
+<li><strong>SyncDifficulties:</strong> Définit les difficultés minimale et maximale de toutes les cartes du plan de jeu.</li>
+</ul>
+</li>
+<li>CardBlueprint<ul>
+<li><strong>SetDifficulty:</strong> Définit les niveaux de difficulté minimal et maximal auxquels cette carte peut être jouée.</li>
+<li><strong>SetReplacement:</strong> Définit la carte qui remplacera la carte de base à partir de la difficulté indiquée.</li>
+</ul>
+</li>
+<li>List<CardBlueprint><ul>
+<li><strong>SetTurnDifficulty:</strong> Définit les difficultés minimale et maximale de chaque carte de la liste.</li>
+<li><strong>DuplicateTurn:</strong> Répète la liste le nombre de fois indiqué. À utiliser avec EncounterBlueprintData.AddTurns().</li>
+</ul>
+</li>
+</ul>
+<h2 id="adding-map-nodes">Ajouter des nœuds de carte</h2>
+<hr>
+<p>L’ajout d’un nœud personnalisé à la carte peut nécessiter une logique de jeu complexe.
+Chaque nouveau nœud nécessite une classe « sequencer » qui contrôle l’événement déclenché lorsque vous entrez dans ce nœud de carte.
+Elle peut notamment créer des objets de jeu, les animer, modifier le deck du joueur et effectuer toute autre action associée au nœud.</p>
+<p>Votre classe de séquenceur doit implémenter l’interface <code>ICustomNodeSequencer</code> de l’API ; sinon, l’API risque de ne pas exécuter correctement l’événement.
+L’API fournit deux classes de séquenceur modèles pour simplifier la tâche : <code>CustomNodeSequencer</code> et <code>CustomCardChoiceNodeSequencer</code>.</p>
+<p>La première est une classe abstraite élémentaire qui implémente l’interface ci-dessus ainsi que toutes les autres interfaces de l’API liées aux nœuds.
+La seconde classe est destinée aux nœuds personnalisés de choix de cartes.</p>
+<p><strong>Il est vivement recommandé de décompiler les classes de séquenceur de nœuds du jeu pour comprendre leur fonctionnement.</strong></p>
+<p>En plus du séquenceur, vous devrez créer une animation pour afficher le nœud sur la carte.
+Elle se présente sous la forme d’un tableau de quatre textures exactement, chacune mesurant 49 × 49 pixels.
+Pour reproduire le léger tremblement des nœuds du jeu, ces textures doivent être similaires.</p>
+<p>Une fois ces éléments prêts, la dernière étape consiste à enregistrer votre nœud personnalisé auprès de l’API :</p>
+<pre><code class="lang-c#">Assembly asm = typeof(MyCustomSequencer).Assembly;
+
+NewNodeManager.New(
+    &quot;MyPluginGUID&quot;, &quot;MyCustomNode&quot;,
+    GenerationType.SpecialEvent, typeof(MyCustomSequencer),
+    new List&lt;Texture2D&gt; {
+        TextureHelper.GetImageAsTexture(&quot;animated_node_1.png&quot;, asm),
+        TextureHelper.GetImageAsTexture(&quot;animated_node_2.png&quot;, asm),
+        TextureHelper.GetImageAsTexture(&quot;animated_node_3.png&quot;, asm),
+        TextureHelper.GetImageAsTexture(&quot;animated_node_4.png&quot;, asm)
+    }
+);
+</code></pre><p>GenerationType est une énumération de type indicateurs qui précise à l’API où le nœud doit apparaître.
+Le type indicateurs permet de combiner plusieurs valeurs à l’aide de l’opérateur OU bit à bit (|).
+Par exemple, pour faire apparaître aléatoirement le nœud avant un combat tout en le plaçant obligatoirement juste avant le boss,
+vous pouvez utiliser cette combinaison :</p>
+<pre><code class="lang-c#">GenerationType.SpecialEvent | GenerationType.PreBoss
+</code></pre><p>Les valeurs de GenerationType sont les suivantes :</p>
+<ul>
+<li><strong>None:</strong> Ce nœud ne sera pas généré automatiquement sur la carte, mais pourra être ajouté manuellement (par exemple, si vous modifiez vous-même les cartes de la partie 3).</li>
+<li><strong>SpecialCardChoice:</strong> Ce nœud apparaîtra parmi les événements aléatoires qui surviennent juste après un combat.</li>
+<li><strong>SpecialEvent:</strong> Ce nœud apparaîtra parmi les événements aléatoires qui surviennent juste avant un combat.</li>
+<li><strong>RegionStart:</strong> Ce nœud apparaîtra obligatoirement au début de chaque carte, sauf si une condition préalable n’est pas remplie.</li>
+<li><strong>PreBoss:</strong> Ce nœud apparaîtra obligatoirement juste avant le boss de chaque carte, sauf si une condition préalable n’est pas remplie.</li>
+<li><strong>PostBoss:</strong> Ce nœud apparaîtra obligatoirement juste après le boss de chaque carte, sauf si une condition préalable n’est pas remplie.</li>
+</ul>
+<h3 id="conditional-nodes">Nœuds conditionnels</h3>
+<p>Les nœuds de carte peuvent appliquer une logique déterminant s’ils seront générés ou non.
+Pour cela, utilisez la <code>SelectionCondition</code> et, lors de l’enregistrement du nœud, vous pourrez lui fournir des SelectionConditions qui contrôlent sa génération.</p>
+<p>Il existe deux types de conditions : les prérequis et la génération forcée.
+Les prérequis empêchent la génération du nœud si une condition renvoie false ; la génération forcée le fait apparaître dès qu’une condition renvoie true.</p>
+<p>Le jeu fournit plusieurs SelectionConditions prédéfinies, mais vous pouvez également créer les vôtres.</p>
+<p>SelectionConditions de base :</p>
+<ul>
+<li><strong>CardsInDeckTraits:</strong> Vérifie si des cartes de votre deck possèdent le Trait indiqué ; peut servir de liste blanche ou noire.</li>
+<li><strong>EitherOr:</strong> Vérifie si l’une des SelectionConditions indiquées est satisfaite.</li>
+<li><strong>IsAscension:</strong> Vérifie si le joueur joue au mode Kaycee.</li>
+<li><strong>PastRunsCompleted:</strong> Vérifie si le nombre indiqué est supérieur ou égal au nombre de parties déjà terminées.</li>
+<li><strong>PreviousNodesContent:</strong> Vérifie si la liste des nœuds précédents contient le NodeType indiqué ; peut servir de liste blanche ou noire.</li>
+<li><strong>PreviousRowContent:</strong> Vérifie si la rangée précédente de nœuds contient le NodeType indiqué ; peut servir de liste blanche ou noire.</li>
+<li><strong>StoryEventCompleted:</strong> Vérifie si le StoryEvent indiqué a été terminé.</li>
+<li><strong>WithinGridYRange:</strong> Vérifie si l’emplacement actuel du nœud se trouve dans la plage indiquée.</li>
+</ul>
+<p>L’API ajoute également deux SelectionConditions personnalisées :</p>
+<ul>
+<li><strong>ChallengeIsActive:</strong> Vérifie si le Challenge indiqué est actif ; peut servir de liste blanche ou noire.</li>
+<li><strong>NumChallengesOfTypeActive:</strong> Compare le nombre indiqué au nombre de défis actifs du Type spécifié, selon la valeur de <code>greaterThanNumActive</code>.</li>
+</ul>
+<p>Voici un exemple de code :</p>
+<pre><code class="lang-c#">Assembly asm = typeof(MyCustomSequencer).Assembly;
+
+NewNodeManager.New(
+    &quot;MyPluginGUID&quot;, &quot;MyCustomNode&quot;,
+    GenerationType.SpecialEvent, typeof(MyCustomSequencer),
+    new List&lt;Texture2D&gt; {
+        TextureHelper.GetImageAsTexture(&quot;animated_node_1.png&quot;, asm),
+        TextureHelper.GetImageAsTexture(&quot;animated_node_2.png&quot;, asm),
+        TextureHelper.GetImageAsTexture(&quot;animated_node_3.png&quot;, asm),
+        TextureHelper.GetImageAsTexture(&quot;animated_node_4.png&quot;, asm)
+    },
+    new List&lt;NodeData.SelectionCondition&gt; {
+        new ChallengeIsActive(AscensionChallenge.BaseDifficulty, exclude: true) // empêche la génération s’il n’y a aucun défi BaseDifficulty actif.
+    },
+    new List&lt;NodeData.SelectionCondition&gt; {
+        new NumChallengesOfTypeActive(AscensionChallenge.BaseDifficulty, 2, greaterThanNumActive: false) // force la génération s’il y a au moins deux défis BaseDifficulty actifs.
+    }
+);
+</code></pre></article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+              </div>
+          
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+              <h5>Dans cet article</h5>
+              <div></div>
+              <!-- <p><a class="back-to-top" href="#top">Retour en haut</a><p> -->
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Retour en haut</a>
+            </span>
+            <div class="pull-left">
+              
+              <span>Généré par <strong>DocFX</strong></span>
+            </div>
+            <div class="toggle-mode pull-right visible-sm visible-xs">
+              <div class="icon">
+                <i aria-hidden="true">☀</i>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="switch-style-m">
+                <span class="slider round"></span>
+              </label>
+              <div class="icon">
+                <i aria-hidden="true">☾</i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

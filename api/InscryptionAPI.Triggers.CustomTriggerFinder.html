@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="fr">
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Classe CustomTriggerFinder | InscryptionAPI</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Classe CustomTriggerFinder | InscryptionAPI">
+    <meta name="generator" content="docfx 2.59.0.0">
+    
+    <link rel="shortcut icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    <meta property="docfx:newtab" content="true">
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Afficher la navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding API">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Rechercher" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Résultats de recherche pour <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="Premier" data-prev="Précédent" data-next="Suivant" data-last="Dernier"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Afficher / masquer la table des matières</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder">
+  
+  
+  <h1 id="InscryptionAPI_Triggers_CustomTriggerFinder" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder" class="text-break">Classe CustomTriggerFinder
+  </h1>
+  <div class="markdown level0 summary"><p>Trouver des récepteurs trigger personnalisés qui existent sur theZ board/in theZ handZ Toujours excludes facedowns par default, utilisateur <a class="xref" href="InscryptionAPI.Card.IActivateWhenFacedown.html">InscryptionAPI.Card.IActivateWhenFacedown</a> pour modifier cette valeur par défaut pour modifier cette valeur par défaut</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Héritage</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">CustomTriggerFinder</span></div>
+  </div>
+  <h6><strong>Espace de noms</strong>: <a class="xref" href="InscryptionAPI.Triggers.html">InscryptionAPI.Triggers</a></h6>
+  <h6><strong>Assembly</strong>: InscryptionAPI.dll</h6>
+  <h5 id="InscryptionAPI_Triggers_CustomTriggerFinder_syntax">Syntaxee</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class CustomTriggerFinder : object</code></pre>
+  </div>
+  <h3 id="methods">Méthodes</h3>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_Call_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Call*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_Call__1_CardTriggerHandler_Func___0_System_Boolean__Action___0__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Call``1(CardTriggerHandler,Func{``0,System.Boolean},Action{``0})">Boolean},Action{``0})</h4>
+  <div class="markdown level1 summary"><p>Calls tous les déclencheurs sur un gestionnaire de déclenchement de carte.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;TriggerReceiver&gt; Call&lt;T&gt;(this CardTriggerHandler self, Func&lt;T, bool&gt; respond, Action&lt;T&gt; call)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">CardTriggerHandler</span></td>
+        <td><span class="parametername">self</span></td>
+        <td><p>Le gestionnaire de détachement de carte à appel. Le gestionnaire de déclenchement de carte à appeler.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">System.Boolean</span>&gt;</td>
+        <td><span class="parametername">respond</span></td>
+        <td><p>Vérifiez la fonction qui doit retourner true pour qu'un déclencheur soit déclenché.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Action</span>&lt;T&gt;</td>
+        <td><span class="parametername">call</span></td>
+        <td><p>Fonction Call qui déclenche l'événement que vous voulez déclencher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">List</span>&lt;<span class="xref">TriggerReceiver</span>&gt;</td>
+        <td><p>La liste de tous les déclencheurs.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_Call_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Call*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_Call__1_PlayableCard_Func___0_System_Boolean__Action___0__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Call``1(PlayableCard,Func{``0,System.Boolean},Action{``0})">Boolean},Action{``0})</h4>
+  <div class="markdown level1 summary"><p>Call tous les déclencheurs sur une carte.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;TriggerReceiver&gt; Call&lt;T&gt;(this PlayableCard self, Func&lt;T, bool&gt; respond, Action&lt;T&gt; call)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">PlayableCard</span></td>
+        <td><span class="parametername">self</span></td>
+        <td><p>La carte à appeler. La carte à appeler.La carte à appeler.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">System.Boolean</span>&gt;</td>
+        <td><span class="parametername">respond</span></td>
+        <td><p>Vérifiez la fonction qui doit retourner true pour qu'un déclencheur soit déclenché.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Action</span>&lt;T&gt;</td>
+        <td><span class="parametername">call</span></td>
+        <td><p>Fonction Call qui déclenche l'événement que vous voulez déclencher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">List</span>&lt;<span class="xref">TriggerReceiver</span>&gt;</td>
+        <td><p>La liste de tous les déclencheurs.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CallAll_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CallAll*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_CallAll__1_System_Boolean_Func___0_System_Boolean__Action___0__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CallAll``1(System.Boolean,Func{``0,System.Boolean},Action{``0})">Boolean},Action{``0})</h4>
+  <div class="markdown level1 summary"><p>Calls déclenche toutes les cartes, à bord et en main.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;TriggerReceiver&gt; CallAll&lt;T&gt;(bool triggerFacedown, Func&lt;T, bool&gt; respond, Action&lt;T&gt; call)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td><span class="parametername">triggerFacedown</span></td>
+        <td><p>True si cela devrait également des cartes qui sont face vers le bas, faux sinon. True si cela devrait également appeler des cartes qui sont face vers le bas, faux sinon.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">System.Boolean</span>&gt;</td>
+        <td><span class="parametername">respond</span></td>
+        <td><p>Vérifiez la fonction qui doit retourner true pour qu'un déclencheur soit déclenché.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Action</span>&lt;T&gt;</td>
+        <td><span class="parametername">call</span></td>
+        <td><p>Fonction Call qui déclenche l'événement que vous voulez déclencher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">List</span>&lt;<span class="xref">TriggerReceiver</span>&gt;</td>
+        <td><p>La liste de tous les déclencheurs.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CallInHand_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CallInHand*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_CallInHand__1_Func___0_System_Boolean__Action___0__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CallInHand``1(Func{``0,System.Boolean},Action{``0})">Boolean},Action{``0})</h4>
+  <div class="markdown level1 summary"><p>Calls déclenche toutes les cartes en main.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;TriggerReceiver&gt; CallInHand&lt;T&gt;(Func&lt;T, bool&gt; respond, Action&lt;T&gt; call)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">System.Boolean</span>&gt;</td>
+        <td><span class="parametername">respond</span></td>
+        <td><p>Vérifiez la fonction qui doit retourner true pour qu'un déclencheur soit déclenché.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Action</span>&lt;T&gt;</td>
+        <td><span class="parametername">call</span></td>
+        <td><p>Fonction Call qui déclenche l'événement que vous voulez déclencher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">List</span>&lt;<span class="xref">TriggerReceiver</span>&gt;</td>
+        <td><p>La liste de tous les déclencheurs.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CallOnBoard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CallOnBoard*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_CallOnBoard__1_System_Boolean_Func___0_System_Boolean__Action___0__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CallOnBoard``1(System.Boolean,Func{``0,System.Boolean},Action{``0})">Boolean},Action{``0})</h4>
+  <div class="markdown level1 summary"><p>Calls déclenche toutes les cartes à bord.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;TriggerReceiver&gt; CallOnBoard&lt;T&gt;(bool triggerFacedown, Func&lt;T, bool&gt; respond, Action&lt;T&gt; call)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td><span class="parametername">triggerFacedown</span></td>
+        <td><p>True si cela devrait également des cartes qui sont face vers le bas, faux sinon. True si cela devrait également appeler des cartes qui sont face vers le bas, faux sinon.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">System.Boolean</span>&gt;</td>
+        <td><span class="parametername">respond</span></td>
+        <td><p>Vérifiez la fonction qui doit retourner true pour qu'un déclencheur soit déclenché.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Action</span>&lt;T&gt;</td>
+        <td><span class="parametername">call</span></td>
+        <td><p>Fonction Call qui déclenche l'événement que vous voulez déclencher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">List</span>&lt;<span class="xref">TriggerReceiver</span>&gt;</td>
+        <td><p>La liste de tous les déclencheurs.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectData_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectData*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectData__2_CardTriggerHandler_Func___0_System_Boolean__Func___0___1__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectData``2(CardTriggerHandler,Func{``0,System.Boolean},Func{``0,``1})">Boolean},Func{``0,``1})</h4>
+  <div class="markdown level1 summary"><p>Collecte les données de tous les déclencheurs sur un gestionnaire de déclencheur de carte.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;(TriggerReceiver, T2)&gt; CollectData&lt;T, T2&gt;(this CardTriggerHandler self, Func&lt;T, bool&gt; respond, Func&lt;T, T2&gt; collect)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">CardTriggerHandler</span></td>
+        <td><span class="parametername">self</span></td>
+        <td><p>Le gestionnaire de détachement à collecteur. Le gestionnaire de déclenchement à collecter.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">System.Boolean</span>&gt;</td>
+        <td><span class="parametername">respond</span></td>
+        <td><p>Vérifiez la fonction qui doit retourner true pour qu'un déclencheur soit déclenché.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, T2&gt;</td>
+        <td><span class="parametername">collect</span></td>
+        <td><p>Collecter la fonction qui renvoie les informations qui seront recueillies.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">List</span>&lt;<span class="xref">System.ValueTuple</span>&lt;<span class="xref">TriggerReceiver</span>, T2&gt;&gt;</td>
+        <td><p>La liste de toutes les informations recueillies. La liste de toutes les informations collectées.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="parametername">T2</span></td>
+        <td><p>Le type d'objet à collecter.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectData_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectData*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectData__2_PlayableCard_Func___0_System_Boolean__Func___0___1__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectData``2(PlayableCard,Func{``0,System.Boolean},Func{``0,``1})">Boolean},Func{``0,``1})</h4>
+  <div class="markdown level1 summary"><p>Recueille les données de tous les déclencheurs sur une carte.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;(TriggerReceiver, T2)&gt; CollectData&lt;T, T2&gt;(this PlayableCard self, Func&lt;T, bool&gt; respond, Func&lt;T, T2&gt; collect)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">PlayableCard</span></td>
+        <td><span class="parametername">self</span></td>
+        <td><p>La carte à collectionner. La carte à collecter.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">System.Boolean</span>&gt;</td>
+        <td><span class="parametername">respond</span></td>
+        <td><p>Vérifiez la fonction qui doit retourner true pour qu'un déclencheur soit déclenché.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, T2&gt;</td>
+        <td><span class="parametername">collect</span></td>
+        <td><p>Collecter la fonction qui renvoie les informations qui seront recueillies.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">List</span>&lt;<span class="xref">System.ValueTuple</span>&lt;<span class="xref">TriggerReceiver</span>, T2&gt;&gt;</td>
+        <td><p>La liste de toutes les informations recueillies. La liste de toutes les informations collectées.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="parametername">T2</span></td>
+        <td><p>Le type d'objet à collecter.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectDataAll_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectDataAll*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectDataAll__2_System_Boolean_Func___0_System_Boolean__Func___0___1__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectDataAll``2(System.Boolean,Func{``0,System.Boolean},Func{``0,``1})">Boolean},Func{``0,``1})</h4>
+  <div class="markdown level1 summary"><p>Recueille les données de toutes les cartes, à la fois en main et à bord.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;(TriggerReceiver, T2)&gt; CollectDataAll&lt;T, T2&gt;(bool collectFromFacedown, Func&lt;T, bool&gt; respond, Func&lt;T, T2&gt; collect)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td><span class="parametername">collectFromFacedown</span></td>
+        <td><p>True si cela doit également recevoir des cartes qui sont face vers le bas, faux sinon. True si cela devrait également recueillir à partir de cartes qui sont face vers le bas, faux sinon.True si cela devrait également recueillir des cartes qui sont face vers le bas, faux sinon.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">System.Boolean</span>&gt;</td>
+        <td><span class="parametername">respond</span></td>
+        <td><p>Vérifiez la fonction qui doit retourner true pour qu'un déclencheur soit déclenché.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, T2&gt;</td>
+        <td><span class="parametername">collect</span></td>
+        <td><p>Collecter la fonction qui renvoie les informations qui seront recueillies.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">List</span>&lt;<span class="xref">System.ValueTuple</span>&lt;<span class="xref">TriggerReceiver</span>, T2&gt;&gt;</td>
+        <td><p>La liste de toutes les informations recueillies. La liste de toutes les informations collectées.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="parametername">T2</span></td>
+        <td><p>Le type d'objet à collecter.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectDataInHand_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectDataInHand*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectDataInHand__2_Func___0_System_Boolean__Func___0___1__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectDataInHand``2(Func{``0,System.Boolean},Func{``0,``1})">Boolean},Func{``0,``1})</h4>
+  <div class="markdown level1 summary"><p>Recueille les données de toutes les cartes en main.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;(TriggerReceiver, T2)&gt; CollectDataInHand&lt;T, T2&gt;(Func&lt;T, bool&gt; respond, Func&lt;T, T2&gt; collect)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">System.Boolean</span>&gt;</td>
+        <td><span class="parametername">respond</span></td>
+        <td><p>Vérifiez la fonction qui doit retourner true pour qu'un déclencheur soit déclenché.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, T2&gt;</td>
+        <td><span class="parametername">collect</span></td>
+        <td><p>Collecter la fonction qui renvoie les informations qui seront recueillies.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">List</span>&lt;<span class="xref">System.ValueTuple</span>&lt;<span class="xref">TriggerReceiver</span>, T2&gt;&gt;</td>
+        <td><p>La liste de toutes les informations recueillies. La liste de toutes les informations collectées.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="parametername">T2</span></td>
+        <td><p>Le type d'objet à collecter.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectDataOnBoard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectDataOnBoard*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_CollectDataOnBoard__2_System_Boolean_Func___0_System_Boolean__Func___0___1__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CollectDataOnBoard``2(System.Boolean,Func{``0,System.Boolean},Func{``0,``1})">Boolean},Func{``0,``1})</h4>
+  <div class="markdown level1 summary"><p>Recueille les données de toutes les cartes à bord.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;(TriggerReceiver, T2)&gt; CollectDataOnBoard&lt;T, T2&gt;(bool collectFromFacedown, Func&lt;T, bool&gt; respond, Func&lt;T, T2&gt; collect)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td><span class="parametername">collectFromFacedown</span></td>
+        <td><p>True si cela doit également recevoir des cartes qui sont face vers le bas, faux sinon. True si cela devrait également recueillir à partir de cartes qui sont face vers le bas, faux sinon.True si cela devrait également recueillir des cartes qui sont face vers le bas, faux sinon.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">System.Boolean</span>&gt;</td>
+        <td><span class="parametername">respond</span></td>
+        <td><p>Vérifiez la fonction qui doit retourner true pour qu'un déclencheur soit déclenché.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, T2&gt;</td>
+        <td><span class="parametername">collect</span></td>
+        <td><p>Collecter la fonction qui renvoie les informations qui seront recueillies.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">List</span>&lt;<span class="xref">System.ValueTuple</span>&lt;<span class="xref">TriggerReceiver</span>, T2&gt;&gt;</td>
+        <td><p>La liste de toutes les informations recueillies. La liste de toutes les informations collectées.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="parametername">T2</span></td>
+        <td><p>Le type d'objet à collecter.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_CustomTriggerSequence_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CustomTriggerSequence*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_CustomTriggerSequence_TriggerReceiver_IEnumerator_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.CustomTriggerSequence(TriggerReceiver,IEnumerator)">CustomTriggerSequence</h4>
+  <div class="markdown level1 summary"><p>Même que la coroutine normale, mais aussi la taille de la pile, le nombre de déclencheurs de cette bataille et la destruction d'un récepteur après l'activation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerator CustomTriggerSequence(this TriggerReceiver receiver, IEnumerator triggerCoroutine)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">TriggerReceiver</span></td>
+        <td><span class="parametername">receiver</span></td>
+        <td><p>Le récepteur qui déclenche.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">IEnumerator</span></td>
+        <td><span class="parametername">triggerCoroutine</span></td>
+        <td><p>La coroutine de déclinchement appelée par ce récepteur. La coroutine de déclenchement appelée par ce récepteur.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IEnumerator</span></td>
+        <td><p>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindGlobalTriggers_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindGlobalTriggers*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_FindGlobalTriggers__1_PlayableCard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindGlobalTriggers``1(PlayableCard)">FindGlobalTriggers``1</h4>
+  <div class="markdown level1 summary"><p>Trouver tous les recievers de déclenchement, sur la planche et dans la mainTrouver tous les recievers de déclenchement, sur la planche et dans la main</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;T&gt; FindGlobalTriggers&lt;T&gt;(PlayableCard excluding = null)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">PlayableCard</span></td>
+        <td><span class="parametername">excluding</span></td>
+        <td><p>Carte à exclure de la recherche manuelle.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IEnumerable</span>&lt;T&gt;</td>
+        <td><p>Tous les récepteurs de déclinaison de type T.Tous les déclencheurs de type T.Tous les récepteurs de déclenchement de type T.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher Le type de déclencheur à rechercherLe type de déclencheur à rechercher</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindGlobalTriggers_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindGlobalTriggers*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_FindGlobalTriggers__1_System_Boolean_PlayableCard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindGlobalTriggers``1(System.Boolean,PlayableCard)">Boolean,PlayableCard)</h4>
+  <div class="markdown level1 summary"><p>Trouver tous les recievers de déclenchement, sur la planche et dans la mainTrouver tous les recievers de déclenchement, sur la planche et dans la main</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;T&gt; FindGlobalTriggers&lt;T&gt;(bool findFacedown, PlayableCard excluding = null)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td><span class="parametername">findFacedown</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">PlayableCard</span></td>
+        <td><span class="parametername">excluding</span></td>
+        <td><p>Carte à exclure de la recherche manuelle.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IEnumerable</span>&lt;T&gt;</td>
+        <td><p>Tous les récepteurs de déclinaison de type T.Tous les déclencheurs de type T.Tous les récepteurs de déclenchement de type T.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher Le type de déclencheur à rechercherLe type de déclencheur à rechercher</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersInHand_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersInHand*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersInHand__1" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersInHand``1">FindTriggersInHand``1</h4>
+  <div class="markdown level1 summary"><p>Trouver tous les recievers de déclenchement dans la mainTrouver tous les recievers de déclenchement dans la main</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;T&gt; FindTriggersInHand&lt;T&gt;()</code></pre>
+  </div>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IEnumerable</span>&lt;T&gt;</td>
+        <td><p>Tous les récepteurs de déploiement de type T dans la main. Tous les déclencheurs du type T dans la main.Tous les récepteurs de déclenchement de type T dans la main.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher Le type de déclencheur à rechercherLe type de déclencheur à rechercher</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersInHandExcluding_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersInHandExcluding*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersInHandExcluding__1_PlayableCard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersInHandExcluding``1(PlayableCard)">FindTriggersInHandExcluding``1</h4>
+  <div class="markdown level1 summary"><p>Trouver tous les recievers de déclenchement dans la mainTrouver tous les recievers de déclenchement dans la main</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;T&gt; FindTriggersInHandExcluding&lt;T&gt;(PlayableCard card)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">PlayableCard</span></td>
+        <td><span class="parametername">carte</span></td>
+        <td><p>Carte à exclure de la recherche.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IEnumerable</span>&lt;T&gt;</td>
+        <td><p>Tous les récepteurs de déploiement de type T dans la main. Tous les déclencheurs du type T dans la main.Tous les récepteurs de déclenchement de type T dans la main.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher Le type de déclencheur à rechercherLe type de déclencheur à rechercher</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersInQueue_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersInQueue*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersInQueue__1" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersInQueue``1">FindTriggersInQueue``1</h4>
+  <div class="markdown level1 summary"><p>Trouver tous les recievers de déclenchement sur une carte dans la file d'attente de l'adversaireTrouver tous les recievers de déclenchement sur une carte dans la file d'attente de l'adversaire</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;T&gt; FindTriggersInQueue&lt;T&gt;()</code></pre>
+  </div>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IEnumerable</span>&lt;T&gt;</td>
+        <td><p>Tous les récepteurs de déploiement de type T dans la file d'attente de l'adversaire. Tous les déclencheurs de type T dans la file d'attente de l'adversaire.Tous les récepteurs de déclenchement de type T dans la file d'attente de l'adversaire.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de reconnaissance à rechercher Le type de reconnaissance à rechercherLe type de reconnaissance à rechercher</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnBoard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnBoard*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnBoard__1" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnBoard``1">FindTriggersOnBoard``1</h4>
+  <div class="markdown level1 summary"><p>Trouver tous les recievers de déclenchement dans la mainTrouver tous les recievers de déclenchement dans la main</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;T&gt; FindTriggersOnBoard&lt;T&gt;()</code></pre>
+  </div>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IEnumerable</span>&lt;T&gt;</td>
+        <td><p>Tous les récepteurs de déploiement de type T dans la main. Tous les déclencheurs du type T dans la main.Tous les récepteurs de déclenchement de type T dans la main.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher Le type de déclencheur à rechercherLe type de déclencheur à rechercher</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnBoard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnBoard*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnBoard__1_System_Boolean_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnBoard``1(System.Boolean)">Boolean)</h4>
+  <div class="markdown level1 summary"><p>Trouver tous les recievers de déclenchement dans la mainTrouver tous les recievers de déclenchement dans la main</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;T&gt; FindTriggersOnBoard&lt;T&gt;(bool findFacedown)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td><span class="parametername">findFacedown</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IEnumerable</span>&lt;T&gt;</td>
+        <td><p>Tous les récepteurs de déploiement de type T dans la main. Tous les déclencheurs du type T dans la main.Tous les récepteurs de déclenchement de type T dans la main.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher Le type de déclencheur à rechercherLe type de déclencheur à rechercher</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnCard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnCard*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnCard__1_CardTriggerHandler_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnCard``1(CardTriggerHandler)">FindTriggersOnCard``1</h4>
+  <div class="markdown level1 summary"><p>Recherche tous les recievers de déclenchement sur une carteRecherche tous les recievers de déclenchement sur une carte</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;T&gt; FindTriggersOnCard&lt;T&gt;(this CardTriggerHandler card)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">CardTriggerHandler</span></td>
+        <td><span class="parametername">carte</span></td>
+        <td><p>La carte à chercher. La carte à rechercher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IEnumerable</span>&lt;T&gt;</td>
+        <td><p>Tous les récepteurs de déclinnement de type T sur la carte. Tous les déclencheurs de type T sur la carte.Tous les récepteurs de déclenchement de type T sur la carte.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de reconnaissance à rechercher Le type de reconnaissance à rechercherLe type de reconnaissance à rechercher</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnCard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnCard*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_FindTriggersOnCard__1_PlayableCard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.FindTriggersOnCard``1(PlayableCard)">FindTriggersOnCard``1</h4>
+  <div class="markdown level1 summary"><p>Recherche tous les recievers de déclenchement sur une carteRecherche tous les recievers de déclenchement sur une carte</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;T&gt; FindTriggersOnCard&lt;T&gt;(this PlayableCard card)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">PlayableCard</span></td>
+        <td><span class="parametername">carte</span></td>
+        <td><p>La carte à chercher. La carte à rechercher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IEnumerable</span>&lt;T&gt;</td>
+        <td><p>Tous les récepteurs de déclinnement de type T sur la carte. Tous les déclencheurs de type T sur la carte.Tous les récepteurs de déclenchement de type T sur la carte.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de reconnaissance à rechercher Le type de reconnaissance à rechercherLe type de reconnaissance à rechercher</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_Trigger_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Trigger*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_Trigger__1_CardTriggerHandler_Func___0_System_Boolean__Func___0_IEnumerator__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Trigger``1(CardTriggerHandler,Func{``0,System.Boolean},Func{``0,IEnumerator})">Boolean},Func{``0,IEnumerator})</h4>
+  <div class="markdown level1 summary"><p>Trigger les déclencheurs de type T sur un gestionnaire de déclenchement de carte. Triggers les déclencheurs de type T sur un gestionnaire de déclenchement de carte.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerator Trigger&lt;T&gt;(this CardTriggerHandler handler, Func&lt;T, bool&gt; respond, Func&lt;T, IEnumerator&gt; trigger)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">CardTriggerHandler</span></td>
+        <td><span class="parametername">handler</span></td>
+        <td><p>Le gestionnaire du declencheur de carte pour rechercher les declencheurs. Le gestionnaire du déclencheur de carte pour rechercher les déclencheurs.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">System.Boolean</span>&gt;</td>
+        <td><span class="parametername">respond</span></td>
+        <td><p>Vérifiez la fonction qui doit retourner true pour qu'un déclencheur soit déclenché.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">IEnumerator</span>&gt;</td>
+        <td><span class="parametername">trigger</span></td>
+        <td><p>Fonction Trigger qui déclenche la coroutine pour le déclencheur.Fonction Trigger qui déclenche la coroutine pour le déclencheur.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IEnumerator</span></td>
+        <td><p>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_Trigger_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Trigger*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_Trigger__1_PlayableCard_Func___0_System_Boolean__Func___0_IEnumerator__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.Trigger``1(PlayableCard,Func{``0,System.Boolean},Func{``0,IEnumerator})">Boolean},Func{``0,IEnumerator})</h4>
+  <div class="markdown level1 summary"><p>Trigger les déclencheurs de type T sur une carte.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerator Trigger&lt;T&gt;(this PlayableCard card, Func&lt;T, bool&gt; respond, Func&lt;T, IEnumerator&gt; trigger)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">PlayableCard</span></td>
+        <td><span class="parametername">carte</span></td>
+        <td><p>Le gestionnaire du declencheur de carte pour rechercher les declencheurs. Le gestionnaire du déclencheur de carte pour rechercher les déclencheurs.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">System.Boolean</span>&gt;</td>
+        <td><span class="parametername">respond</span></td>
+        <td><p>Vérifiez la fonction qui doit retourner true pour qu'un déclencheur soit déclenché.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">IEnumerator</span>&gt;</td>
+        <td><span class="parametername">trigger</span></td>
+        <td><p>Fonction Trigger qui déclenche la coroutine pour le déclencheur.Fonction Trigger qui déclenche la coroutine pour le déclencheur.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IEnumerator</span></td>
+        <td><p>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_TriggerAll_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.TriggerAll*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_TriggerAll__1_System_Boolean_Func___0_System_Boolean__Func___0_IEnumerator__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.TriggerAll``1(System.Boolean,Func{``0,System.Boolean},Func{``0,IEnumerator})">Boolean},Func{``0,IEnumerator})</h4>
+  <div class="markdown level1 summary"><p>Trigger les déclencheurs de type T sur toutes les cartes, à la fois en main et à bord.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerator TriggerAll&lt;T&gt;(bool triggerFacedown, Func&lt;T, bool&gt; respond, Func&lt;T, IEnumerator&gt; trigger)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td><span class="parametername">triggerFacedown</span></td>
+        <td><p>True si cela devrait également des cartes qui sont face vers le bas, faux sinon. True si cela devrait également déclencher des cartes qui sont face vers le bas, faux sinon.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">System.Boolean</span>&gt;</td>
+        <td><span class="parametername">respond</span></td>
+        <td><p>Vérifiez la fonction qui doit retourner true pour qu'un déclencheur soit déclenché.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">IEnumerator</span>&gt;</td>
+        <td><span class="parametername">trigger</span></td>
+        <td><p>Fonction Trigger qui déclenche la coroutine pour le déclencheur.Fonction Trigger qui déclenche la coroutine pour le déclencheur.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IEnumerator</span></td>
+        <td><p>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_TriggerInHand_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.TriggerInHand*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_TriggerInHand__1_Func___0_System_Boolean__Func___0_IEnumerator__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.TriggerInHand``1(Func{``0,System.Boolean},Func{``0,IEnumerator})">Boolean},Func{``0,IEnumerator})</h4>
+  <div class="markdown level1 summary"><p>Trigger les déclencheurs de type T sur toutes les cartes en main.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerator TriggerInHand&lt;T&gt;(Func&lt;T, bool&gt; respond, Func&lt;T, IEnumerator&gt; trigger)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">System.Boolean</span>&gt;</td>
+        <td><span class="parametername">respond</span></td>
+        <td><p>Vérifiez la fonction qui doit retourner true pour qu'un déclencheur soit déclenché.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">IEnumerator</span>&gt;</td>
+        <td><span class="parametername">trigger</span></td>
+        <td><p>Fonction Trigger qui déclenche la coroutine pour le déclencheur.Fonction Trigger qui déclenche la coroutine pour le déclencheur.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IEnumerator</span></td>
+        <td><p>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_CustomTriggerFinder_TriggerOnBoard_" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.TriggerOnBoard*"></a>
+  <h4   id="InscryptionAPI_Triggers_CustomTriggerFinder_TriggerOnBoard__1_System_Boolean_Func___0_System_Boolean__Func___0_IEnumerator__" data-uid="InscryptionAPI.Triggers.CustomTriggerFinder.TriggerOnBoard``1(System.Boolean,Func{``0,System.Boolean},Func{``0,IEnumerator})">Boolean},Func{``0,IEnumerator})</h4>
+  <div class="markdown level1 summary"><p>Trigger les déclencheurs de type T sur toutes les cartes à bord.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerator TriggerOnBoard&lt;T&gt;(bool triggerFacedown, Func&lt;T, bool&gt; respond, Func&lt;T, IEnumerator&gt; trigger)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td><span class="parametername">triggerFacedown</span></td>
+        <td><p>True si cela devrait également des cartes qui sont face vers le bas, faux sinon. True si cela devrait également déclencher des cartes qui sont face vers le bas, faux sinon.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">System.Boolean</span>&gt;</td>
+        <td><span class="parametername">respond</span></td>
+        <td><p>Vérifiez la fonction qui doit retourner true pour qu'un déclencheur soit déclenché.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Func</span>&lt;T, <span class="xref">IEnumerator</span>&gt;</td>
+        <td><span class="parametername">trigger</span></td>
+        <td><p>Fonction Trigger qui déclenche la coroutine pour le déclencheur.Fonction Trigger qui déclenche la coroutine pour le déclencheur.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IEnumerator</span></td>
+        <td><p>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParamètres">Paramètres de type</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td><p>Le type de déclencheur à rechercher.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+              </div>
+          
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+              <h5>Dans cet article</h5>
+              <div></div>
+              <!-- <p><a class="back-to-top" href="#top">Retour en haut</a><p> -->
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Retour en haut</a>
+            </span>
+            <div class="pull-left">
+              
+              <span>Généré par <strong>DocFX</strong></span>
+            </div>
+            <div class="toggle-mode pull-right visible-sm visible-xs">
+              <div class="icon">
+                <i aria-hidden="true">☀</i>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="switch-style-m">
+                <span class="slider round"></span>
+              </label>
+              <div class="icon">
+                <i aria-hidden="true">☾</i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,3627 @@
+{
+  "homepages": [],
+  "source_base_path": "/home/runner/work/InscryptionAPI/InscryptionAPI/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      },
+      "is_incremental": false
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "../LICENSE",
+      "output": {
+        "resource": {
+          "relative_path": "LICENSE"
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "README.md",
+      "output": {
+        "resource": {
+          "relative_path": "README.md"
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.AscensionChallengePaginator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.AscensionChallengePaginator.html",
+          "hash": "B4Tm9Ir2vq9amvR8xqAmcxNKZWqFw6ezE8vvDjTwnws="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.AscensionChallengePaginatorSetupifier.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.AscensionChallengePaginatorSetupifier.html",
+          "hash": "B6WTC8icQARo+ajMi4iXBepChBC9rX3t379g85/vsLQ="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.AscensionRunSetupScreenBase.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.AscensionRunSetupScreenBase.html",
+          "hash": "Iu+wbf3y5nyq9x0F6iJ4r3yRoZoJm+veX+HLrr2sqEc="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.AscensionScreenManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.AscensionScreenManager.html",
+          "hash": "TR6PXMxd+ua1BPDwMV0N4OF3c2sXkTZ0Bv6cif30k64="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.AscensionScreenSort.Direction.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.AscensionScreenSort.Direction.html",
+          "hash": "vzGenJsMjUEOESxMd+KaM51cMoD1FjYHJs7SzQTgaYU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.AscensionScreenSort.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.AscensionScreenSort.html",
+          "hash": "ugf0rHPNwzjF4s5XSLooToalg3FeCIc1Wj6MTnuBpXs="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.ChallengeBehaviour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.ChallengeBehaviour.html",
+          "hash": "rSWdWvAON6NqfYZrioMIwN+uTFFDIPXXHMq9AUPe9pk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.ChallengeDisplayerPlus.PrefixedString.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.ChallengeDisplayerPlus.PrefixedString.html",
+          "hash": "Ws04H0sIS2CfXNE8rOusShxULrGEB1SqWvbixnd5vq8="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.ChallengeDisplayerPlus.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.ChallengeDisplayerPlus.html",
+          "hash": "ZptF7PpCRJHScnwOnY2yjcOJzZZoaJYm0b08mGiCMTw="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.ChallengeManager.FullChallenge.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.ChallengeManager.FullChallenge.html",
+          "hash": "fqvsdt/dhUk57VyI2IrAfdmMMFKca6F6396NzWrbXMU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.ChallengeManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.ChallengeManager.html",
+          "hash": "6LrW3Qd0sZUSDDm2+W/SsgwX6yT8Z3mydTNpKaoCdKc="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.StarterDeckExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.StarterDeckExtensions.html",
+          "hash": "qcl67KL/gUdsAB3CX7OEkmBRl/Sgdph6QDOH2X3Nl6I="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.StarterDeckManager.FullStarterDeck.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.StarterDeckManager.FullStarterDeck.html",
+          "hash": "kJVWB7Sq2kO60PFHYtaTK6u0O86qjc0RVdlFsMy7u84="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.StarterDeckManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.StarterDeckManager.html",
+          "hash": "f6golS1wvFlzRS2n/e2zO2/DyU3uQg/xBA0s+ZwpWtk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.StarterDeckPaginator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.StarterDeckPaginator.html",
+          "hash": "XfIFHM2icUw+RXp+YPlDcyDnIWkM8r/OsMdwq0XlriU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Ascension.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Ascension.html",
+          "hash": "dW65DvJBO7KRCzQsEFLxMvc8taRZmsVvusccF0cGP+4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Boons.BoonBehaviour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Boons.BoonBehaviour.html",
+          "hash": "KSYFV9+zHkwH8xdV8PpnPfN7w6yEigcgIsjYJIGbdIU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Boons.BoonManager.FullBoon.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Boons.BoonManager.FullBoon.html",
+          "hash": "/4h3RRcoA2MypsPgOsibYutxjFy5ONf1Sqef6Q2ck78="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Boons.BoonManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Boons.BoonManager.html",
+          "hash": "AnkJ1JHF1jVPpKJD0FJK6/h/EdRNYiYXQY6RatSX/K8="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Boons.DeckInfoExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Boons.DeckInfoExtensions.html",
+          "hash": "ZyYW9fghJpbiTiDgLrOpvrXMtZV/1ZQM9PgP/STMjTQ="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Boons.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Boons.html",
+          "hash": "d1IhhQE7neL8K1N3AEUEpch2v71uG0N3pUmJUod/gpM="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.APIDeathShield.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.APIDeathShield.html",
+          "hash": "Rta/GDjPL3pCliMzfP2CiV7HYsWZh/+NNaZMT/RaXrY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.AbilityExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.AbilityExtensions.html",
+          "hash": "YWa2+NcPE/R3vm/kLVN1h/YjZJ9ZEn4eznx++EyXMgw="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "log_codes": [
+        "InvalidFileLink"
+      ],
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.AbilityManager.FullAbility.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.AbilityManager.FullAbility.html",
+          "hash": "k2OwRWNp95kQtj0QVbj21i08w3uFrlTkZgGxY9L2/qI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "log_codes": [
+        "UidNotFound"
+      ],
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.AbilityManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.AbilityManager.html",
+          "hash": "RA4SJcMYF6G9WkaM1xhS3m85umf+KLmZiJnLxyvtSFw="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "log_codes": [
+        "InvalidFileLink"
+      ],
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.ActivatedDamageShieldBehaviour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.ActivatedDamageShieldBehaviour.html",
+          "hash": "A2tCs5/x+3Cs0NnqBSWHgGtd9fMKPbLjoAi4ze6SkRY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.CardAppearanceBehaviourManager.FullCardAppearanceBehaviour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.CardAppearanceBehaviourManager.FullCardAppearanceBehaviour.html",
+          "hash": "rVTpahapyXjL5qXZhUW6tf7fwOU/wsEOSUTuU97cB8Q="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.CardAppearanceBehaviourManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.CardAppearanceBehaviourManager.html",
+          "hash": "jXYUtXE8mmjFtxcLFl4/ZciipzhVB1HFjMqNgR8S2Ts="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.CardExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.CardExtensions.html",
+          "hash": "/w7nL54eWVZ14ScenRqKxfOUk/jERORUuQ/FWw4bheE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.CardManager.CardAltPortraits.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.CardManager.CardAltPortraits.html",
+          "hash": "p08lhH5QRRrCc0jQtw16K85z9rl5MLWsF+5xV361z9g="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.CardManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.CardManager.html",
+          "hash": "Vi/xa2Di48eDHKXjJ/p7uzGnsf8vx5JPG++JOOdmzUk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.CardModificationInfoExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.CardModificationInfoExtensions.html",
+          "hash": "NKcJEgA2lp0ANrfYOLJUCq283jANwalCOaH/dDyGfB4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.CardModificationInfoManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.CardModificationInfoManager.html",
+          "hash": "XIYWVJ0tk++3Wzt7zsAMHu2Nr66+WE3eRQSeu79+fkA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.CostProperties.CostProperties.RefreshCostMonoBehaviour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.CostProperties.CostProperties.RefreshCostMonoBehaviour.html",
+          "hash": "+1jQkKXrERpVcR7unKG2UH+i2wKSJyG0E5pJBO2jTBw="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.CostProperties.CostProperties.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.CostProperties.CostProperties.html",
+          "hash": "yRQmVzXAP8mwvt5v5X/ndhOEIuKas6BN4RnJIuIuHJU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.CostProperties.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.CostProperties.html",
+          "hash": "cFh7QrPbXn25hITIi0XHg55mSP0crqSBT5MBQFK/V+A="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.DamageShieldBehaviour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.DamageShieldBehaviour.html",
+          "hash": "mT7kweCBE+vSdzjJ8bBJT1f3qwr0fRi0tKaF7XEX60k="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.DeathCardManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.DeathCardManager.html",
+          "hash": "oAQqNSrhEY6emKDtLe7eOweN3EoHnJurp9XyTMVb28A="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.ExtendedAbilityBehaviour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.ExtendedAbilityBehaviour.html",
+          "hash": "nkSNrv2Krqrr9g7OriKRRuo6qBVGiU82M7iNmRM1XE4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.ExtendedActivatedAbilityBehaviour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.ExtendedActivatedAbilityBehaviour.html",
+          "hash": "s+wKb2oM4fIIYJZ+luzuno3RS7ZWt7Kwk0v+KzbXlF4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.IActivateWhenFacedown.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.IActivateWhenFacedown.html",
+          "hash": "wWOTLdHxabmj/7AhJUHo0//rmxLokPe04mztEhNnavA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.OpponentGemsManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.OpponentGemsManager.html",
+          "hash": "lQbubtFHXIOdPwHuaFRbej3zxskKD1jxEkB45OdAN5g="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.ShieldManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.ShieldManager.html",
+          "hash": "ZvrKeE4Us7bsUtMgsds6OryEWf2YkkrsF8fHzZ7CIh4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.SpecialTriggeredAbilityManager.FullSpecialTriggeredAbility.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.SpecialTriggeredAbilityManager.FullSpecialTriggeredAbility.html",
+          "hash": "a0aOIhbDH4Kat3tM0hdt9BTDbM3uNO7UzczifFC1hZc="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.SpecialTriggeredAbilityManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.SpecialTriggeredAbilityManager.html",
+          "hash": "QLNT27AJRiQH9O2H/QNyyPqCg4fxlSJQ4iy6GBjNu7w="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.StatIconManager.FullStatIcon.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.StatIconManager.FullStatIcon.html",
+          "hash": "f+OZj6rUsELnRPOtBfWLiAB3fOFvvNQMNJVZi67jh3I="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.StatIconManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.StatIconManager.html",
+          "hash": "KZMH35HdaBkcSxMEnY9iwFbC4LViCyfl0cifWUtUHEs="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.TribeManager.TribeInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.TribeManager.TribeInfo.html",
+          "hash": "KeC1zXTXk0MUXVFvQlk3i98kQtJO3BlCYr/8MqxkpqY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.TribeManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.TribeManager.html",
+          "hash": "bXxFkIVbqnAG4G2CBYC2ZRekutt8E4k85hvOKs/2o2w="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Card.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Card.html",
+          "hash": "oNP9mc0yzgfSoPYKCOyPqykbF1EP223dF4WABhbin0k="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.CardCosts.CardCostManager.FullCardCost.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.CardCosts.CardCostManager.FullCardCost.html",
+          "hash": "eQG0fUYGMAalwurnsUcD0PpbZz6ob9uuPTkX1436OS4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.CardCosts.CardCostManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.CardCosts.CardCostManager.html",
+          "hash": "PC6oVTY1YiY16gYAB7W8bolOvTw4W6ezlZVPuDezBAo="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.CardCosts.CustomCardCost.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.CardCosts.CustomCardCost.html",
+          "hash": "TKAO6w22RTwQ0g0EegKOAE9lqlU+GBoqZwf1fwH7qyc="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.CardCosts.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.CardCosts.html",
+          "hash": "G9DUTTF2/048Puimxjoo6qirqlyE1PuIG9LtdbuWOhg="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Dialogue.CustomLine.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Dialogue.CustomLine.html",
+          "hash": "BNqzjT5645lGrk/xhk/+hGYUWimf5pE+3bLOP0HecVY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Dialogue.DialogueManager.Dialogue.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Dialogue.DialogueManager.Dialogue.html",
+          "hash": "22MYg1b5Tf2uoOUKBtwNQeT70eoWc8xSMBUHDePe96E="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Dialogue.DialogueManager.DialogueColor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Dialogue.DialogueManager.DialogueColor.html",
+          "hash": "+JDaDTNhnY+uegSJ90P5yHUTASkcvAeOr6BCYqzyMOE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Dialogue.DialogueManager.DialogueDataUtil_ReadDialogueData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Dialogue.DialogueManager.DialogueDataUtil_ReadDialogueData.html",
+          "hash": "PQGewZ9/VykUF+ZwwIy8kS5XW5jYKt1gJN/KvCAYVI8="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Dialogue.DialogueManager.DialogueParser_GetColorFromCode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Dialogue.DialogueManager.DialogueParser_GetColorFromCode.html",
+          "hash": "lKiqLeZQQiAOwuW7DSusk6GzAFyJs2R69kVVGqLFTgg="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Dialogue.DialogueManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Dialogue.DialogueManager.html",
+          "hash": "zw5ofD+48l0Pud8lfgWyDrMbxN9CFn4CMbpZlAreLrw="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Dialogue.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Dialogue.html",
+          "hash": "1tgORCgODw6yLtf6GWUBsqs4ItBulSYeAxbxhjJZ+88="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.AIManager.FullAI.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.AIManager.FullAI.html",
+          "hash": "enGuoQDeiqcA/CYc2VQh9AysCBLXLv6wZMakpHWpAfM="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.AIManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.AIManager.html",
+          "hash": "2CknJORrngzClG9m7iTOe2IMkJuT6p4q+wIDunBzdX8="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.CachedGCBNPCDescriptor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.CachedGCBNPCDescriptor.html",
+          "hash": "qxQSJxTExl1NguNS056hR+NGSPjMbRgvvfMLVH3mg88="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.CustomNodeData.NodeGenerationCondition.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.CustomNodeData.NodeGenerationCondition.html",
+          "hash": "nNhA5l/bwvZwCPbmlCCZ1uze7rh2BlrSM/tVZWtaygw="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.CustomNodeData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.CustomNodeData.html",
+          "hash": "RhOkCT4ACCLsW2eo0zGgnmnwx8xccAzntaLJMXKFyVs="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.EncounterBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.EncounterBuilder.html",
+          "hash": "HDeHeUiRRlo1hLkO4Mm3dTOf0uD5Fbs5GwnMDixksxQ="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.EncounterBuilderBlueprintData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.EncounterBuilderBlueprintData.html",
+          "hash": "LbwTfISAIreS6c4yofxYn4DJ7uEu7btbSczf5aqk12w="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.EncounterExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.EncounterExtensions.html",
+          "hash": "iOi5EJEmqAQN0F48IHi3oB2YAAYTZevQ9HNxqN1/II8="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.EncounterManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.EncounterManager.html",
+          "hash": "lDnYYjDhV0uxMzFIq0WlnzijrOfFhuItQNIOxgB0P5k="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.ICustomExhaustSequence.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.ICustomExhaustSequence.html",
+          "hash": "bxGWNYC0u+2+tbSUwuh4r3mlB1zm1TBhmxaTn7k6E2Y="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.ICustomNodeSequence.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.ICustomNodeSequence.html",
+          "hash": "IPWrXkyxNLuvtjZ9WcxHWi/4eB+wnMi4nYyvRUX7/Pw="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.NodeManager.NodeInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.NodeManager.NodeInfo.html",
+          "hash": "X+1vlGKE0t7K31POvUaDRqBBwUljgfBQ4LaqP8im9sk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.NodeManager.NodePosition.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.NodeManager.NodePosition.html",
+          "hash": "Z7SmRWQm1kVH76kUFUuOyUsw/641KSaY1ieWAAfREvI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.NodeManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.NodeManager.html",
+          "hash": "BHKZNTjy4hFJtk+Q60aGftRb4d1KZQ5+CQvRZX2yJRA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.OpponentManager.FullOpponent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.OpponentManager.FullOpponent.html",
+          "hash": "C/OUaxBATxzBwp9A2ii0TYsR58RBWfmYjUljH0RNNak="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.OpponentManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.OpponentManager.html",
+          "hash": "qLjcQAg6vTUPeFyIJHr3/JhUBlz2d+5gmzBz2uKBhwE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.SpecialSequenceManager.FullSpecialSequencer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.SpecialSequenceManager.FullSpecialSequencer.html",
+          "hash": "oFdh8qLS0+mdQqD88QBAsu+/+ur/EdlAjGDYa12O+qA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.SpecialSequenceManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.SpecialSequenceManager.html",
+          "hash": "C+h0Rm3WowGUqfh/Xlu153wTG0p6s1KlRIcnq1FJQnM="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.TurnBuilder-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.TurnBuilder-1.html",
+          "hash": "QGeu6x7DGc0SwDxSQJuCWOzsF31ZyQ/uCEhfQ0XpYDs="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.TurnExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.TurnExtensions.html",
+          "hash": "BAgTU032EKXiG4yiZBloAlxlHMiW65/ZeI1fZYSTNM8="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Encounters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Encounters.html",
+          "hash": "fgLElCFdf7eQj+YN2WqFOpuGFeTx+GtnbkhHJFCbHtM="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Guid.GuidManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Guid.GuidManager.html",
+          "hash": "0mvfwgLZvLwqLqN0CCvFguaU7rgyDcPKFiPwXWkcrmY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Guid.TypeManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Guid.TypeManager.html",
+          "hash": "JzeFmIJglPPC4yh6VrjWGVxs3UN4OUkE708XDI7/n9U="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Guid.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Guid.html",
+          "hash": "3BVZMKCXnoY/Kf05JbKTuofhL5Sf2Y4rPtNaZti1J7U="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.AssetBundleHelper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.AssetBundleHelper.html",
+          "hash": "n8Y30UZgP8VG9K+nZs6xq+znUAfQUJN9rNcld3XQPx8="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.CustomFields.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.CustomFields.html",
+          "hash": "30dPYA04EvZjyt8jWqQUhIbLBh49mOLATpZFgy72t/U="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.CustomLine.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.CustomLine.html",
+          "hash": "gozyOve7NFV9g1uUBFcwXx/GRxhK2cQ7Prw7KpHAlww="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.DialogueEventGenerator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.DialogueEventGenerator.html",
+          "hash": "Ggcigcju+AIWG42kSON2eIyUf0ZcDwCT/icc6ucLGZc="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.Extensions.BoardManagerExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.Extensions.BoardManagerExtensions.html",
+          "hash": "LW4UEjF0iw7Wl5SgBVo25DoCLGaWQiT+9NSXLnPHfgA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.Extensions.CardSlotExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.Extensions.CardSlotExtensions.html",
+          "hash": "ULzvSEVCGcjQ7+g3q3iUx4b8GeE/7ez6XcbbpanVX1g="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.Extensions.GameObjectExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.Extensions.GameObjectExtensions.html",
+          "hash": "4W86QOv/CPwk4q6AvAAgzMYeP6zv2/T9Cc2FvoGeC6U="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.Extensions.ListExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.Extensions.ListExtensions.html",
+          "hash": "5NGezNCOnyvkmf0ljD5Hb96FVyx23koezNudABUdc7g="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.Extensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.Extensions.html",
+          "hash": "ska48VE72V0c4CcpkTi/ymncHkCbdTusZdbW1TykSsM="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.GetEmptyBatterySprite.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.GetEmptyBatterySprite.html",
+          "hash": "9lz/RKrH66DYQiwwu6F5leFjtqZvaEDFlGcjfTvHYZE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.MaterialOverride.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.MaterialOverride.html",
+          "hash": "2PnqYbV9V0kMhWgA3JYNR+dHKQjwGP5oG1UdPZ9VdsU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.ResourcesManagerHelpers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.ResourcesManagerHelpers.html",
+          "hash": "S5RHgZQMBAWGzaSqNzjCVCa1FNUBrJYmh+/+Lsl6j7I="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.TextureHelper.SpriteType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.TextureHelper.SpriteType.html",
+          "hash": "6vlcFFITC5q+gQdB0L9OTMyqKZ/fr6Wj6FVJ1mZSfYY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.TextureHelper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.TextureHelper.html",
+          "hash": "mSVZwpXKU9hlgtZ3WIVoLS4D0SPbm9n9P9SdPLSHuiM="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.TranspilerHelpers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.TranspilerHelpers.html",
+          "hash": "76I6vTZzrSYRs7P1wgOeockazPkB+N7IbuAo0hHYbyY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Helpers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Helpers.html",
+          "hash": "kEQPe9OsLoZwW/Xe/myT5u13gaquo1HVhR2851ikH58="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.InscryptionAPIPlugin.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.InscryptionAPIPlugin.html",
+          "hash": "t9UfS4ojf7zu1ukui7CAJI2NxOIxuN8UKd/mMJnlYB4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Items.ConsumableItemManager.FullConsumableItemData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Items.ConsumableItemManager.FullConsumableItemData.html",
+          "hash": "/9Ya3dh/PiBGkPmP1fkuSg3Fz57aXZM1M+kk6JQ7NQI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Items.ConsumableItemManager.ModelType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Items.ConsumableItemManager.ModelType.html",
+          "hash": "1gFzcFkCe9VeOUMCiRpBVPeU/fDzf2Nk+64R6gUWcWM="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Items.ConsumableItemManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Items.ConsumableItemManager.html",
+          "hash": "e3mYbJLkjFjo7L/ve5ngPhCwfCYNzgf8h3+Eu6M4ZwA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Items.ConsumableItemPatches.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Items.ConsumableItemPatches.html",
+          "hash": "iI35Xt/OK3jO0nCADCUohDHxANBuueNhX4+blBvmbX4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Items.ConsumableItemResource.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Items.ConsumableItemResource.html",
+          "hash": "5H/qTt+qykTamuY4Ql7QZt/Mcuf4ddLI3gLdgnblnfg="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Items.Extensions.ConsumableItemDataExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Items.Extensions.ConsumableItemDataExtensions.html",
+          "hash": "GiCKUeZ8LkdOpVLST+ft2zVWjdIBhl8G0eUGgHkhCAM="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Items.Extensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Items.Extensions.html",
+          "hash": "LBX5sWoQmvgu90lmiudARmp2CyxbNJUwEzjiiW3K3Ms="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Items.ResourceLookup.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Items.ResourceLookup.html",
+          "hash": "O/+Gg8xN9lzDEmYOxlTIx+lI+rQaQO7OMefAmOUxF84="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Items.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Items.html",
+          "hash": "IB7zwRDHCYlt2icI0+ARg7xv8htjpp3LWIqEa3MUu9k="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Localizing.LocalizationManager.CustomLanguage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Localizing.LocalizationManager.CustomLanguage.html",
+          "hash": "wRWaD+esFwa9NWsW0L9T/Ye31LL9GdCiznd41JC9XNs="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Localizing.LocalizationManager.CustomTranslation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Localizing.LocalizationManager.CustomTranslation.html",
+          "hash": "0ttds5Sgo95X3LQFcXtwBto7Y/aq8jO80AXjJ5oSBNU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Localizing.LocalizationManager.FontReplacementType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Localizing.LocalizationManager.FontReplacementType.html",
+          "hash": "QoCCGEGlCVGBOseHqDsBlapUlpuha1IduLvvcOedq8A="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Localizing.LocalizationManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Localizing.LocalizationManager.html",
+          "hash": "UNe+sULytZPYcGfVhkrBAyPysj77YTgjEc4zDeWPuoI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Localizing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Localizing.html",
+          "hash": "ywtWAJNET+/aCz8F42VH8mtYtHPt49ZnajX6rwetAtk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Masks.CustomMask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Masks.CustomMask.html",
+          "hash": "xPVL4TWokT+or9tEVv7DZuDiBgK37d8Xtlrl1a6xStI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Masks.MaskBehaviour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Masks.MaskBehaviour.html",
+          "hash": "7nvMIjrnK/1miEtiy2KozDx9470KTPCvDnK3FwpI7Ds="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Masks.MaskManager.ModelType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Masks.MaskManager.ModelType.html",
+          "hash": "Pq+BRUORtwUiNmX5ElFJiT/CdHlVDtiNCTAyQPzXMEE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Masks.MaskManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Masks.MaskManager.html",
+          "hash": "+CEn1t1i9rItXyQUprWmyKaOREwbca7uQWXDqFak20g="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Masks.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Masks.html",
+          "hash": "PgJ1Xx4Md7nF7xDB0CPdlcQuvV6ZoTgYYn5oPknj/7M="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.And.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.And.html",
+          "hash": "amvPzvG0cGIKJp08KKVrZsB9iSY2ll2IrlvFLx5WhnY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.ChallengeIsActive.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.ChallengeIsActive.html",
+          "hash": "qYucekslAVBPnHPAYLGtIzNvHZ++rmWU4DfrEW0lugI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.CustomCardChoiceNodeSequencer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.CustomCardChoiceNodeSequencer.html",
+          "hash": "0w9qjxvPgbY152x9znsQX6fhx2hyK+B+N/QfiEcsOgU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.CustomNodeSequencer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.CustomNodeSequencer.html",
+          "hash": "SOQU/8s+P3VVBGGHLVm4oXgxDEA4bEmTmmFEtZ2gPlM="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.CustomPreviousNodesContent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.CustomPreviousNodesContent.html",
+          "hash": "rB+5zcAm22PY4ydnialWP8FIjigE/J64ZbC4zgPvCEY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.CustomPreviousRowContent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.CustomPreviousRowContent.html",
+          "hash": "KQN4mlBscZYf/qcwnLY04/pWJSSVzSsIpeY+PUEyrpI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.CustomSpecialNodeData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.CustomSpecialNodeData.html",
+          "hash": "med5QqibdZZEnwrQngmhssDav9L0gk+1wCPPD5tzS3M="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.EasyAccess.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.EasyAccess.html",
+          "hash": "eqyLx6Icrt1qbypbbNmRixsGWH9JXkmG/YMhufGjj7o="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.False.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.False.html",
+          "hash": "EpOvDQQz4KGomy9H2L1l7INqb22U6y77rQkziDUidQ4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.Func.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.Func.html",
+          "hash": "CHSNK7OZ2Tz/p5mF3XuTskmpiZ2+3Yz/fqbuTnyxdNY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.GenerationType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.GenerationType.html",
+          "hash": "h6CDCcF8PlaWPAWVncZ6YLHo3wrSRQeQx8ari31SgyE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.ICustomNodeSequencer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.ICustomNodeSequencer.html",
+          "hash": "UXUd8BsL+OOu3mo25JsaXYfbHQG6XvLC7n2MZNSfnT0="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.IDestroyOnEnd.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.IDestroyOnEnd.html",
+          "hash": "n9iROzzUBCbj4MpUIr2s502DwhIXLyFQ6Up/cXnknnI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.IDoNotReturnToMapOnEnd.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.IDoNotReturnToMapOnEnd.html",
+          "hash": "sjqNAB7vh8m/t6h2eP9jY+4Awy8CAZZiwkWY2MZ0NL4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.IInherit.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.IInherit.html",
+          "hash": "h/mThuDsY6e+G2zILXOOrRyotk6fZAiEAiyflqL/XVc="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.NewNodeManager.FullNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.NewNodeManager.FullNode.html",
+          "hash": "iHYt+4BO0lC1fmG0nnhFGzuDNz3mPzwRYV1HJ7nmIH0="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.NewNodeManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.NewNodeManager.html",
+          "hash": "3me3drXh9S6Bu27/QN3FCBxaMPyC49rC3o757u6z58g="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.Not.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.Not.html",
+          "hash": "+RauR/uNe7CmzpbjfV5JB9aRfzt98DVSnFFIUJvnX9E="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.NumChallengesOfTypeActive.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.NumChallengesOfTypeActive.html",
+          "hash": "wjT3MGWNM7jnf1eTHn+0eqPnnD9WNkP+iA5cMqDrGIE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.True.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.True.html",
+          "hash": "FFyqm/Jl3k67ONo1/tvZ/fvnEABSbe6tAW1i/OVMZAk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Nodes.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Nodes.html",
+          "hash": "LxOrC4niECJtCpdqf4Qiawm3DfNh+xtRjS4ah5SLz9k="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Pelts.Extensions.PeltExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Pelts.Extensions.PeltExtensions.html",
+          "hash": "bSBDBO9FJG85zWbrJcVbh88gpyzR7B2Zx0RHo24Lszk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Pelts.Extensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Pelts.Extensions.html",
+          "hash": "dbk0uSY2MtkIY8cCKHcFxUt+u1wahWJr3pMoVmUqj6A="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Pelts.Patches.BuyPeltsSequencer_GiveFreePeltSequence.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Pelts.Patches.BuyPeltsSequencer_GiveFreePeltSequence.html",
+          "hash": "aS5PrsWoKya9s01dPzeterqYEhh1KfsMxA+aqRWglGI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Pelts.Patches.TradePeltsSequencer_CreatePeltCards.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Pelts.Patches.TradePeltsSequencer_CreatePeltCards.html",
+          "hash": "jvrTG6ld8X/HLa8drHiBLXMugJMPRbkdUnZdm7ciNwA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Pelts.Patches.TradePeltsSequencer_TradePelts.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Pelts.Patches.TradePeltsSequencer_TradePelts.html",
+          "hash": "2bnePQo3/RUaec7HiNNW5o7OZEvA+3RpXDzTfaPT64E="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Pelts.Patches.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Pelts.Patches.html",
+          "hash": "A0rsjrPUJ2Gf7lb30nU27KlcHs9lu7HslrNnLETXhTI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Pelts.PeltManager.PeltData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Pelts.PeltManager.PeltData.html",
+          "hash": "5JMdmBcYRFye+yvdjPyHvPH/MNDZ7mFIKv/skF2jOCk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Pelts.PeltManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Pelts.PeltManager.html",
+          "hash": "/UFsRPydpX+bnaJSgUGaA4Cstjiz4IN2vivk5jCoiOw="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Pelts.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Pelts.html",
+          "hash": "CcXsvWaPXX7b2TJtfi+/bPyicgRYm9f/3zE4Y5TYOMw="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.PixelCard.GBCPackManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.PixelCard.GBCPackManager.html",
+          "hash": "xzhQVVnnLDkQLklipDl4AYiw0hlk3JYOGZFsoNXdTCY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.PixelCard.PixelAppearanceBehaviour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.PixelCard.PixelAppearanceBehaviour.html",
+          "hash": "1a9sfUdZP0Jh9RaCQZZHNI+cF02zV4IcOKObqFgwIvk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.PixelCard.PixelCardManager.PixelDecalData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.PixelCard.PixelCardManager.PixelDecalData.html",
+          "hash": "Z4bekRgC8CPnq52SDMGAnuYPvaY36wkwI9OTvEUB1xU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.PixelCard.PixelCardManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.PixelCard.PixelCardManager.html",
+          "hash": "y+heEINxme+2BgSZRCUX0YXY+tIKS/FIYsUMtPNiHeo="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.PixelCard.PixelGemificationBorder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.PixelCard.PixelGemificationBorder.html",
+          "hash": "yd69sfUrjfoB3kU/8SqfNwoDcYgnZE5cetHMRZKNe3I="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.PixelCard.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.PixelCard.html",
+          "hash": "NBe0Vbpk5f0e28XYdKO5ZmKALKKIFFiOyGoEYnTsHjw="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Regions.Part1RegionData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Regions.Part1RegionData.html",
+          "hash": "vBguBfpp5rew5Utf/oap8QyP+d3pzvZUyKwY+yLpZwQ="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Regions.RegionExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Regions.RegionExtensions.html",
+          "hash": "tP99+wS+EO9ad4MiBtmw4qQG5GCvoQr6QZCq4zqmc5o="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Regions.RegionManager.MapDataReader_SpawnMapObjects.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Regions.RegionManager.MapDataReader_SpawnMapObjects.html",
+          "hash": "AjXKCVrnJLNxQfldBajQFDkk85BR4U3nB8M197A1aRY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Regions.RegionManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Regions.RegionManager.html",
+          "hash": "zhqH97OvUvLzfYefIV+7ch25NtDfuQSo6Z/BHTRbxr4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Regions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Regions.html",
+          "hash": "w7z+RW6VBAmVbEW2DOAJSbjIisn1BVi4KPhDPwpAEhk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Resource.ResourceBankManager.ResourceData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Resource.ResourceBankManager.ResourceData.html",
+          "hash": "G2yk64LOK5ZS/T97Fh5mg6shw+HugE3U7E/lECU9KqI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Resource.ResourceBankManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Resource.ResourceBankManager.html",
+          "hash": "TgZCL8lU4kJPLX9M7Q+0wcmzS/ZI9una7oC9iKHsQRc="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Resource.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Resource.html",
+          "hash": "GIq8o6jexJ2HCpdV2t/Ch6W/UWg/A0/mCMcdUyF/DIo="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.RuleBook.PageTextInteractable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.RuleBook.PageTextInteractable.html",
+          "hash": "2mwUgKYw6KfFqZoDEChu33p8oIcsYh36WtWcZj6mXyQ="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.RuleBook.RuleBookManager.FullRuleBookRangeInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.RuleBook.RuleBookManager.FullRuleBookRangeInfo.html",
+          "hash": "G0yW3pVTSkAyrHOD2JECDwPeuE13pOoaxn5FZYC9msA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.RuleBook.RuleBookManager.RedirectInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.RuleBook.RuleBookManager.RedirectInfo.html",
+          "hash": "SL9DEF/30g32kRmFg5Q2CxN62i0NvqyuJS6V7ZHy0aA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.RuleBook.RuleBookManager.RuleBookPageInfoExt.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.RuleBook.RuleBookManager.RuleBookPageInfoExt.html",
+          "hash": "BIYpwwmzUMMcWvUjwX5vRQ2eA4XcWiTYhkoNIvrvD4Q="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.RuleBook.RuleBookManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.RuleBook.RuleBookManager.html",
+          "hash": "4dHb+knq1h5loeEw2zgvEX/BFub7TkHh7v8f+2U/qqo="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.RuleBook.RuleBookManagerPatches.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.RuleBook.RuleBookManagerPatches.html",
+          "hash": "9hG+mKCX2dpjI/EdaEenno+0zqnaG5sWWf3ko0Er1EE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.RuleBook.RuleBookRedirectExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.RuleBook.RuleBookRedirectExtensions.html",
+          "hash": "SDRTpwyp7m0LWcL6RovnXDQGQMn7ONUNjM/CXxSnBR8="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.RuleBook.RuleBookRedirectManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.RuleBook.RuleBookRedirectManager.html",
+          "hash": "kQSYMFmh/SGZI+T8pfR/Xrb7BFd4L2gLzUzcIorNdQY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.RuleBook.RulebookRedirectPatches.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.RuleBook.RulebookRedirectPatches.html",
+          "hash": "0Q8COljvmfMD8Rd6IfKVCmkowHhCoASeYNzVDn0RYcE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.RuleBook.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.RuleBook.html",
+          "hash": "YqmQz9W2KmWXOfoYH6DGbic1Ncr0rFNFr4EFhhLPgFY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Saves.ModdedSaveData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Saves.ModdedSaveData.html",
+          "hash": "APFQgKZK2nIsYDLj55/fBTvEgVJ5Wfk7ifhHt0zV4D4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Saves.ModdedSaveManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Saves.ModdedSaveManager.html",
+          "hash": "UHGaUg9OThAbRas/P0Lki4RfyY/vJ4u2hgcLKo0HCRM="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Saves.SaveFileExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Saves.SaveFileExtensions.html",
+          "hash": "QiNYFGfT0gJwo5oywNMqG2W4ZXfrGxDcrTk1niO07SM="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Saves.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Saves.html",
+          "hash": "phCmntwT9RXXeM83G75oENbpQOpizbrLR2M77a5XLzU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Slots.SlotModificationBehaviour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Slots.SlotModificationBehaviour.html",
+          "hash": "Bt+9ERw1bgxLxeFLCnGcPu8tf3QN+sF4sVVy0DnHB6s="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Slots.SlotModificationExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Slots.SlotModificationExtensions.html",
+          "hash": "MWx1En3CVdYJGBT0IWxKlAqboivkXACOc+Cn5ZiX2pE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Slots.SlotModificationGainAbilityBehaviour.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Slots.SlotModificationGainAbilityBehaviour.html",
+          "hash": "yY07gZlg3BL5z+4jjCu+O87cRsyxpHS+5vlJfEVJ39I="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Slots.SlotModificationInteractable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Slots.SlotModificationInteractable.html",
+          "hash": "1f6Ym8MpyzRcfw3RDpMfXsIRUp3DQVHfl0A32RKiU8w="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Slots.SlotModificationManager.Info.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Slots.SlotModificationManager.Info.html",
+          "hash": "Xyy/2xTGC+kbs3OWqd5PWGPaE8ecy2PXYilKBX+Z1R4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Slots.SlotModificationManager.ModificationMetaCategory.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Slots.SlotModificationManager.ModificationMetaCategory.html",
+          "hash": "xkPFsVDw2ao5EJZt2nPLStfmUvruDv5fwqvf/wtLvSg="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Slots.SlotModificationManager.ModificationType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Slots.SlotModificationManager.ModificationType.html",
+          "hash": "Ri2yLqe/7AQvsMQSmDS7nstG5HnFWiNJjH+H9MZtPRE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Slots.SlotModificationManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Slots.SlotModificationManager.html",
+          "hash": "0U8ucfXj/CbEeyqEefzIdK3Fp6wL1sLk3HFXei0OfFA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Slots.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Slots.html",
+          "hash": "lFOH/cCSOswU/UKpz95XTxAVndrblAJCJICRR8shtPY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Sound.GramophoneManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Sound.GramophoneManager.html",
+          "hash": "erV/Zeen9i4X5rVON7weTThWOTLZILmIn18eCvWUc6g="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Sound.SoundManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Sound.SoundManager.html",
+          "hash": "DDzZSSFamdXFMCrAmEFIGkVxiq0qB4W6RucTELcZs3c="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Sound.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Sound.html",
+          "hash": "eyRuDhWWIsP3as5W6tCZ0CZVE1PrrciH0O/3uI8akaE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.Animation.GeneratePortrait.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.Animation.GeneratePortrait.html",
+          "hash": "h2cMubZucZWqfN8Uw52JuawWNqX4LngYRtsQGHikXqM="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.Animation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.Animation.html",
+          "hash": "JV9m/4Zu9doZHu95dbOUzleeWiGHVPKA2mpq0J62FcI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.Create.DialogueEventStrings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.Create.DialogueEventStrings.html",
+          "hash": "bkhmvC6U7URFt8FQ3wzQjjmnhHy0Dwa/U4gfVtN6grU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.Create.EmotionData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.Create.EmotionData.html",
+          "hash": "6Ycr8CS/8FsZWWZEmuw9JBjo5iuAu3nYNoN22Uw3afs="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.Create.FaceAnim.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.Create.FaceAnim.html",
+          "hash": "eqeHizFFr2loM9pEx2h5dIx2eAVjovj+IEX1xWhOSw0="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.Create.FaceData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.Create.FaceData.html",
+          "hash": "PSvbac7E9w6za1FHkJvG3Dnb0jGJ9hUraukNCf78gZk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.Create.FaceInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.Create.FaceInfo.html",
+          "hash": "IkQxWhn7n0GZmXvfYaHHg0aIRBI32mEB7/X7cfuiuUI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.Create.ITalkingCard.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.Create.ITalkingCard.html",
+          "hash": "B6l+SM7gfaSbBOEnF4hbf2BFi1DFDZSHOqzspNJFqFY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.Create.TalkingCardCreator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.Create.TalkingCardCreator.html",
+          "hash": "uyZJFL7aNRqRbKfnW/8Yx9KRQz+3mj5bmGvzs8v7ZXg="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.Create.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.Create.html",
+          "hash": "Lbsn/BfXynM0Hta1/Rh++8N70T7IzrQGLJjVyBUFDsQ="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.CustomDiskTalkingCard.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.CustomDiskTalkingCard.html",
+          "hash": "8zUvb7+y3Jwm09ThcE5BSZmnAI82MKpNKIJidfhk/sc="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.CustomPaperTalkingCard.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.CustomPaperTalkingCard.html",
+          "hash": "AjbqD0s8VnDJg8fXhZ48mBK5UPZ/UT9fvM3THi8TI7I="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.Helpers.AssetHelpers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.Helpers.AssetHelpers.html",
+          "hash": "e35UkkuvYjek365crE+OFEpSXvoemaJm2k6ok3tRpKI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.Helpers.StringExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.Helpers.StringExtensions.html",
+          "hash": "UKVXB7QcBTZNbBCHHe0T8yJHIh8GHDeBLSslKmqhUPc="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.Helpers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.Helpers.html",
+          "hash": "nMyVM5wTsqnsoCWqSLqSOH+Ez57alqc/taTLU2k7cT4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.TalkingCardManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.TalkingCardManager.html",
+          "hash": "tct5OJ2b8zLOKMrD875Tc9MHhIQMITMG2PEkk3mdvUE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.TalkingCards.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.TalkingCards.html",
+          "hash": "bFtCXIJXu37XKCct+/44vJfiUe0bWnTkxus/w/OgA9A="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Totems.CustomIconTotemTopPiece.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Totems.CustomIconTotemTopPiece.html",
+          "hash": "3qU89+1sOerk1Ah/7tNjGa2rMYqJeA279EtruXN3ulQ="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Totems.TotemManager.CustomTotemTop.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Totems.TotemManager.CustomTotemTop.html",
+          "hash": "cBoaypPi3KmbAVoiPM0cC16Loeg49bsH3+BeoJWWFTE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Totems.TotemManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Totems.TotemManager.html",
+          "hash": "eKXnB1Fn3uLx+QO0Vwka9u+vx2bCiyMxYGlHjjpuYxY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Totems.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Totems.html",
+          "hash": "HK5n4Bs899ry5hM6kZtHvJelEXh05aLdLQxHB6qNd48="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.CustomTriggerFinder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.CustomTriggerFinder.html",
+          "hash": "5NC6zzX3w2L/ZCrcwMjGvsymc1DQ5Td2JYj9URHO3V8="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.DoCombatPhasePatches.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.DoCombatPhasePatches.html",
+          "hash": "Gh7p0OMwXFMg2STIq8dF+fm20gaG5xhRLhVpPQLsbnk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.ICardTakenDamageModifier.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.ICardTakenDamageModifier.html",
+          "hash": "K6/mCDtLdzinIDZUrFO6vRq5Ys1Drm6VLU+EDnxbU9k="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IGetAttackingSlots.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IGetAttackingSlots.html",
+          "hash": "dX8wuuCUR98WXe1BL+7D55BXxY/KkOuWPTnZK4ciYi0="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IGetOpposingSlots.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IGetOpposingSlots.html",
+          "hash": "OD21DBal9CCuYQLMXlRKBRuvLQ/qDsPM39/GWY/PhWA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IItemCanBeUsed.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IItemCanBeUsed.html",
+          "hash": "qmm8yxFP+ogEgZGbw0Vi+cmcVEaffJk5h7MUnVO4UXg="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IModifyDamageTaken.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IModifyDamageTaken.html",
+          "hash": "eTum5v8q82g9sQTkGfIb4hY8A2rh4buiw7xpOaSegPU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IModifyDirectDamage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IModifyDirectDamage.html",
+          "hash": "IiG0m4mc3V55IOnGDnSVlMsbni8VXSKV0BY+ZJDxlUs="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnAddedToHand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnAddedToHand.html",
+          "hash": "c+LZun6SCsuKAiW1Ug7rrRPujlHhUFddf0IRTQWK9UE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnBellRung.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnBellRung.html",
+          "hash": "gNSBbJqsBA/MbWJPNKI+ZHVVsP5kt06t7H56rFPOsew="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnCardAssignedToSlotContext.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnCardAssignedToSlotContext.html",
+          "hash": "GupGNY9ITAM/eHHPrk5A/ry4/Yr7DV1UZO/UNIc6wOU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnCardAssignedToSlotNoResolve.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnCardAssignedToSlotNoResolve.html",
+          "hash": "spVn1yjUZw8ZwCgIS5mp0FytP19myAQ59wLpyYrjyb8="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnCardDealtDamageDirectly.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnCardDealtDamageDirectly.html",
+          "hash": "L39+125WJUpn0l7kXFlOA9CFAxO65VegUS0P5rxDrgI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnCardPassiveAttackBuffs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnCardPassiveAttackBuffs.html",
+          "hash": "uqtnibn9Jri8hiSfXLSi9jYPO3PkRjdG63x8EL3HTE4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnCardPassiveHealthBuffs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnCardPassiveHealthBuffs.html",
+          "hash": "BHSn4DxLt8LCXLsofIwuIEyRTrGFWHNP7/CaDOEWTEQ="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnItemPreventedFromUse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnItemPreventedFromUse.html",
+          "hash": "eufxzqdeRFumsyHmmyCddy9q75MsLYEa9XAxhJCMYlE="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnOtherCardAddedToHand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnOtherCardAddedToHand.html",
+          "hash": "eA1GcxAMusuhktVK4Qqs9sKFecbBPw9SQTbFKPD+ocU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnOtherCardAssignedToSlotInHand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnOtherCardAssignedToSlotInHand.html",
+          "hash": "1AaWAUqUBFXV4GMQA8wZRzfhezy12G/yWalZsteor7k="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnOtherCardDealtDamageInHand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnOtherCardDealtDamageInHand.html",
+          "hash": "t4O977pIH0KwFcW8pMnhKeM30ZeFwJ9GiR4k31fB0k0="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnOtherCardDieInHand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnOtherCardDieInHand.html",
+          "hash": "nNOVtrx4sDOGyz7iFtb6NXs37Fbqek1Gk2D9bSmRSX4="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnOtherCardPreDeathInHand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnOtherCardPreDeathInHand.html",
+          "hash": "R0HGyVWkGaixZnmxcPVEbs9+ZBLIzK17zpZZabOPFF8="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnOtherCardResolveInHand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnOtherCardResolveInHand.html",
+          "hash": "YSvaCAVRK7aDjm9MKU4bfkc2HXFUPV36f8XkrwtBugg="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnPostItemUsed.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnPostItemUsed.html",
+          "hash": "Wp1zL2g7sh87d04CqMJUYndodQ228uhyR5Ur0P2IyoI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnPostScalesChanged.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnPostScalesChanged.html",
+          "hash": "ZMwI1lXzqdqRXHOeERnRRV36AhhCas0ucwGtVOG0sMM="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnPostSingularSlotAttackSlot.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnPostSingularSlotAttackSlot.html",
+          "hash": "V5Xd+ndHO360PUT9A2ehkDytQYb+6pdXBsQ29Kjp/mQ="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnPostSlotAttackSequence.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnPostSlotAttackSequence.html",
+          "hash": "hBlghmqGH5pIv/kEQJQbx1Q4ppoMDNrsj/9OmG6STPw="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnPreItemUsed.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnPreItemUsed.html",
+          "hash": "gnSIXrD7rWKkqMLHw3AbAJ59tDTkCEfVeHJZ7OoF4zc="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnPreScalesChanged.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnPreScalesChanged.html",
+          "hash": "YTWIzWmiJ86izRiltpuUkMpyokOYTbfUDnHcDxLzEWU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnPreScalesChangedRef.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnPreScalesChangedRef.html",
+          "hash": "lgurPz+MU60vZnWivbCebRYw7bFSBs8wzd5qLyLuRDY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnPreSlotAttackSequence.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnPreSlotAttackSequence.html",
+          "hash": "g1qIRFo/vs/6JxPhC9kk98bwjzIB8rPFNyJirVxboBw="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnTurnEndInHand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnTurnEndInHand.html",
+          "hash": "qzOIdZLzIJC2Rk2TrdbMFzeJWHF5NPFR3DQjv6Xvy6o="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnTurnEndInQueue.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnTurnEndInQueue.html",
+          "hash": "y5jkFTAnYHPFJuUdghu5kXZHpQohNQZnMx4KuPIAylw="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IOnUpkeepInHand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IOnUpkeepInHand.html",
+          "hash": "HBEka2/caz/gGSp7RU2pP6fEVX+JJmdfYBX0mhmC9pM="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IPassiveAttackBuff.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IPassiveAttackBuff.html",
+          "hash": "g9x0ZskZvV+8na918M8Z0rBer5XbGKdzq0TYS1WoSWI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IPassiveHealthBuff.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IPassiveHealthBuff.html",
+          "hash": "0Q+meprFG4rf9HrhoXiG8llrgD/rBW2rfqlwnn7k3OY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IPostCardGettingAttacked.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IPostCardGettingAttacked.html",
+          "hash": "M0FU6Zu2gJymf5nFQxRk8kd0P4eDUL+wuHz9PjlpFLA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IPreTakeDamage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IPreTakeDamage.html",
+          "hash": "XZzCGYxq+yc79xCoJd76Yb4DvJps0sUIwGtazNJfYZk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.ISetupAttackSequence.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.ISetupAttackSequence.html",
+          "hash": "l+EWP8Ne0j64KTqdcLgOEAbLIQNUTDLjMjLSb/vSWJA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IShieldPreventedDamage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IShieldPreventedDamage.html",
+          "hash": "KuETta8Xy73NBHqHwJLJ2c5YMUIkbe+E6sanIAiaDa0="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.IShieldPreventedDamageInHand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.IShieldPreventedDamageInHand.html",
+          "hash": "Zszbvkm5cuy9Olvqg9c99bpdjScS5OkH+2i1SaISp1I="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.OpposingSlotTriggerPriority.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.OpposingSlotTriggerPriority.html",
+          "hash": "/Hxg/IKa7HLirtyM1VlpnRJUaiQ5NGOciwyKBAfMlpU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.SlotAttackSlotPatches.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.SlotAttackSlotPatches.html",
+          "hash": "C9vixtxQ8GPoQ9TTVJwDtPud8geOYobSiPWhxw+QqBY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.TakeDamagePatches.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.TakeDamagePatches.html",
+          "hash": "bfOujMyX6jUsQC3uPatBBUybkipGEkX1JUPsPZmTcT8="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.Triggers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.Triggers.html",
+          "hash": "Ml+UJ0lX/yM0smFX9x4oXXptp7ALCgJ0dHqxsgKuirk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/InscryptionAPI.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/InscryptionAPI.html",
+          "hash": "BEO3AmFiZkocTiHWZn+5AsuyiYrGZThvaEO5iiWUFsA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html",
+          "hash": "1HTN8LvbyjQcqhcG+x9y4Ym/NzJG+rEjUJexsb5wJqc="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html",
+          "hash": "TtOMs9ATAW9GxfTugYuI1g8rHNBMv+fABktMrvLXwnk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "favicon.ico",
+      "output": {
+        "resource": {
+          "relative_path": "favicon.ico"
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/favicon.ico",
+      "output": {
+        "resource": {
+          "relative_path": "images/favicon.ico"
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/logo.svg",
+      "output": {
+        "resource": {
+          "relative_path": "images/logo.svg"
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html",
+          "hash": "UecCrQU3eWpbU3NGINiHmDR5nFkEoz2rGKyGs0iSUjo="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "logo.svg",
+      "output": {
+        "resource": {
+          "relative_path": "logo.svg"
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html",
+          "hash": "V+eS6HKXRwcpCfSg/uo43Lc2GcZl5yuhG5eaqycXe9w="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "log_codes": [
+        "InvalidYamlHeader"
+      ],
+      "type": "Conceptual",
+      "source_relative_path": "wiki/ability_management.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/ability_management.html",
+          "hash": "sK1eZLmsv0RUvGPd+vy+JpkAfA29YFYyQX8N4BLtri8="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "log_codes": [
+        "InvalidYamlHeader"
+      ],
+      "type": "Conceptual",
+      "source_relative_path": "wiki/ascension.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/ascension.html",
+          "hash": "pyQrDF0cjk80upCBDCHn7qkmBY+aP78Oemu6dKseCMk="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/asset_bundle.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/asset_bundle.html",
+          "hash": "GRNIaCB1mVdexGDFyw97cmhsqhIPI0eHNae1zNzB4jU="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "log_codes": [
+        "InvalidYamlHeader"
+      ],
+      "type": "Conceptual",
+      "source_relative_path": "wiki/card_management.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/card_management.html",
+          "hash": "1M0d9HHQiZBcEmmw3t5802EXPQHoXXFzOmD1wGBPGCs="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "log_codes": [
+        "InvalidFileLink"
+      ],
+      "type": "Conceptual",
+      "source_relative_path": "wiki/custom_costs.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/custom_costs.html",
+          "hash": "v3/vXqatHdT5EKdn+gtH3EpS2TktC0p+flc54VA9UiQ="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/custom_properties.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/custom_properties.html",
+          "hash": "cyjIu9Ed/UCJlzVKY1DjfFVteBaMah4kFKp2SeL+38E="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "log_codes": [
+        "InvalidYamlHeader"
+      ],
+      "type": "Conceptual",
+      "source_relative_path": "wiki/getting_started.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/getting_started.html",
+          "hash": "zP0L8C0sW+lO4CFH0t4R9IBHazzd6mCWcDFfgW1GPig="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "log_codes": [
+        "InvalidYamlHeader"
+      ],
+      "type": "Conceptual",
+      "source_relative_path": "wiki/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/index.html",
+          "hash": "wBCTCez0J6+gZL2/WqmUD0dyYn5AdZSVogoI18p/6/g="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/items.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/items.html",
+          "hash": "3OkGx23abiQgPQUDbxKzCp/GWnJCFqpe5sWq356yYjs="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "log_codes": [
+        "InvalidYamlHeader"
+      ],
+      "type": "Conceptual",
+      "source_relative_path": "wiki/localisation.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/localisation.html",
+          "hash": "xe9cUIsvFxYtr2xMWICNU89C1qrA9PbjYUvVd820JhA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "log_codes": [
+        "InvalidYamlHeader"
+      ],
+      "type": "Conceptual",
+      "source_relative_path": "wiki/map.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/map.html",
+          "hash": "K2Ld+n9zOI/NxaFiER6BA5Y0dTV5GJ7IS0oYa3ytN0c="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "log_codes": [
+        "InvalidYamlHeader"
+      ],
+      "type": "Conceptual",
+      "source_relative_path": "wiki/opponent.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/opponent.html",
+          "hash": "nVWuznM+lBY+w6mZC8RPKAGV10Bdd41qe1wQO8dvgMY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/other_features.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/other_features.html",
+          "hash": "wxc6fuXIB587UdqNDPUmErT4V70wrVooLM/w3T9le7c="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "log_codes": [
+        "InvalidYamlHeader"
+      ],
+      "type": "Conceptual",
+      "source_relative_path": "wiki/pelts.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/pelts.html",
+          "hash": "bNtCgM5bwoiDMVe33up9FpeN34HiXH9ynd0WVtVb5xs="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/redirect.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/redirect.html",
+          "hash": "UWXub4KY6cnfgueT8Ap5CSZekUrg0BAizycD/nalZc8="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/rulebook.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/rulebook.html",
+          "hash": "ClgQdUWaBRvb7M0JcwlEU+afPLNNxt1Bc/KMYawZDog="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/rulebook_sections.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/rulebook_sections.html",
+          "hash": "L1AyRCWS9TRVHXQBogoPiS5/X0uA2hDooUz5j62vElY="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/shield.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/shield.html",
+          "hash": "tM9a0HZnZegtwlnPyF9iC1f3kDjc6dc/+vLdFlPzT2A="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/slots.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/slots.html",
+          "hash": "CA/kBMe/hKlLAoNNjU9mdFyqXNQNT5VnUvBJT3aZ5Cg="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/sniper.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/sniper.html",
+          "hash": "t3oQPo6oAPf4VCQtRT6kiONzGkAOZDhLjSMezkcCyso="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/sound.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/sound.html",
+          "hash": "+hPbVwxqUbP6hzXeHCgY6KLPBTUqUXpWngTM7L2nnCs="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "log_codes": [
+        "InvalidYamlHeader"
+      ],
+      "type": "Conceptual",
+      "source_relative_path": "wiki/talking_cards.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/talking_cards.html",
+          "hash": "a4MtjkoxY7nPrYCKC7w1B3p7uYswaC43FXlxcu6yhdI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "wiki/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/toc.html",
+          "hash": "1EzHIkwqGpzPUti5VrBRSC52MHmr4VgI3uLjrfyo7NM="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/totems.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/totems.html",
+          "hash": "U9nwXJUZ5xudkLcNeBiKULY8rlv7Oa8Q6vSvKYBsbtI="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "log_codes": [
+        "InvalidYamlHeader"
+      ],
+      "type": "Conceptual",
+      "source_relative_path": "wiki/triggers.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/triggers.html",
+          "hash": "LvKMtV2V6GCg218F2VIHp322F9kxXKvD28h28DgE3ds="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "wiki/triggers_priority.md",
+      "output": {
+        ".html": {
+          "relative_path": "wiki/triggers_priority.html",
+          "hash": "FpcEMUjYdUu8zmeON6E/ts3rys9xrWFv3/npLe6BPcA="
+        }
+      },
+      "is_incremental": false,
+      "version": ""
+    }
+  ],
+  "incremental_info": [
+    {
+      "status": {
+        "can_incremental": false,
+        "details": "Cannot build incrementally because last build info is missing.",
+        "incrementalPhase": "build",
+        "total_file_count": 0,
+        "skipped_file_count": 0,
+        "full_build_reason_code": "NoAvailableBuildCache"
+      },
+      "processors": {
+        "ConceptualDocumentProcessor": {
+          "can_incremental": false,
+          "incrementalPhase": "build",
+          "total_file_count": 27,
+          "skipped_file_count": 0
+        },
+        "ManagedReferenceDocumentProcessor": {
+          "can_incremental": false,
+          "incrementalPhase": "build",
+          "total_file_count": 278,
+          "skipped_file_count": 0
+        },
+        "ResourceDocumentProcessor": {
+          "can_incremental": false,
+          "details": "Processor ResourceDocumentProcessor cannot support incremental build because the processor doesn't implement ISupportIncrementalDocumentProcessor interface.",
+          "incrementalPhase": "build",
+          "total_file_count": 0,
+          "skipped_file_count": 0
+        },
+        "TocDocumentProcessor": {
+          "can_incremental": false,
+          "details": "Processor TocDocumentProcessor cannot support incremental build because the processor doesn't implement ISupportIncrementalDocumentProcessor interface.",
+          "incrementalPhase": "build",
+          "total_file_count": 0,
+          "skipped_file_count": 0
+        }
+      }
+    },
+    {
+      "status": {
+        "can_incremental": false,
+        "details": "Cannot support incremental post processing, the reason is: should not trace intermediate info.",
+        "incrementalPhase": "postProcessing",
+        "total_file_count": 0,
+        "skipped_file_count": 0
+      },
+      "processors": {}
+    }
+  ],
+  "version_info": {},
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

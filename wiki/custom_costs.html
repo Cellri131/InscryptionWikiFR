@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="fr">
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Coûts de cartes personnalisés | InscryptionAPI </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Coûts de cartes personnalisés | InscryptionAPI ">
+    <meta name="generator" content="docfx 2.59.0.0">
+    
+    <link rel="shortcut icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    <meta property="docfx:newtab" content="true">
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Afficher la navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding API">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Rechercher" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Résultats de recherche pour <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="Premier" data-prev="Précédent" data-next="Suivant" data-last="Dernier"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Afficher / masquer la table des matières</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h2 id="custom-card-costs">Coûts de cartes personnalisés</h2>
+
+<hr>
+<p>Au cours d’une partie d’Inscryption, le joueur rencontre quatre ressources différentes : le sang, les os, l’énergie et le Mox (gemmes).
+Ces ressources servent à jouer les cartes dont le coût leur correspond ; la plupart des cartes nécessitent au moins une de ces quatre ressources.
+L’API permet de créer des cartes dont le coût combine plusieurs types de ressources, offrant ainsi davantage de possibilités aux créateurs de mods.</p>
+<p>Il se peut que les coûts de base ne répondent pas à vos besoins, ou que vous souhaitiez simplement en créer un nouveau.
+Quelle qu’en soit la raison, l’API propose plusieurs façons de créer un coût de carte de base à l’aide de CardCostManager.</p>
+<p>Les correctifs communautaires comprennent une classe TestCost qui illustre bon nombre des fonctionnalités présentées dans cette.</p>
+<h3 id="creating-a-new-cost">Créer un nouveau coût</h3>
+<p>Pour créer un nouveau coût de carte, vous devez créer une classe qui hérite de la classe <a href="InscryptionAPI.CardCosts.CustomCardCost">CustomCardCost</a> class.</p>
+<p>La classe CustomCardCost fournit les fonctionnalités de base nécessaires au fonctionnement de votre coût.
+Notez que l’API ne prend pas en charge les ressources de coût personnalisées ; vous devrez donc implémenter vous-même leur logique à l’aide de correctifs.</p>
+<p>Après avoir créé la classe de votre coût, vous devez l’enregistrer auprès de l’API.
+Vous trouverez un exemple de tout cela ci-dessous :</p>
+<pre><code class="lang-c#">// par simplicité, ce coût reprend la logique du coût en énergie
+public class MyCardCost : CustomCardCost
+{
+    // champ obligatoire, qui doit correspondre au nom transmis à l’API lors de l’enregistrement du coût
+    public override string CostName =&gt; &quot;TestCost&quot;;
+
+    // indique si la carte a satisfait ce coût
+    public override bool CostSatisfied(int cardCost, PlayableCard card)
+    {
+        // indique si le joueur dispose d’assez d’énergie pour payer le coût
+    // tient compte du coût en énergie du jeu de base
+        return cardCost &lt;= (ResourcesManager.Instance.PlayerEnergy - card.EnergyCost);
+    }
+
+    // dialogue joué lorsque vous tentez de jouer une carte avec ce coût alors que CostSatisfied est false
+    public override string CostUnsatisfiedHint(int cardCost, PlayableCard card)
+    {
+        return $&quot;Eat your greens aby. {card.Info.DisplayedNameLocalized}&quot;;
+    }
+
+    // appelée après la résolution sur le plateau d’une carte possédant ce coût
+    // si votre coût dépense une ressource, ajoutez cette logique ici
+    public override IEnumerator OnPlayed(int cardCost, PlayableCard card)
+    {
+        // réduit l’énergie actuelle du joueur du coût de la carte
+        yield return ResourcesManager.Instance.SpendEnergy(cardCost);
+    }
+}
+
+public void AddCost()
+{
+    // lors de l’enregistrement de votre coût, fournissez deux Func : l’une pour récupérer sa texture dans les actes 3D, l’autre pour sa texture en pixels dans la partie 2
+    // si votre coût ne concerne qu’une partie du jeu, vous pouvez transmettre null pour le Func correspondant.
+    CardCostManager.Register(&quot;api&quot;, &quot;TestCost&quot;, typeof(TestCost), TextureMethod, PixelTextureMethod);
+}
+</code></pre><p>Lors de l’enregistrement du coût, vous pouvez transmettre une méthode statique pour les Func au lieu de créer un délégué.
+Ces méthodes DOIVENT prendre trois paramètres de types int, CardInfo et PlayableCard, et renvoyer une Texture2D.</p>
+<p>Le paramètre int représente le coût de la carte, et les paramètres CardInfo et PlayableCard représentent les objets actuellement vérifiés. Remarquez que le paramètre PlayableCard peut être null.</p>
+<pre><code class="lang-c#">public static Texture2D TextureMethod(int cardCost, CardInfo info, PlayableCard card)
+{
+    return TextureHelper.GetImageAsTexture($&quot;myCost_{cardCost}&quot;);
+}
+
+public static Texture2D PixelTextureMethod(int cardCost, CardInfo info, PlayableCard card)
+{
+    return TextureHelper.GetImageAsTexture($&quot;myCost_pixel_{cardCost}&quot;);
+
+    // pour laisser l’API ajouter les nombres de cumul, vous pouvez plutôt fournir une texture de 7 × 8 pixels, comme ceci :
+    // return Part2CardCostRender.CombineIconAndCount(cardCost, TextureHelper.GetImageAsTexture(&quot;myCost_pixel_7x8&quot;));
+}
+</code></pre><p>Les textures des coûts de carte varient selon la partie du jeu où ils sont affichés.
+Dans la partie 1, les textures doivent mesurer 64 × 28 pixels. Dans la partie 2, elles peuvent mesurer au maximum 30 × 8 ou 7 × 8 pixels (voir ci-dessus). La partie 3 n’impose aucune taille, mais elles ne doivent pas dépasser 300 × 78 pixels.</p>
+<h3 id="negative-costs-cost-tier-and-turn-2-play">Coûts négatifs, niveau de coût et jouabilité au tour 2</h3>
+<p>L’API vous permet de définir si le jeu doit prendre en compte les coûts négatifs.
+La valeur est false par défaut : l’API interprète donc les coûts négatifs des cartes comme 0 (sans modifier la valeur réellement attribuée).</p>
+<p>Utilisez SetCanBeNegative pour modifier cette valeur, ou changez directement le champ CanBeNegative.</p>
+<p>Le niveau de coût est un entier qui représente le prix d’une carte ; chaque type de coût contribue à ce niveau selon sa propre formule.
+Par exemple, le niveau de coût des os est calculé par (amount / 3), arrondi à l’entier inférieur.</p>
+<p>Par défaut, les coûts personnalisés ne sont pas pris en compte dans le calcul du niveau de coût d’une carte.
+Vous pouvez corriger cela avec SetCostTier afin de définir la fonction à utiliser.</p>
+<pre><code class="lang-c#">public static void Init()
+{
+    FullCardCost cost = CardCostManager.Register(InscryptionAPIPlugin.ModGUID, &quot;TestCost&quot;, typeof(TestCost), Texture3D, TexturePixel);
+
+    cost.SetCostTier(CostTier);
+}
+
+public static int CostTier(int amount)
+{
+    return Mathf.FloorToInt(amount / 2f);
+}
+</code></pre><p>La mécanique de main équitable est un élément essentiel du gameplay d’Inscryption :
+au début d’un combat, le jeu vous donne au moins une carte jouable immédiatement, ainsi qu’une carte jouable au plus tard au deuxième tour.</p>
+<p>Par défaut, lorsque le jeu vérifie si une carte à coût personnalisé peut être jouée avant le deuxième tour, il renvoie true, même si ce n’est pas le cas.</p>
+<p>Pour corriger cela, définissez la fonction CanBePlayedByTurn2WithHand de votre coût (oui, son nom est long) :</p>
+<pre><code class="lang-c#">public static void Init()
+{
+    CardCostManager.FullCardCost fullCardCost = CardCostManager.Register(InscryptionAPIPlugin.ModGUID, &quot;TestCost&quot;, typeof(TestCost), Texture3D, TexturePixel);
+    fullCardCost.SetCanBePlayedByTurn2WithHand(CanBePlayed);
+}
+
+// amount correspond au montant du coût de la carte, et hand à la liste des cartes dans la main du joueur
+public static bool CanBePlayed(int amount, CardInfo card, List&lt;CardInfo&gt; hand)
+{
+    // TestCost reprend simplement le fonctionnement de l’énergie ; toute carte coûtant 2 ou moins peut donc être jouée au deuxième tour
+    return amount &lt;= 2;
+}
+</code></pre><h3 id="cost-choice-nodes">Nœuds de choix des coûts</h3>
+<p>Pour rendre votre coût sélectionnable aux nœuds de choix de coûts de la partie 1, l’API fournit une méthode :</p>
+<pre><code class="lang-c#">public static void Init()
+{
+    CardCostManager.FullCardCost fullCardCost = CardCostManager.Register(InscryptionAPIPlugin.ModGUID, &quot;TestCost&quot;, typeof(TestCost), Texture3D, TexturePixel);
+
+    // si true, attribue au coût un ResourceType personnalisé pour qu’il puisse apparaître aux nœuds de choix de coûts.
+    // rewardBack est la texture affichée au nœud de choix ; ses dimensions sont de 125 × 190 pixels
+    fullCardCost.SetFoundAtChoiceNodes(isChoice: true, rewardBack: (Texture2D)ResourceBank.Get&lt;Texture&gt;(&quot;Art/Cards/RewardBacks/card_rewardback_bird&quot;));
+}
+</code></pre><p>En regardant le code ci-dessus, vous vous demandez peut-être ce qu’est un ResourceType.
+En bref, le jeu utilise ResourceType pour déterminer quels coûts proposer au joueur, puis quelles cartes celui-ci peut recevoir.</p>
+<h4 id="different-resource-amounts">Quantités de ressources différentes</h4>
+<p>En plus du ResourceType, le jeu peut différencier plusieurs quantités de cette ressource lorsqu’il propose des choix.
+Par défaut, un coût personnalisé proposé à un nœud de choix permet de recevoir toute carte valide ayant ce coût, quelle que soit la quantité de ressources nécessaire.</p>
+<p>Cela ressemble au fonctionnement des os et de l’énergie. Mais que faire si vous souhaitez que votre coût fonctionne comme le sang ?
+Vous souhaitez pouvoir choisir une carte coûtant 1, 2 ou 3 unités de votre ressource ?
+Il vous suffit alors d’utiliser une variante de SetFoundAtChoiceNodes, comme suit :</p>
+<pre><code class="lang-c#">public static void Init()
+{
+    CardCostManager.FullCardCost fullCardCost = CardCostManager.Register(InscryptionAPIPlugin.ModGUID, &quot;TestCost&quot;, typeof(TestCost), Texture3D, TexturePixel);
+
+    // dans cette version de la méthode, vous devez fournir un Func au lieu d’une Texture2D.
+    // ce Func détermine la texture rewardback appropriée pour chaque quantité valide.
+    fullCardCost.SetFoundAtChoiceNodes(isChoice: true, rewardBackFunc: GetRewardBack, 1, 2, 4);
+
+    // au prochain nœud de choix de coûts, nous pourrons choisir entre des cartes coûtant 1, 2 ou 4 TestCost.
+}
+</code></pre><p>Vous pouvez aussi définir le champ « ChoiceAmounts » de l’objet FullCardCost avec un tableau d’entiers contenant les quantités.</p>
+<h4 id="grouping-different-costs">Regrouper différents coûts</h4>
+<p>Si vous ajoutez plusieurs coûts personnalisés au jeu, vous voudrez peut-être les regrouper dans un seul choix.
+Ils sont peut-être liés entre eux, ou vous souhaitez éviter d’écarter d’autres choix du nœud.
+Dans les deux cas, l’API propose cette fonctionnalité.</p>
+<pre><code class="lang-c#">private void Example()
+{
+    FullCardCost cost = CardCostManager.Register(...);
+    cost.ChoiceAmounts = new int[] { 1, 4, 7 };
+}
+</code></pre><p>Pour regrouper des coûts personnalisés, ils doivent avoir la même valeur ResourceType.</p>
+<pre><code class="lang-c#">public static void Init()
+{
+    // commençons par marquer l’un de nos coûts comme sélectionnable
+    CardCostManager.FullCardCost fullCardCost = CardCostManager.Register(InscryptionAPIPlugin.ModGUID, &quot;TestCost&quot;, typeof(TestCost), Texture3D, TexturePixel);
+    fullCardCost.SetFoundAtChoiceNodes(isChoice: true, rewardBack: (Texture2D)ResourceBank.Get&lt;Texture&gt;(&quot;Art/Cards/RewardBacks/card_rewardback_bird&quot;));
+
+    // lors de la création des coûts suivants, définissons leur ResourceType sur celui du premier coût
+    CardCostManager.FullCardCost fullCardCost2 = CardCostManager.Register(InscryptionAPIPlugin.ModGUID, &quot;TestCost2&quot;, typeof(TestCost2), Texture3D2, TexturePixel2);
+    fullCardCost2.ResourceType = fullCardCost.ResourceType;
+}
+</code></pre><p>Les coûts groupés ne sont pas compatibles avec les choix à quantités multiples : si l’un des coûts groupés définit plusieurs quantités possibles, celles-ci seront ignorées.</p>
+<h3 id="adding-costs-to-cards">Ajouter des coûts aux cartes</h3>
+<p>Les coûts personnalisés sont ajoutés aux cartes au moyen du système de propriétés étendues de l’API, et sont accessibles de la même façon.
+Pour plus de clarté, l’API fournit des méthodes d’extension qui permettent de définir le coût personnalisé d’un CardInfo :</p>
+<pre><code class="lang-c#">public void AddCard()
+{
+    CardInfo info = CardManager.New(&quot;myMod&quot;, &quot;custom_card&quot;, &quot;Card&quot;, 1, 1);
+    info.SetCustomCost(&quot;TestCost&quot;, 1);
+
+    int cost = info.GetCustomCost(&quot;Test&quot;) // égal à 1
+}
+</code></pre><h3 id="custom-costs-for-death-cards">Coûts personnalisés pour les cartes de mort</h3>
+<p>Les cartes de mort ne sont pas, à proprement parler, des cartes : ce sont des modifications appliquées à une carte modèle.</p>
+<p>Par conséquent, leur ajouter une propriété étendue ne suffit pas, car les propriétés s’appliquent à TOUS les exemplaires de la carte.
+Pour créer une carte de mort avec un coût de jeu personnalisé, créez une nouvelle carte, puis ajoutez des propriétés à son CardInfo.</p>
+<p>Heureusement, DeathCardManager de l’API s’occupe de tout cela.
+CreateCustomDeathCard() renvoie un nouveau CardInfo représentant votre carte de mort personnalisée. Les données du CardModificationInfo transmis servent à définir son nom, ses statistiques, etc.</p>
+<pre><code class="lang-c#">private void AddCustomDeathCard()
+{
+    CardModificationInfo deathCardMod = new CardModificationInfo(2, 2)
+        .SetNameReplacement(&quot;Mabel&quot;).SetSingletonId(&quot;wstl_mabel&quot;)
+        .SetBonesCost(2).AddAbilities(Ability.SplitStrike)
+        .SetDeathCardPortrait(CompositeFigurine.FigurineType.SettlerWoman, 5, 2)
+        .AddCustomCostId(&quot;CustomCost&quot;, 1);
+
+    // vous pouvez ensuite ajouter votre carte de mort à la liste des modifications de carte de mort par défaut comme suit
+    DeathCardManager.AddDefaultDeathCard(deathCardMod);
+}
+</code></pre><h2 id="further-functionality">Fonctionnalités supplémentaires</h2>
+<p>Dans les anciennes versions de l’API, l’ajout de coûts personnalisés (ou du moins de leurs textures) était géré par les correctifs communautaires.</p>
+<p>Ces méthodes sont toujours disponibles ; cette section explique comment les utiliser pour ajouter des textures de coût à l’ancienne.</p>
+<pre><code class="lang-c#">using InscryptionCommunityPatch.Card;
+using InscryptionAPI.Helpers;
+
+Part1CardCostRender.UpdateCardCost += delegate(CardInfo card, List&lt;Texture2D&gt; costs)
+{
+    int myCustomCost = card.GetExtensionPropertyAsInt(&quot;myCustomCardCost&quot;) ?? 0; // GetExtensionPropertyAsInt peut renvoyer null ; pensez à le vérifier
+    if (myCustomCost &gt; 0)
+        costs.Add(TextureHelper.GetImageAsTexture($&quot;custom_cost_{myCustomCost}.png&quot;));
+}
+</code></pre><p>Pour ajouter des coûts personnalisés à la partie 2, deux méthodes principales s’offrent à vous :</p>
+<pre><code class="lang-c#">using InscryptionCommunityPatch.Card;
+using InscryptionAPI.Helpers;
+
+// pour laisser l’API ajouter les nombres de cumul, fournissez une texture de 7 × 8 représentant l’icône du coût.
+Part2CardCostRender.UpdateCardCost += delegate(CardInfo card, List&lt;Texture2D&gt; costs)
+{
+    int myCustomCost = card.GetExtensionPropertyAsInt(&quot;myCustomCardCost_pixel&quot;) ?? 0;
+    if (myCustomCost &gt; 0)
+    {
+        Texture2D customCostTexture = TextureHelper.GetImageAsTexture($&quot;custom_cost_pixel.png&quot;);
+        costs.Add(Part2CardCostRender.CombineIconAndCount(myCustomCost, customCostTexture));
+    }
+}
+
+// pour mieux contrôler les textures du coût, ou ne pas afficher de nombres de cumul, fournissez une texture de 30 × 8 pour votre coût personnalisé.
+Part2CardCostRender.UpdateCardCost += delegate(CardInfo card, List&lt;Texture2D&gt; costs)
+{
+    int myCustomCost = card.GetExtensionPropertyAsInt(&quot;myCustomCardCost_pixel&quot;) ?? 0;
+    if (myCustomCost &gt; 0)
+    {
+        costs.Add(TextureHelper.GetImageAsTexture($&quot;custom_cost_{myCustomCost}_pixel.png&quot;));
+    }
+}
+</code></pre><h3 id="act-3">Partie 3</h3>
+<p>Les coûts des cartes de la partie 3 sont un peu plus complexes, car ils sont représentés par des objets 3D plutôt que par de simples textures plates.</p>
+<p>En pratique, cela vous donne davantage de contrôle sur l’apparence du coût que dans les autres actes.</p>
+<p>Deux événements de coût personnalisé sont à utiliser :
+<code>Part3CardCostRender.UpdateCardCostSimple</code> fournit un moyen rapide d’ajouter ou de modifier les textures de coût affichées sur la carte.
+<code>Part3CardCostRender.UpdateCardCostComplex</code> fournit des fonctionnalités plus avancées et permet de modifier directement le coût personnalisé <code>GameObject</code> afin d’y associer autant d’objets ou de composants supplémentaires que vous le souhaitez.</p>
+<h4 id="basic-card-cost">Coût de carte simple</h4>
+<p>Pour afficher un coût de carte simple, préparez une icône représentant une unité de votre coût personnalisé. Par exemple, pour une monnaie, utilisez une icône représentant une unité dépensée (par exemple, le symbole <code>$</code>). Vous choisissez sa largeur et sa hauteur, mais elle sera placée dans une zone de 300 × 73 pixels : sa hauteur ne doit pas dépasser 73 pixels et plus elle est large, moins il sera possible d’en afficher.</p>
+<p>La méthode d’aide <code>Part3CardCostRender.GetIconifiedCostTexture</code> prend une de ces icônes et une valeur de coût, puis génère deux textures affichant le coût total. La première est la texture par défaut (albédo), la seconde est émissive. Si la zone de 300 × 73 pixels permet de répéter l’icône suffisamment de fois, elle le fait ; sinon, le coût est affiché sur un écran à 7 segments.</p>
+<p>Dans l’exemple d’un « coût en monnaie », l’icône est le symbole <code>$</code> :</p>
+<ul>
+<li>Un coût de 3 serait affiché sous la forme <code>$$$</code></li>
+<li>Un coût de 10 serait affiché sous la forme <code>$ x10</code></li>
+</ul>
+<p>Il ne vous reste ensuite qu’à vous abonner à l’événement. Chaque coût personnalisé est représenté par un objet <code>CustomCostRenderInfo</code>, qui contient les textures et objets de jeu utilisés pour afficher le coût sur la carte. Chacun doit avoir un identifiant unique pour pouvoir être retrouvé. Dans cet exemple, l’identifiant n’est pas particulièrement utile puisque nous n’utiliserons pas la seconde partie de l’événement, mais il reste obligatoire.</p>
+<pre><code class="lang-C#">using InscryptionCommunityPatch.Card;
+using InscryptionAPI.Helpers;
+
+MyIconTexture = TextureHelper.GetImageAsTexture(&quot;cost_icon.png&quot;);
+Part3CardCostRender.UpdateCardCostSimple += delegate(CardInfo card, List&lt;Part3CardCostRender.CustomCostRenderInfo&gt; costs)
+{
+    int myCustomCost = card.GetExtensionPropertyAsInt(&quot;myCustomCardCost&quot;);
+    costs.add(new (&quot;MyCustomCost&quot;, Part3CardCostRender.GetIconifiedCostTexture(MyIconTexture, myCustomCost)));
+}
+</code></pre><h3 id="advanced-card-costs">Coûts de carte avancés</h3>
+<p>Vous pouvez aussi modifier directement les coûts des cartes en leur ajoutant des objets de jeu avec l’événement <code>UpdateCardCostComplex</code>. Cette méthode vous laisse une liberté créative totale, mais exige une bonne maîtrise du moteur Unity.</p>
+<p>Pour cela, n’ajoutez aucune texture aux informations de rendu lors du premier événement. Vous pourrez ensuite accéder au <code>GameObject</code> lors du second événement et le modifier à votre guise :</p>
+<pre><code class="lang-C#">using InscryptionCommunityPatch.Card;
+using InscryptionAPI.Helpers;
+using UnityEngine;
+
+Part3CardCostRender.UpdateCardCostSimple += delegate(CardInfo card, List&lt;Part3CardCostRender.CustomCostRenderInfo&gt; costs)
+{
+    costs.add(new (&quot;MyCustomCost&quot;));
+}
+
+Part3CardCostRender.UpdateCardCostComplex += delegate(CardInfo card, List&lt;Part3CardCostRender.CustomCostRenderInfo&gt; costs)
+{
+    GameObject costObject = costs.Find(c =&gt; c.name.Equals(&quot;MyCustomCost&quot;)).CostContainer;
+    // Je peux maintenant ajouter directement des éléments à l’objet de coût.
+}
+</code></pre></article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+              </div>
+          
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+              <h5>Dans cet article</h5>
+              <div></div>
+              <!-- <p><a class="back-to-top" href="#top">Retour en haut</a><p> -->
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Retour en haut</a>
+            </span>
+            <div class="pull-left">
+              
+              <span>Généré par <strong>DocFX</strong></span>
+            </div>
+            <div class="toggle-mode pull-right visible-sm visible-xs">
+              <div class="icon">
+                <i aria-hidden="true">☀</i>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="switch-style-m">
+                <span class="slider round"></span>
+              </label>
+              <div class="icon">
+                <i aria-hidden="true">☾</i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

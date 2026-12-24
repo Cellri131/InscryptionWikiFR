@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="fr">
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Ajouter des sections personnalisées | InscryptionAPI</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Adding Custom Sections | InscryptionAPI ">
+    <meta name="generator" content="docfx 2.59.0.0">
+    
+    <link rel="shortcut icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    <meta property="docfx:newtab" content="true">
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Afficher la navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding API">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Rechercher" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Résultats de recherche pour <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="Premier" data-prev="Précédent" data-next="Suivant" data-last="Dernier"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Afficher / masquer la table des matières</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h2 id="adding-custom-sections">Ajouter des sections personnalisées</h2>
+
+<p>Dans certains cas, vous pouvez vouloir ajouter une section entière au guide des règles.
+La procédure peut devenir assez technique ; vous trouverez ci-dessous un exemple montrant comment configurer au mieux votre nouvelle section du guide des règles.</p>
+<p>Une fois la configuration terminée, appelez RuleBookManager.New() avec les arguments requis.</p>
+<pre><code class="lang-c#">RuleBookManager.New(
+    MyPluginGuid, // identifiant unique de votre mod
+    PageRangeType.Boons, // PageRangeType dont nous voulons reprendre le style des pages
+    &quot;Mod Tribes&quot;, // nom de la sous-section affiché à la fin de l’en-tête
+    GetInsertPosition, // Fonction qui détermine où insérer notre section dans le guide des règles
+    CreatePages, // Fonction qui crée les pages de notre section personnalisée
+    headerPrefix: null, // argument facultatif ; si sa valeur est null, il sera créé automatiquement
+    getStartingNumberFunc: GetStartingNumber, // argument facultatif ; si sa valeur est null, le numéro de départ sera 1
+    fillPageAction: FillPage // facultatif également ; à définir pour afficher des noms, descriptions personnalisés, etc.
+    );
+</code></pre><p>Cette méthode renvoie un objet FullRuleBookRangeInfo représentant votre section personnalisée, que vous pouvez ensuite modifier.</p>
+<p>Vous pouvez transmettre des méthodes STATIC comme arguments Func et Partieion lors de la création de votre section personnalisée.</p>
+<pre><code class="lang-c#">// ---IMPORTANT---
+// la valeur de retour et les paramètres DOIVENT correspondre à ceux du Func
+
+// partie du guide des règles où insérer cette section
+// comme nous utilisons le style BoonPage, nos pages seront insérées APRÈS la section des bienfaits
+private static int GetInsertPosition(PageRangeInfo pageRangeInfo, List&lt;RuleBookPageInfo&gt; pages)
+{
+    return pages.FindDernierIndex(rbi =&gt; rbi.pagePrefab == pageRangeInfo.rangePrefab) + 1;
+}
+
+private static List&lt;RuleBookPageInfo&gt; CreatePages(RuleBookInfo instance, PageRangeInfo currentRange, AbilityMetaCategory metaCategory)
+{
+    // dans cet exemple, nous ajoutons au guide des règles une section consacrée aux tribus personnalisées
+    // pour chaque tribu personnalisée, nous créons une page et définissons pageId avec l’énumération de la tribu afin de la réutiliser ensuite
+    List&lt;TribeManager.TribeInfo&gt; allTribes = TribeManager.NewTribes.ToList();
+    List&lt;RuleBookPageInfo&gt; retval = new();
+    foreach (var tribe in allTribes)
+    {
+        RuleBookPageInfo page = new();
+        page.pageId = tribe.tribe.ToString();
+        retval.Add(page);
+    }
+    return retval;
+}
+
+private static int GetStartingNumber(List&lt;RuleBookPageInfo&gt; addedPages)
+{
+    return (int)Tribe.NUM_TRIBES; // comme nous ne traitons que les tribus ajoutées par des mods, la numérotation commence à 7.
+}
+
+private static void FillPage(RuleBookPage page, string pageId, object[] otherArgs)
+{
+    // pour modifier la description de la page, vous DEVEZ la convertir vers le type de page voulu, comme indiqué
+    if (page is BoonPage boonPage &amp;&amp; int.TryParse(pageId, out int id))
+    {
+        TribeManager.TribeInfo tribe = TribeManager.NewTribes.PremierOrDefault(x =&gt; x.tribe == (Tribe)id);
+        if (tribe != null)
+        {
+            // nous utilisons le nom interne de chaque tribu comme titre de page
+            // nous remplaçons aussi les occurrences du mot « tribe » dans le nom, le cas échéant, pour une lecture plus naturelle
+            boonPage.nameTextMesh.text = Localization.Translate(tribe.name.ToLowerInvariant().Replace(&quot;tribe&quot;, &quot;&quot;));
+
+            // pour décrire chaque tribu sur sa page, nous définirions les descriptions ici
+            boonPage.descriptionTextMesh.text = &quot;&quot;;
+
+            // les pages de bienfait possèdent deux moteurs de rendu (un à gauche et un à droite)
+            // dans cet exemple, nous voulons leur attribuer la même texture
+            boonPage.iconRenderer.material.mainTexture = boonPage.iconRenderer2.material.mainTexture = tribe.icon.texture;
+        }
+    }
+}
+</code></pre><h2 id="useful-information-on-rulebookpages">Informations utiles sur RuleBookPages</h2>
+<p>Pour remplir le contenu de vos pages personnalisées, il est important de comprendre leur style et les champs auxquels vous aurez accès.</p>
+<p>Lorsque la méthode FillPage() de votre section personnalisée est appelée, seuls certains éléments du RuleBookPageInfo actuel vous sont fournis.
+Si vous comptez utiliser autre chose que pageId pour remplir vos pages, vous devez connaître l’ordre des objets dans le tableau afin d’y accéder correctement.</p>
+<h3 id="abilitypage">AbilityPage</h3>
+<p>La texture de l’icône de capacité est placée à gauche de la.</p>
+<p>otherArgs : headerText, ability, fillerAbilityIds</p>
+<p>Champs de la classe :</p>
+<ul>
+<li>AbilityPageContent <em>mainAbilityGroup</em></li>
+</ul>
+<h3 id="staticonpage">StatIconPage</h3>
+<p>La texture de l’icône de statistique est placée à gauche de son nom.</p>
+<p>otherArgs : headerText</p>
+<p>Champs de la classe :</p>
+<ul>
+<li>Renderer <em>iconRenderer</em></li>
+<li>TextMeshPro <em>nameTextMesh</em></li>
+<li>TextMeshPro <em>descriptionTextMesh</em></li>
+</ul>
+<h3 id="boonpage">BoonPage</h3>
+<p>Les textures du bienfait sont placées à gauche et à droite de la page (l’icône de droite est inversée horizontalement).</p>
+<p>otherArgs : headerText, boon</p>
+<p>Champs de la classe :</p>
+<ul>
+<li>Renderer <em>iconRenderer</em></li>
+<li>Renderer <em>iconRenderer2</em></li>
+<li>TextMeshPro <em>nameTextMesh</em></li>
+<li>TextMeshPro <em>descriptionTextMesh</em></li>
+</ul>
+<h3 id="itempage">ItemPage</h3>
+<p>Le rulebookSprite de l’objet est placé à gauche de la.</p>
+<p>otherArgs : headerText</p>
+<p>Champs de la classe :</p>
+<ul>
+<li>Renderer <em>iconRenderer</em></li>
+<li>TextMeshPro <em>nameTextMesh</em></li>
+<li>TextMeshPro <em>descriptionTextMesh</em></li>
+<li>Transform <em>itemModelParent</em></li>
+<li>GameObject <em>itemModel</em></li>
+</ul>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+              </div>
+          
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+              <h5>Dans cet article</h5>
+              <div></div>
+              <!-- <p><a class="back-to-top" href="#top">Retour en haut</a><p> -->
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Retour en haut</a>
+            </span>
+            <div class="pull-left">
+              
+              <span>Généré par <strong>DocFX</strong></span>
+            </div>
+            <div class="toggle-mode pull-right visible-sm visible-xs">
+              <div class="icon">
+                <i aria-hidden="true">☀</i>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="switch-style-m">
+                <span class="slider round"></span>
+              </label>
+              <div class="icon">
+                <i aria-hidden="true">☾</i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

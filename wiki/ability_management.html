@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="fr">
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Gestion des capacités | InscryptionAPI </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Gestion des capacités | InscryptionAPI ">
+    <meta name="generator" content="docfx 2.59.0.0">
+    
+    <link rel="shortcut icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    <meta property="docfx:newtab" content="true">
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Afficher la navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding API">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Rechercher" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Résultats de recherche pour <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="Premier" data-prev="Précédent" data-next="Suivant" data-last="Dernier"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Afficher / masquer la table des matières</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h2 id="ability-management">Gestion des capacités</h2>
+
+<hr>
+<p>Malheureusement, les capacités sont un peu plus difficiles à gérer que les cartes.
+Tout d’abord, elles sont associées à un type « AbilityBehaviour » que vous devez implémenter.
+Ensuite, la texture de la capacité n’est pas stockée dans l’objet AbilityInfo lui-même : elle est gérée séparément (curieusement, l’icône en pixels se trouve bien dans AbilityInfo, mais nous n’entrerons pas dans ces détails).</p>
+<p>Quoi qu’il en soit, l’API vous aidera à gérer tout cela grâce à la classe AbilityManager. Créez un objet AbilityInfo, puis appelez AbilityManager.Add avec cet objet, la texture de l’icône et le type qui implémente la capacité.</p>
+<p>Les capacités héritent de DiskCardGame.AbilityBehaviour.</p>
+<pre><code class="lang-c#">AbilityInfo myinfo = ...;
+Texture2D myTexture = ...;
+AbilityManager.Add(MyPlugin.guid, myInfo, typeof(MyAbilityType), myTexture);
+</code></pre><p>Vous pouvez également utiliser la méthode AbilityManager.New pour simplifier une partie de ce processus :</p>
+<pre><code class="lang-c#">AbilityInfo myInfo = AbilityManager.New(MyPlugin.guid, &quot;Ability Name&quot;, &quot;Ability Description&quot;, typeof(MyAbilityType), &quot;/art/my_icon.png&quot;);
+</code></pre><p>Il existe également des méthodes d’extension pour vous aider :</p>
+<pre><code class="lang-c#">AbilityManager.New(MyPlugin.guid, &quot;Ability Name&quot;, &quot;Ability Description&quot;, typeof(MyAbilityType), &quot;/art/my_icon.png&quot;)
+    .SetDefaultPart1Ability()
+    .SetPixelIcon(&quot;/art/my_pixel_icon.png&quot;);
+</code></pre><h3 id="ability-extensions">Extensions de capacités</h3>
+<hr>
+<ul>
+<li><strong>SetCustomFlippedTexture:</strong> Permet de définir une texture personnalisée pour la capacité lorsqu’elle appartient à l’adversaire.</li>
+<li><strong>SetPixelIcon:</strong> Permet de définir la texture utilisée pour l’affichage d’une carte en mode GBC.</li>
+<li><strong>AddMetaCategories:</strong> Ajoute des métacatégories à la capacité, sans créer de doublons.</li>
+<li><strong>SetDefaultPart1Ability:</strong> Fait apparaître cette capacité dans le guide des règles de la partie 1 et de façon aléatoire sur les cartes de niveau intermédiaire du marchand et sur les totems.</li>
+<li><strong>SetDefaultPart3Ability:</strong> Fait apparaître cette capacité dans le guide des règles de la partie 3 et la rend disponible dans le créateur de cartes (veillez à indiquer un niveau de puissance approprié !).</li>
+<li><strong>SetActivated:</strong> Détermine si la capacité est activable. Les capacités activables peuvent être cliquées pour déclencher un effet.</li>
+<li><strong>SetPassive:</strong> Détermine si la capacité est passive. Les capacités passives n’ont pas d’effet.</li>
+<li><strong>SetOpponentUsable:</strong> Détermine si l’adversaire peut utiliser la capacité (par exemple, lors d’un combat de totems).</li>
+<li><strong>SetConduit:</strong> Détermine si la capacité peut servir à compléter des circuits.</li>
+<li><strong>SetConduitCell:</strong> Détermine si la capacité est une cellule de conduit. L’effet exact de ce paramètre n’est pas connu.</li>
+<li><strong>SetCanStack:</strong> Détermine si plusieurs exemplaires de la capacité se cumulent et s’activent chacun une fois. Peut également contrôler le cumul lorsque la carte évolue (voir ci-dessous).</li>
+<li><strong>SetTriggersOncePerStack:</strong> Détermine si la capacité (lorsqu’elle se cumule) ne se déclenche qu’une seule fois par cumul. Il existe un « comportement particulier » qui fait que les capacités cumulables se déclenchent deux fois par cumul après l’évolution d’une carte.</li>
+</ul>
+<h2 id="programming-abilities">Programmer des capacités</h2>
+<hr>
+<p>Une capacité nécessite une instance d’AbilityInfo contenant ses informations, mais aussi une classe personnalisée héritant d’AbilityBehaviour qui décrit son fonctionnement.</p>
+<p>AbilityBehaviour contient de nombreuses méthodes virtuelles. Pour chaque événement pouvant survenir pendant un combat, vous trouverez une méthode « RespondsToXXX » et une méthode « OnXXX » à redéfinir. « RespondsToXXX » indique si votre capacité réagit à l’événement : vous devez y renvoyer true pour que la capacité s’active. Implémentez ensuite son comportement personnalisé dans « OnXXX ».</p>
+<p>Voici un exemple tiré du jeu de base :</p>
+<pre><code class="lang-c#">public class Sharp : AbilityBehaviour
+{
+    public override Ability Ability =&gt; Ability.Sharp;
+
+    public override bool RespondsToTakeDamage(PlayableCard source) =&gt; source != null &amp;&amp; source.Health &gt; 0;
+
+    public override IEnumerator OnTakeDamage(PlayableCard source)
+    {
+        yield return base.PreSuccessfulTriggerSequence();
+        base.Card.Anim.StrongNegationEffect();
+        yield return new WaitForSeconds(0.55f);
+        yield return source.TakeDamage(1, base.Card);
+        yield return base.LearnAbility(0.4f);
+        yield break;
+    }
+}
+</code></pre><h3 id="stat-icons">Icônes de statistiques</h3>
+<p>Les icônes de statistiques sont des capacités particulières qui modifient spécifiquement les statistiques de santé et/ou d’attaque d’une carte.</p>
+<p>Une icône de statistique nécessite une instance de StatIconInfo contenant les informations sur la capacité, ainsi qu’une classe personnalisée héritant de VariableStatBehaviour qui en décrit le fonctionnement.</p>
+<p>Pour implémenter un comportement de statistique variable, vous devez implémenter la méthode abstraite GetStatValues. Elle renvoie un tableau d’entiers : l’index 0 correspond à la puissance d’attaque variable et l’index 1 à la santé variable.</p>
+<p>Voici un exemple tiré du jeu de base :</p>
+<pre><code class="lang-c#">public class BellProximity : VariableStatBehaviour
+{
+    protected override SpecialStatIcon IconType =&gt; SpecialStatIcon.Bell;
+
+    protected override int[] GetStatValues()
+    {
+        int num = BoardManager.Instance.PlayerSlotsCopy.Count - base.PlayableCard.Slot.Index;
+        int[] array = new int[2];
+        array[0] = num;
+        return array;
+    }
+}
+</code></pre><p>REMARQUE : veillez à ne pas rendre la logique de GetStatValues trop complexe. Cette méthode est appelée à chaque image ! Une logique trop lourde peut fortement ralentir le jeu.</p>
+<h3 id="special-triggered-abilities">Capacités déclenchées spéciales</h3>
+<p>Les capacités à déclenchement spécial ressemblent beaucoup aux capacités ordinaires, mais elles sont « invisibles » pour le joueur : elles n’ont ni icône ni entrée dans le guide des règles.
+L’API correspondante est donc très simple.
+Il vous suffit de fournir le GUID de votre plugin, le nom de la capacité et le type qui l’implémente ; l’API renverra un wrapper contenant l’identifiant de la capacité spéciale créée.</p>
+<p>Les capacités à déclenchement spécial héritent de DiskCardGame.SpecialCardBehaviour.</p>
+<pre><code class="lang-c#">public readonly static SpecialTriggeredAbility MyAbilityID = SpecialTriggeredAbilityManager.Add(MyPlugin.guid, &quot;Special Ability&quot;, typeof(MySpecialTriggeredAbility)).Id;
+</code></pre><p>Vous pouvez maintenant ajouter MyAbilityID aux objets CardInfo.</p>
+<p>Les capacités spéciales se programment comme les capacités ordinaires, mais elles n’ont pas d’objet de métadonnées associé (puisqu’elles ne sont ni décrites ni documentées pour le joueur) et héritent de SpecialCardBehaviour plutôt que d’AbilityBehaviour.</p>
+<p>Voici un exemple tiré du jeu de base :</p>
+<pre><code class="lang-c#">public class TrapSpawner : SpecialCardBehaviour
+{
+    public override bool RespondsToDie(bool wasSacrifice, PlayableCard killer) =&gt; base.PlayableCard.OnBoard;
+
+    public override IEnumerator OnDie(bool wasSacrifice, PlayableCard killer)
+    {
+        yield return new WaitForSeconds(0.35f);
+        yield return BoardManager.Instance.CreateCardInSlot(CardLoader.GetCardByName(&quot;Trap&quot;), base.PlayableCard.Slot, 0.1f, true);
+        yield return new WaitForSeconds(0.35f);
+        yield break;
+    }
+}
+</code></pre><p>Remarquez que le code utilise « base.PlayableCard » plutôt que « base.Card ».
+Gardez ce point à l’esprit lorsque vous créez des capacités spéciales.</p>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+              </div>
+          
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+              <h5>Dans cet article</h5>
+              <div></div>
+              <!-- <p><a class="back-to-top" href="#top">Retour en haut</a><p> -->
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Retour en haut</a>
+            </span>
+            <div class="pull-left">
+              
+              <span>Généré par <strong>DocFX</strong></span>
+            </div>
+            <div class="toggle-mode pull-right visible-sm visible-xs">
+              <div class="icon">
+                <i aria-hidden="true">☀</i>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="switch-style-m">
+                <span class="slider round"></span>
+              </label>
+              <div class="icon">
+                <i aria-hidden="true">☾</i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

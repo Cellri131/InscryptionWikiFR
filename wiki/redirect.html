@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="fr">
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Ajouter des redirections de texte | InscryptionAPI </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Ajouter des redirections de texte | InscryptionAPI ">
+    <meta name="generator" content="docfx 2.59.0.0">
+    
+    <link rel="shortcut icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    <meta property="docfx:newtab" content="true">
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Afficher la navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding API">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Rechercher" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Résultats de recherche pour <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="Premier" data-prev="Précédent" data-next="Suivant" data-last="Dernier"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Afficher / masquer la table des matières</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="adding-text-redirects">Ajouter des redirections de texte</h1>
+
+<p>Made of Stone est une capacité du jeu de base qui annule les effets de Stinky et Touch of Death.
+Il s’agit d’un exemple de capacité dont le comportement dépend directement d’autres capacités. Au cours de la création de votre mod, vous pourriez avoir besoin de concevoir quelque chose de similaire, qu’il s’agisse d’une capacité, d’une icône de statistique ou d’autre chose.</p>
+<p>Dans ces cas-là, vous pouvez aider les joueurs à consulter facilement l’effet de ces capacités, sans qu’ils aient à parcourir tout le guide des règles pour s’en souvenir.</p>
+<p>C’est là qu’intervient l’API.</p>
+<p>Lors de la création d’une capacité, d’une icône de statistique, d’un bienfait, d’un objet ou d’une page personnalisée du guide des règles, vous pouvez transformer certains mots ou expressions de leur description en redirections vers d’autres pages.</p>
+<p>Elles fonctionnent comme des liens Web : les mots concernés sont colorés et soulignés, et un clic droit ouvre une autre page du guide des règles.</p>
+<p>Par exemple, pour créer des liens de Made of Stone vers Stinky et Touch of Death, procédez ainsi :</p>
+<pre><code class="lang-c#">AbilityInfo info = AbilitiesUtil.GetInfo(Ability.MadeOfStone);
+
+// notez que la chaîne fournie est sensible à la casse ; « touch of death » ne fonctionnerait pas
+info.SetAbilityRedirect(&quot;Touch of Death&quot;, Ability.Deathtouch, GameColors.Instance.red);
+info.SetAbilityRedirect(&quot;Stinky&quot;, Ability.DebuffEnemy, GameColors.Instance.orange);
+</code></pre><p>Sur la page de Made of Stone, le mot « Stinky » sera alors orange et renverra à sa page, tandis que « Touch of Death » sera rouge et renverra à la page correspondante.</p>
+<p>Vous pouvez également définir des redirections pour les icônes de statistiques, les objets, les bienfaits et les modifications d’emplacement :</p>
+<pre><code class="lang-c#">AbilityInfo info = AbilitiesUtil.GetInfo(Ability.MadeOfStone);
+info.SetBoonRedirect(&quot;effects&quot;, BoonData.Type.DoubleDraw, GameColors.Instance.gray);
+
+StatIconInfo stat = StatIconManager.AllStatIconInfos.Find(x =&gt; x.iconType == SpecialStatIcon.Ants);
+stat.SetItemRedirect(&quot;represented&quot;, &quot;Harpy Fan&quot;, GameColors.Instance.brightLimeGreen);
+</code></pre><p>Pour rediriger vers une page personnalisée du guide des règles, utilisez SetUniqueRedirect et fournissez une chaîne correspondant au <code>pageId</code> de la page, plutôt qu’un Ability ou Boon.Type.</p>
+<h2 id="text-colours">Couleurs du texte</h2>
+<p>Comme vous l’avez sans doute remarqué, chaque redirection prend un Color en argument.
+Comme on peut s’y attendre, cela modifie la couleur du texte pour indiquer qu’il est cliquable.
+Les exemples ci-dessus utilisent uniquement les couleurs fournies avec Inscryption, mais vous pouvez aussi créer et transmettre des couleurs personnalisées.</p>
+<p>Notez que certaines couleurs peuvent ne pas s’afficher comme prévu, en particulier dans la partie 1 en raison de son éclairage.
+Les couleurs inhabituelles n’ont pas toutes été testées dans chaque acte. Notez toutefois que, dans la partie 1, le texte bleu apparaît vert, tandis que le blanc et le jaune deviennent transparents sous un éclairage normal.</p>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+              </div>
+          
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+              <h5>Dans cet article</h5>
+              <div></div>
+              <!-- <p><a class="back-to-top" href="#top">Retour en haut</a><p> -->
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Retour en haut</a>
+            </span>
+            <div class="pull-left">
+              
+              <span>Généré par <strong>DocFX</strong></span>
+            </div>
+            <div class="toggle-mode pull-right visible-sm visible-xs">
+              <div class="icon">
+                <i aria-hidden="true">☀</i>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="switch-style-m">
+                <span class="slider round"></span>
+              </label>
+              <div class="icon">
+                <i aria-hidden="true">☾</i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

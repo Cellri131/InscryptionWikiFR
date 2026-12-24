@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="fr">
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Premiers pas : installation | InscryptionAPI</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Premiers pas : installation | InscryptionAPI">
+    <meta name="generator" content="docfx 2.59.0.0">
+    
+    <link rel="shortcut icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    <meta property="docfx:newtab" content="true">
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Afficher la navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding API">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Rechercher" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Résultats de recherche pour <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="Premier" data-prev="Précédent" data-next="Suivant" data-last="Dernier"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Afficher / masquer la table des matières</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h2 id="getting-started-installation">Premiers pas : installation</h2>
+
+<hr>
+<p>Pour commencer, nous allons voir comment installer BepInEx, l’environnement utilisé par tous les mods Inscryption. Cette étape est indispensable pour jouer à Inscryption avec des mods ; suivez donc attentivement les instructions suivantes.</p>
+<p><strong>SOUS LINUX ET SUR STEAM DECK :</strong> Vérifiez que le jeu est configuré pour utiliser <code>Proton</code> dans ses paramètres Steam. Le réglage devrait ressembler à ceci : <code>Change launch behaviour</code> -&gt; <code>Proton</code>.</p>
+<h3 id="installing-with-a-mod-manager">Installation avec un gestionnaire de mods</h3>
+<ol>
+<li>Téléchargez et installez <a href="https://www.overwolf.com/app/Thunderstore-Thunderstore_Mod_Manager">Thunderstore Mod Manager</a>, <a href="https://thunderstore.io/c/inscryption/p/Kesomannen/GaleModManager/">Gale</a> ou <a href="https://thunderstore.io/c/inscryption/p/ebkr/r2modman/">r2modman</a>.</li>
+<li>Cliquez sur <strong>Installer avec le gestionnaire de mods</strong> en haut de la page de <a href="https://thunderstore.io/c/inscryption/p/BepInEx/BepInExPack_Inscryption/">BepInEx</a>.</li>
+<li>Lancez le jeu depuis le gestionnaire de mods.</li>
+</ol>
+<p>Si vous rencontrez des problèmes avec les gestionnaires de mods, consultez l’un de ces serveurs Discord :</p>
+<ul>
+<li><strong>Discord d’assistance de Thunderstore :</strong> <a href="https://discord.gg/Fbz54kQAxg">ici</a></li>
+<li><strong>Discord d’assistance de R2ModMan :</strong> <a href="https://discord.gg/R85wjqa4WN">ici</a></li>
+<li><strong>Discord d’assistance de Gale Mod Manager :</strong> <a href="https://discord.gg/sfuWXRfeTt">ici</a></li>
+</ul>
+<h3 id="installing-manually">Installation manuelle</h3>
+<ol>
+<li>Installez <a href="https://thunderstore.io/package/download/BepInEx/BepInExPack_Inscryption/5.4.2305/">BepInEx</a> en cliquant sur <code>Manual Download</code> et extrayez le contenu dans un dossier. <strong>N’extrayez pas les fichiers dans le dossier du jeu !</strong></li>
+<li>Déplacez le contenu du dossier <code>BepInExPack_Inscryption</code> dans le dossier du jeu (où se trouve l’exécutable ; généralement ici : <code>C:\Program Files (x86)\Steam\steamapps\common\Inscryption</code>).</li>
+<li>Lancez le jeu. Si tout s’est bien passé, la console BepInEx apparaîtra sur votre bureau. Fermez le jeu une fois le chargement terminé.</li>
+<li>Installez <a href="https://inscryption.thunderstore.io/package/BepInEx/MonoMod_Loader_Inscryption/">MonoModLoader</a> et extrayez le contenu dans un dossier.</li>
+<li>Déplacez le contenu du dossier <code>patchers</code> dans <code>BepInEx/patchers</code> (créez les dossiers BepInEx mentionnés s’ils n’existent pas).</li>
+<li>Installez <a href="https://inscryption.thunderstore.io/package/API_dev/API/">Inscryption API</a> et extrayez le contenu dans un dossier.</li>
+<li>Déplacez le contenu du dossier <code>plugins</code> dans <code>BepInEx/plugins</code> et celui du dossier <code>monomod</code> dans <code>BepInEx/monomod</code>.</li>
+<li>Relancez le jeu. Si tout fonctionne correctement, un message de confirmation du chargement de l’API apparaîtra dans la console.</li>
+<li>Pour chaque mod supplémentaire, créez un sous-dossier (le nom est libre) et extrayez-y l’archive ZIP. Si l’archive contient un dossier <code>BepInEx</code> à l’intérieur, placez plutôt son contenu dans le dossier <code>BepInEx</code> à la racine de cette installation modifiée. Exemple :
+ <code>BepInEx // À placer à la racine du dossier BepInEx
+ |-- config
+ |-- patchers
+ |-- plugins
+ |-- monomod
+ |-- core
+ plugins // Les fichiers vont dans le sous-dossier du plugin créé pour le mod
+ |-- Art
+ |-- Scripts
+ |-- MyMod.dll
+ manifest.json // Facultatif ; s’il est conservé, placez-le dans le sous-dossier du plugin
+ README.md // Facultatif ; s’il est conservé, placez-le dans le sous-dossier du plugin
+ CHANGELOG.md // Facultatif ; s’il est conservé, placez-le dans le sous-dossier du plugin
+ icon.png // Facultatif ; s’il est conservé, placez-le dans le sous-dossier du plugin</code></li>
+<li>Relancez le jeu ; tout devrait maintenant fonctionner.</li>
+</ol>
+<h3 id="installing-manually-xbox-game-pass">Installation manuelle (Xbox Game Pass)</h3>
+<ol>
+<li>Installez <a href="https://thunderstore.io/package/download/BepInEx/BepInExPack_Inscryption/5.4.2305/">BepInEx</a> en cliquant sur <code>Manual Download</code> et extrayez le contenu dans un dossier. <strong>N’extrayez pas les fichiers dans le dossier du jeu !</strong></li>
+<li>Déplacez le contenu du dossier <code>BepInExPack_Inscryption</code> dans le dossier du jeu (où se trouve l’exécutable ; généralement ici : <code>C:\XboxGames\Inscryption\Content</code>).</li>
+<li>Installez le package suivant : <a href="https://thunderstore.io/c/inscryption/p/CORE_API_TEAM/GamepassSilencio/">XboxSilencio</a> ; ce package vise à résoudre les problèmes propres aux installations Xbox Game Pass, notamment les erreurs liées à HueyFS.</li>
+<li>Lancez le jeu. Si tout s’est bien passé, la console BepInEx apparaîtra sur votre bureau. Fermez le jeu une fois le chargement terminé.</li>
+<li>Installez <a href="https://inscryption.thunderstore.io/package/BepInEx/MonoMod_Loader_Inscryption/">MonoModLoader</a> et extrayez le contenu dans un dossier.</li>
+<li>Déplacez le contenu du dossier <code>patchers</code> dans <code>BepInEx/patchers</code> (créez les dossiers BepInEx mentionnés s’ils n’existent pas).</li>
+<li>Installez <a href="https://inscryption.thunderstore.io/package/API_dev/API/">Inscryption API</a> et extrayez le contenu dans un dossier.</li>
+<li>Déplacez le contenu du dossier <code>plugins</code> dans <code>BepInEx/plugins</code> et celui du dossier <code>monomod</code> dans <code>BepInEx/monomod</code>.</li>
+<li>Relancez le jeu. Si tout fonctionne correctement, un message de confirmation du chargement de l’API apparaîtra dans la console.</li>
+<li>Pour chaque mod supplémentaire, créez un sous-dossier (le nom est libre) et extrayez-y l’archive ZIP. Si l’archive contient un dossier <code>BepInEx</code> à l’intérieur, placez plutôt son contenu dans le dossier <code>BepInEx</code> à la racine de cette installation modifiée. Exemple :
+<code>BepInEx // À placer à la racine du dossier BepInEx
+|-- config
+|-- patchers
+|-- plugins
+|-- monomod
+|-- core
+plugins // Les fichiers vont dans le sous-dossier du plugin créé pour le mod
+|-- Art
+|-- Scripts
+|-- MyMod.dll
+manifest.json // Facultatif ; s’il est conservé, placez-le dans le sous-dossier du plugin
+README.md // Facultatif ; s’il est conservé, placez-le dans le sous-dossier du plugin
+CHANGELOG.md // Facultatif ; s’il est conservé, placez-le dans le sous-dossier du plugin
+icon.png // Facultatif ; s’il est conservé, placez-le dans le sous-dossier du plugin</code></li>
+<li>Relancez le jeu ; tout devrait maintenant fonctionner.</li>
+</ol>
+<h3 id="installing-on-the-steam-deck">Installation sur Steam Deck</h3>
+<ol>
+<li>Téléchargez <a href="https://thunderstore.io/c/inscryption/p/ebkr/r2modman/">r2modman</a> en mode Bureau sur Steam Deck, puis lancez-le depuis le fichier téléchargé <code>AppImage</code> fichier.</li>
+<li>Téléchargez les mods que vous souhaitez utiliser ainsi que leurs dépendances.</li>
+<li>Ouvrez les paramètres du profil utilisé pour les mods et cliquez sur <code>Browse Profile Folder</code>.</li>
+<li>Copiez le dossier BepInEx, puis ouvrez dans Steam les propriétés d’Inscryption.</li>
+<li>Ouvrez <code>Installed Files</code> et cliquez sur <code>Browse</code> pour ouvrir le dossier local d’Inscryption, puis collez-y le dossier BepInEx.</li>
+<li>Passez en mode Jeu et cochez « Forcer l’utilisation d’un outil de compatibilité Steam Play spécifique » dans les propriétés, sous <code>Compatibility</code>.</li>
+<li>Ouvrez les options de lancement et saisissez <code>WINEDLLOVERRIDES=&quot;winhttp.dll=n,b&quot; %command%</code>.</li>
+<li>Lancez Inscryption. Si tout s’est bien passé, une console devrait apparaître à l’écran.</li>
+</ol>
+<h3 id="mac--linux">Mac et Linux</h3>
+<ol>
+<li>Suivez d’abord les instructions de cette page : <a href="https://docs.bepinex.dev/articles/user_guide/installation/index.html">https://docs.bepinex.dev/articles/user_guide/installation/index.html</a></li>
+<li>Passez ensuite aux étapes 4 à 10 de l’installation manuelle.</li>
+<li>Votre jeu devrait maintenant être prêt pour le modding d’Inscryption.</li>
+</ol>
+<p>Si vous rencontrez des problèmes sur Mac, Linux, Steam Deck ou lors de l’installation manuelle, rendez-vous sur le serveur Discord du jeu :</p>
+<ul>
+<li><strong>Discord du modding d’Inscryption :</strong> <a href="https://discord.gg/ZQPvfKEpwM">ici</a></li>
+</ul>
+<h2 id="getting-started-modding">Premiers pas : création de mods</h2>
+<hr>
+<p>Créer des mods pour Inscryption nécessite des connaissances en C# et, dans de nombreux cas, une bonne compréhension des correctifs Harmony.</p>
+<p>Si vous ne maîtrisez pas ces outils, ou souhaitez simplement créer des cartes et des sceaux, vous pouvez utiliser <a href="https://inscryption.thunderstore.io/package/MADH95Mods/JSONCardLoader/">JSONLoader</a>. </p>
+<h3 id="modding-with-jsonloader">Créer des mods avec JSONLoader</h3>
+<p> JSONLoader est un mod polyvalent qui permet aux débutants de créer des cartes et des capacités pour Inscryption à l’aide de la syntaxe JSON, bien plus simple que le C#.</p>
+<p>La documentation de JSONLoader est disponible <a href="https://github.com/MADH95/JSONLoader">ici</a>.</p>
+<p>Un tutoriel vidéo présentant les bases de JSONLoader est disponible <a href="https://www.youtube.com/watch?v=grTSkpI4U7g">ici</a>.</p>
+<h3 id="modding-with-c">Créer des mods en C#</h3>
+<p>Pour commencer à créer des mods en C#, vous devez créer un projet C# avec un éditeur de code.
+Nous recommandons Microsoft Visual Studio et partons du principe que vous l’utilisez.</p>
+<p>Le framework cible de votre projet doit être <code>netstandard2.0</code>.</p>
+<p>Une fois le projet créé, ouvrez <code>Project &gt; Manage NuGet Packages</code>.
+Ouvrez le menu déroulant « Package source » et vérifiez que « BepInEx » et « nuget » y figurent.</p>
+<p>Si BepInEx ou NuGet ne figure pas parmi les sources disponibles, vous devez les ajouter.
+Pour ajouter une source de packages, cliquez sur l’icône d’engrenage à côté du sélecteur de source, puis sur le grand signe plus vert.</p>
+<p>Pour ajouter BepInEx, définissez le nom sur « BepInEx » et le lien de la source sur « <a href="https://nuget.bepinex.dev/v3/index.json">https://nuget.bepinex.dev/v3/index.json</a> ».
+Pour ajouter NuGet, définissez le nom sur « nuget » et le lien de la source sur « <a href="https://nuget.windows10ce.com/nuget/v3/index.json">https://nuget.windows10ce.com/nuget/v3/index.json</a> ».</p>
+<p>Sélectionnez « Toutes » comme source de packages, puis cliquez sur « Parcourir ».
+Installez les packages suivants (<strong>vérifiez que les numéros de version correspondent !</strong>) :</p>
+<ul>
+<li>BepInEx.Analyzers v1.0.8</li>
+<li>BepInEx.Core v5.4.19</li>
+<li>HarmonyX v2.9.0</li>
+<li>Inscryption.GameLibs v1.9.0-r.0</li>
+<li>UnityEngine.Modules v2019.4.24</li>
+</ul>
+<p>Vous devrez également ajouter l’API comme référence.
+Il existe plusieurs façons de procéder, détaillées ci-dessous. Quelle que soit la méthode choisie, vous devrez également ajouter <code>InscryptionAPI.dll</code> comme référence. Le fichier devrait se trouver dans le dossier des plugins de BepInEx ; copiez ce chemin pour le réutiliser.</p>
+<p>Pour cela, ouvrez votre dossier « BepInEx/plugins » et copiez son chemin.
+Ensuite, ouvrez <code>Project &gt; Add Project Reference</code> et cliquez sur « Parcourir ».
+Collez le chemin du dossier et ajoutez <code>InscryptionAPI.dll</code> comme référence.
+Vous pouvez faire de même avec les fichiers .dll d’autres mods si vous souhaitez les référencer comme dépendances (des mods dont votre mod a besoin pour fonctionner).</p>
+<p>Vous pouvez également ajouter l’API (ou d’autres mods) comme référence au moyen de packages NuGet : ajoutez « <a href="https://nuget.bepinex.dev/v3/index.json">https://nuget.bepinex.dev/v3/index.json</a> » comme source de packages, puis ajoutez « API_dev-API » comme référence.</p>
+<p>Vous êtes maintenant prêt à créer votre mod !
+Vous trouverez ci-dessous des ressources utiles, notamment un exemple de mod.
+Sinon, poursuivez la lecture de ce wiki.</p>
+<h3 id="modding-resources">Ressources pour le modding</h3>
+<p><a href="https://discord.gg/QrJEF5Denm">Discord du modding d’Inscryption</a></p>
+<p><a href="https://docs.bepinex.dev/">Documentation de BepInEx</a></p>
+<p><a href="https://harmony.pardeike.net/articles/patching.html">Article sur les correctifs Harmony</a></p>
+<p><a href="https://github.com/debugman18/InscryptionExampleMod">Exemple de mod en C#</a></p>
+<p><a href="https://github.com/SaxbyMod/SabyModEnums">Énumérations du jeu de base et des mods</a></p>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+              </div>
+          
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+              <h5>Dans cet article</h5>
+              <div></div>
+              <!-- <p><a class="back-to-top" href="#top">Retour en haut</a><p> -->
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Retour en haut</a>
+            </span>
+            <div class="pull-left">
+              
+              <span>Généré par <strong>DocFX</strong></span>
+            </div>
+            <div class="toggle-mode pull-right visible-sm visible-xs">
+              <div class="icon">
+                <i aria-hidden="true">☀</i>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="switch-style-m">
+                <span class="slider round"></span>
+              </label>
+              <div class="icon">
+                <i aria-hidden="true">☾</i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

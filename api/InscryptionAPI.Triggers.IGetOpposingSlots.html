@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="fr">
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>InterfaceZ IGetOpposingSlots=InscryptionAPIInter IGetOpposingSlots=InscryptionAPI</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="InterfaceZ IGetOpposingSlots=InscryptionAPIInter IGetOpposingSlots=InscryptionAPI">
+    <meta name="generator" content="docfx 2.59.0.0">
+    
+    <link rel="shortcut icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    <meta property="docfx:newtab" content="true">
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Afficher la navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding API">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Rechercher" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Résultats de recherche pour <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="Premier" data-prev="Précédent" data-next="Suivant" data-last="Dernier"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Afficher / masquer la table des matières</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="InscryptionAPI.Triggers.IGetOpposingSlots">
+  
+  
+  <h1 id="InscryptionAPI_Triggers_IGetOpposingSlots" data-uid="InscryptionAPI.Triggers.IGetOpposingSlots" class="text-break">Interface IGetOpposingSlots
+  </h1>
+  <div class="markdown level0 summary"><p>Exécuter chaque fois qu'on demande à une carte quelles sont ses fentes adverses dans la séquence d'attaque Run chaque fois qu'on demande à une carte quelles sont ses fentes adverses dans la séquence d'attaque</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <h6><strong>Espace de noms</strong>: <a class="xref" href="InscryptionAPI.Triggers.html">InscryptionAPI.Triggers</a></h6>
+  <h6><strong>Assembly</strong>: InscryptionAPI.dll</h6>
+  <h5 id="InscryptionAPI_Triggers_IGetOpposingSlots_syntax">Syntaxee</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public interface IGetOpposingSlots</code></pre>
+  </div>
+  <h3 id="methods">Méthodes</h3>
+  <a id="InscryptionAPI_Triggers_IGetOpposingSlots_GetOpposingSlots_" data-uid="InscryptionAPI.Triggers.IGetOpposingSlots.GetOpposingSlots*"></a>
+  <h4   id="InscryptionAPI_Triggers_IGetOpposingSlots_GetOpposingSlots_List_CardSlot__List_CardSlot__" data-uid="InscryptionAPI.Triggers.IGetOpposingSlots.GetOpposingSlots(List{CardSlot},List{CardSlot})">GetOpposingSlots</h4>
+  <div class="markdown level1 summary"><p>Gets les fentes de carte que la carte veut attaquer zs les fentes de carte que la carte veut attaquer</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">List&lt;CardSlot&gt; GetOpposingSlots(List&lt;CardSlot&gt; originalSlots, List&lt;CardSlot&gt; otherAddedSlots)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">List</span>&lt;<span class="xref">CardSlot</span>&gt;</td>
+        <td><span class="parametername">originalSlots</span></td>
+        <td><p>L'ensemble des fentes de carte originales que la carte attaquerait (tel que défini par les capacités dans le jeu de base).</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">List</span>&lt;<span class="xref">CardSlot</span>&gt;</td>
+        <td><span class="parametername">otherAddedSlots</span></td>
+        <td><p>ZZTOKEN 1531ZZ qui ont été ajoutés par d'autres capacités personnelles. Slot qui ont été ajoutés par d'autres capacités personnalisées.ZZTOKEN 1531ZZ qui ont été ajoutés par d'autres capacités personnalisées.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">List</span>&lt;<span class="xref">CardSlot</span>&gt;</td>
+        <td><p>La liste des emplacements de cartes que vous voulez attaquer.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="InscryptionAPI_Triggers_IGetOpposingSlots_GetOpposingSlots_List_CardSlot__List_CardSlot___remarks">Remarques</h5>
+  <div class="markdown level1 remarks"><p>Si votre card remplace the default attack slotZ (the opposing slotZ) voir «RemoveDefaultAttackSlot» Si vous êtes <strong>not</strong> remplacer la fente d'attaque par défaut, faire <strong>not</strong> y compris ici. S'assurer simplement que 'RemoveDefaultAttackSlot' renvoye faux. Venez seulement la fente d'attaque par défaut si vous voulez l'attaquer un temps supplémentaire. inclure ça ici. S'assurer simplement que 'RemoveDefaultAttackSlot' renvoie faux. Revenez seulement la fente d'attaque par défaut si vous voulez l'attaquer un temps supplémentaire. inclure ça ici. S'assurer simplement que 'RemoveDefaultAttackSlot' renvoie faux. Revenez seulement la fente d'attaque par défaut si vous voulez l'attaquer un temps supplémentaire. include that here. Simple ensure 'RemoveDefaultAttackSlot' returns false.
+Only return the default attack slot if you want to attack it an additional time.</p>
+</div>
+  <a id="InscryptionAPI_Triggers_IGetOpposingSlots_RemoveDefaultAttackSlot_" data-uid="InscryptionAPI.Triggers.IGetOpposingSlots.RemoveDefaultAttackSlot*"></a>
+  <h4   id="InscryptionAPI_Triggers_IGetOpposingSlots_RemoveDefaultAttackSlot" data-uid="InscryptionAPI.Triggers.IGetOpposingSlots.RemoveDefaultAttackSlot">RemoveDefaultAttackSlot</h4>
+  <div class="markdown level1 summary"><p>Si c'est vrai, cela signifie que les fentes d'attaque fournies par GetOpposingSlots devraient remplacer la fente d'attaque par défaut. Si faux, cela signifie qu'ils doivent être en plus de la fente adverse par défaut. Si c'est vrai, cela signifie que les fentes d'attaque fournies par GetOpposingSlots devraient remplacer la fente d'attaque par défaut. Si faux, cela signifie qu'ils doivent être en plus de la fente adverse par défaut.If true, this means that the attack slots provided by GetOpposingSlots should override the default attack slot. If false, it means they should be in addition to the default opposing slot.If true, this means that the attack slots provided by GetOpposingSlots should override the default attack slot. 
+If false, it means they should be in addition to the default opposing slot.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">bool RemoveDefaultAttackSlot()</code></pre>
+  </div>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_IGetOpposingSlots_RespondsToGetOpposingSlots_" data-uid="InscryptionAPI.Triggers.IGetOpposingSlots.RespondsToGetOpposingSlots*"></a>
+  <h4   id="InscryptionAPI_Triggers_IGetOpposingSlots_RespondsToGetOpposingSlots" data-uid="InscryptionAPI.Triggers.IGetOpposingSlots.RespondsToGetOpposingSlots">RespondsToGetOpposingSlots</h4>
+  <div class="markdown level1 summary"><p>Indique si cette carte veut répondre à obtenir les fentes adversesIndique si cette carte veut répondre à obtenir les fentes adverses</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">bool RespondsToGetOpposingSlots()</code></pre>
+  </div>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td><p>True pour quatre des crédits opposés, False pour laisser les crédits par défaut. True pour fournir des créneaux opposés, False pour laisser les créneaux par défaut.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="extensionmethods">Méthodes d’extension</h3>
+  <div>
+      <a class="xref" href="InscryptionAPI.Helpers.Extensions.ListExtensions.html#InscryptionAPI_Helpers_Extensions_ListExtensions_Repeat__1___0_System_Int32_">ListExtensions.Repeat&lt;T&gt;(T, Int32)</a>
+  </div>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+              </div>
+          
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+              <h5>Dans cet article</h5>
+              <div></div>
+              <!-- <p><a class="back-to-top" href="#top">Retour en haut</a><p> -->
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Retour en haut</a>
+            </span>
+            <div class="pull-left">
+              
+              <span>Généré par <strong>DocFX</strong></span>
+            </div>
+            <div class="toggle-mode pull-right visible-sm visible-xs">
+              <div class="icon">
+                <i aria-hidden="true">☀</i>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="switch-style-m">
+                <span class="slider round"></span>
+              </label>
+              <div class="icon">
+                <i aria-hidden="true">☾</i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

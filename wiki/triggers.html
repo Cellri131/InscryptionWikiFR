@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="fr">
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Déclencheurs personnalisés | InscryptionAPI </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Déclencheurs personnalisés | InscryptionAPI ">
+    <meta name="generator" content="docfx 2.59.0.0">
+    
+    <link rel="shortcut icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    <meta property="docfx:newtab" content="true">
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Afficher la navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding API">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Rechercher" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Résultats de recherche pour <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="Premier" data-prev="Précédent" data-next="Suivant" data-last="Dernier"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Afficher / masquer la table des matières</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h2 id="custom-triggers">Déclencheurs personnalisés</h2>
+
+<hr>
+<p>Pour permettre aux créateurs de mods de mieux contrôler le déclenchement des capacités, l’API ajoute de nombreux déclencheurs personnalisés que vous pouvez associer à vos capacités ou à d’autres récepteurs de déclencheurs via des interfaces.</p>
+<p>Elle ajoute également la classe <code>ExtendedAbilityBehaviour</code>, qui implémente déjà plusieurs de ces interfaces.</p>
+<p>Pour obtenir des informations complètes sur les déclencheurs personnalisés de l’API, consultez la documentation. Pour connaître l’ordre dans lequel ils sont appelés, consultez l’article </p>
+<h3 id="passive-stat-buffs">Bonus passifs de statistiques</h3>
+<p>Les icônes de statistiques sont un type particulier de capacité qui modifie l’attaque ou la santé d’une carte. Les fourmis en sont l’exemple emblématique ; l’API vous permet d’en créer vous aussi.</p>
+<p>Pour cela, implémentez IPassiveAttackBuff ou IPassiveHealthBuff ainsi que les méthodes requises. Utilisez <code>GetPassiveAttackBuff(PlayableCard target)</code> ou <code>GetPassiveHealthBuff(PlayableCard target)</code> pour calculer respectivement les bonus d’attaque et de santé.</p>
+<p>Pendant le combat, le jeu parcourt toutes les cartes du plateau pour déterminer si elles reçoivent les bonus. <code>target</code> désigne la carte examinée, et non uniquement celle qui porte le sceau personnalisé.</p>
+<p>Vous devez écrire la logique qui détermine quelles cartes reçoivent le bonus et sa valeur. Par exemple, pour réserver le bonus à la carte portant le sceau personnalisé, vérifiez que <code>target</code> correspond à la carte de base.</p>
+<p>Remarque : veillez à ne pas rendre GetPassiveAttackBuffs et GetPassiveHealthBuffs trop complexes.
+Ces méthodes sont appelées <em>à chaque image</em> pour <em>chaque instance de la capacité !</em>
+Une logique trop lourde peut fortement ralentir le jeu !</p>
+<h3 id="triggerwhenfacedown">ShouldTriggerWhenFaceDown</h3>
+<p>L’API permet d’ajouter des propriétés personnalisées à une capacité, avec les mêmes méthodes que pour les cartes.</p>
+<p>L’API vous permet également de déterminer si les déclencheurs d’une capacité s’activent lorsque la carte est face cachée.
+Vous devez redéfinir ShouldTriggerWhenFaceDown pour qu’elle renvoie true.</p>
+<p>Vous pouvez aussi redéfinir deux autres booléens pour contrôler les déclencheurs à activer : ShouldTriggerWhenFaceDown détermine si les déclencheurs du jeu de base s’activent, et ShouldTriggerCustomWhenFaceDown détermine si les déclencheurs personnalisés s’activent.</p>
+<h3 id="modifying-what-card-slots-to-attack">Modifier les emplacements de carte ciblés par une attaque</h3>
+<p>Pour cela, redéfinissez RespondsToGetOpposingSlots afin qu’elle renvoie true (comme pour toute redéfinition RespondsToXXX, vous pouvez le faire sous condition), puis redéfinissez GetOpposingSlots pour renvoyer les emplacements que votre capacité souhaite attaquer.
+Pour remplacer l’emplacement par défaut (celui qui se trouve juste en face de la carte) plutôt que d’ajouter une cible, redéfinissez RemoveDefaultAttackSlot afin qu’elle renvoie true.</p>
+<h3 id="modify-what-card-slots-attack">Modifier les emplacements de carte pouvant attaquer</h3>
+<p>Ne vous laissez pas tromper par la similitude des noms : il s’agit bien d’une section différente de la précédente.
+L’interface IGetAttackingSlots permet de modifier les emplacements de cartes qui attaquent à chaque tour.</p>
+<p>Par exemple, pour créer un sceau qui empêche totalement une carte d’attaquer :</p>
+<pre><code class="lang-csharp">public class DontAttack : AbilityBehaviour, IGetAttackingSlots
+{
+    public bool RespondsToGetAttackingSlots(bool playerIsAttacker, List&lt;CardSlot&gt; originalSlots, List&lt;CardSlot&gt; currentSlots)
+    {
+        return true;
+    }
+    // renvoie une liste d’emplacements À AJOUTER à la liste des emplacements attaquants
+    public List&lt;CardSlot&gt; GetAttackingSlots(bool playerIsAttacker, List&lt;CardSlot&gt; originalSlots, List&lt;CardSlot&gt; currentSlots)
+    {
+        // vous pouvez modifier directement currentSlots comme ceci
+        currentSlots.Remove(base.Card.Slot);
+
+        // si vous ne souhaitez ajouter aucun emplacement, renvoyez new() ou null
+        return new();
+    }
+
+    // détermine quand déclencher ce sceau lorsque plusieurs sceaux (par exemple, d’autres mods) modifient les emplacements attaquants
+    // les déclencheurs sont triés par ordre de priorité décroissante
+    public int TriggerPriority(bool playerIsAttacker, List&lt;CardSlot&gt; originalSlots)
+    {
+        // dans cet exemple, cela ne nous dérange pas particulièrement si d’autres sceaux réajoutent cet emplacement
+        // si cela nous dérangeait, nous renverrions une valeur plus basse, comme -1000
+        return 0;
+    }
+}
+</code></pre><p>Important : la liste des emplacements de carte n’est PAS filtrée ; certains emplacements peuvent donc être absents de la liste finale.</p>
+<p>Le jeu supprime automatiquement les emplacements inoccupés ainsi que ceux occupés par des cartes dont la puissance est de 0.
+Tout emplacement de ce type que vous ajoutez sera également supprimé.</p>
+<p>Par conséquent, lorsque vous examinez un emplacement, ne partez pas du principe qu’il contient une carte.</p>
+<pre><code class="lang-csharp">public List&lt;CardSlot&gt; GetAttackingSlots(bool playerIsAttacker, List&lt;CardSlot&gt; originalSlots, List&lt;CardSlot&gt; currentSlots)
+{
+    // ceci provoquera une erreur
+    currentSlots.RemoveAll(slot =&gt; slot.Card.HasAbility(Ability.Sharp));
+
+    // ceci n’en provoquera pas
+    currentSlots.RemoveAll(slot =&gt; slot.Card != null &amp;&amp; slot.Card.HasAbility(Ability.Sharp));
+
+    return new();
+}
+</code></pre><h3 id="modify-damage-taken">Modifier les dégâts subis</h3>
+<p>Avec IModifyDamageTaken, vous pouvez augmenter ou réduire les dégâts subis par les cartes lorsqu’elles sont attaquées.
+Les dégâts ne peuvent pas être inférieurs à 0 ; si c’est le cas, l’API les ramène à 0 une fois tous les calculs terminés.</p>
+<pre><code class="lang-csharp">public class ReduceDamageByOne : AbilityBehaviour, IModifyDamageTaken
+{
+    public static Ability ability;
+    public override Ability Ability =&gt; ability;
+
+    public bool RespondsToModifyDamageTaken(PlayableCard target, int damage, PlayableCard attacker, int originalDamage)
+    {
+        // réduit de 1 les dégâts subis par cette carte
+        if (base.Card == target &amp;&amp; damage &gt; 0)
+            return attacker == null;
+
+        return false;
+    }
+
+    public int OnModifyDamageTaken(PlayableCard target, int damage, PlayableCard attacker, int originalDamage)
+    {
+        damage--;
+        return damage; // vous pouvez aussi renvoyer damage - 1 pour tout écrire sur une seule ligne
+    }
+
+    public int TriggerPriority(PlayableCard target, int damage, PlayableCard attacker) =&gt; 0;
+}
+</code></pre><h2 id="additional-functionality-for-activated-abilities">Fonctionnalités supplémentaires des capacités activables</h2>
+<hr>
+<p>L’API ajoute la classe <code>ExtendedActivatedAbilityBehaviour</code>, qui fournit des fonctionnalités supplémentaires pour créer des capacités activables.</p>
+<p>Cette nouvelle classe modifie légèrement la manière de créer les capacités activables.
+Par exemple, si vous héritiez de ActivatedAbilityBehaviour du jeu de base, vous redéfiniriez BonesCost pour définir le coût en os.
+ExtendedActivatedAbilityBehaviour déplace cette fonctionnalité vers la propriété virtuelle StartingBonesCost de type int ; BonesCost sert désormais à suivre le coût total, y compris les modificateurs.</p>
+<p>En bref, pour définir le ou les coûts initiaux, redéfinissez StartingBonesCost, StartingEnergyCost ou StartingHealthCost.</p>
+<p>Une nouvelle méthode virtuelle, <code>PostActivate()</code>, est également appelée après l’exécution du code principal.</p>
+<h3 id="blood-cost">Coût en sang</h3>
+<p>Cela fonctionne exactement comme le coût en sang des cartes : vous devez sacrifier d’autres cartes de votre côté du plateau pour déclencher un effet.</p>
+<p>Les CardInfo et CardSlot des cartes sacrifiées sont stockés dans le dictionnaire <code>currentSacrificedCardInfos</code>, avec le CardInfo comme clé et le CardSlot comme valeur.
+Utilisez-le si vous souhaitez manipuler les cartes sacrifiées après leur disparition. Notez toutefois que le dictionnaire est vidé lorsque l’effet de la capacité se termine.</p>
+<pre><code class="lang-c#">public Dictionary&lt;CardSlot, CardInfo&gt; currentSacrificedCardInfos = new();
+
+public override IEnumerator Activate()
+{
+    // crée de nouveaux exemplaires des cartes sacrifiées dans leurs emplacements d’origine sur le plateau
+    foreach (KeyValuePair&lt;CardSlot, CardInfo&gt; valuePair in currentSacrificedCardInfos)
+    {
+        yield return Singleton&lt;BoardManager&gt;.Instance.CreateCardInSlot(valuePair.Value, valuePair.Key);
+    }
+}
+</code></pre><h3 id="health-cost">Coût en santé</h3>
+<p>Le principe est simple : cela permet de faire payer un coût en santé pour utiliser une capacité activable.
+Si le coût est égal à la santé actuelle de la carte, celle-ci meurt.</p>
+<p>Vous pouvez le définir en redéfinissant StartingHealthCost.</p>
+<h3 id="dynamic-activation-costs">Coûts d’activation dynamiques</h3>
+<p>Avec ExtendedActivatedAbilityBehaviour, vous pouvez modifier le coût d’une capacité activable pendant le combat.</p>
+<p>En redéfinissant OnActivateBonesCostMod, OnActivateEnergyCostMod, OnActivateBloodCostMod ou OnActivateHealthCostMod, vous pouvez augmenter le coût d’activation après chaque utilisation.</p>
+<pre><code class="lang-c#">public class ActivateRepulsive : ExtendedActivatedAbilityBehaviour
+{
+    public static Ability abiliy;
+    public override Ability Ability =&gt; ability;
+
+    public override int StartingBonesCost =&gt; 2;
+    public override int OnActivateBonesCostMod =&gt; 1;
+
+    public override IEnumerator Activate()
+    {
+        yield return this.Effect();
+    }
+}
+</code></pre><p>Vous pouvez continuer à modifier ces champs si vous souhaitez que le coût augmente de façon exponentielle.</p>
+<pre><code class="lang-c#">public override IEnumerator PostActivate();
+{
+    OnActivateBonesCostMod += 1;
+}
+</code></pre><p>Vous pouvez modifier le coût d’activation de pratiquement n’importe quelle manière et à n’importe quel moment.</p>
+<pre><code class="lang-c#">public override IEnumerator OnUpkeep(bool playerUpkeep)
+{
+    bonesCostMod -= 1;
+}
+</code></pre><p>Cela réduit de 1 le coût d’activation en os lors de la phase d’entretien.</p>
+<p>Remarque : <code>bonesCostMod</code> a été utilisé ici au lieu de <code>OnActivateBonesCostMod</code>. Les champs OnActivate... servent à modifier le coût à chaque activation, tandis que les champs ...CostMod servent aux autres modifications.
+Les champs ...CostMod conservent notamment le modificateur de coût actuel.</p>
+<pre><code class="lang-c#">bonesCostMod = 0;
+</code></pre><p>Cela réinitialise le modificateur actuel du coût en os.</p>
+<p>Vous n’êtes pas limité à la modification d’un seul coût : vous pouvez augmenter n’importe quel coût, même ceux qui ne sont pas requis au départ pour l’activation.</p>
+<h4 id="keeping-track-of-it-all">Suivre l’ensemble des coûts</h4>
+<p>La possibilité de modifier le coût d’activation d’une carte soulève la question du suivi des nouveaux coûts.
+Même si vous avez une mémoire exceptionnelle et pouvez vous débrouiller sans aide, l’API propose une solution plus simple : elle met à jour la description de votre capacité dans le guide des règles.</p>
+<p>Lors d’un clic droit sur l’icône de capacité d’une carte, l’API récupère et affiche ses coûts d’activation actuels.
+Le suivi est propre à chaque carte ; vous n’avez donc pas à gérer vous-même plusieurs coûts d’activation.</p>
+<p>Pour indiquer à l’API quelle partie de la description du guide des règles modifier, utilisez <code>[sigilcost:X]</code>, où X correspond au coût d’activation initial.</p>
+<pre><code class="lang-c#">string rulebookDescription = &quot;Payez [sigilcost:1 Bone, 1 Energy] pour effectuer une action, puis augmentez son coût d’activation de 1 Energy.&quot;
+
+AbilityManager.New(pluginGuid, rulebookName, rulebookDescription, typeof(T), &quot;artpath.png&quot;);
+</code></pre><h4 id="triggering-onresolveonboard">Déclencher OnResolveOnBoard</h4>
+<p>Dans la partie 2, jouer une carte dotée d’une capacité activable déclenche un tutoriel qui explique son fonctionnement.
+Pour garantir l’exécution de ce code, vous ne pouvez pas redéfinir OnResolveOnBoard, ni dans le comportement du jeu de base ni dans cette version étendue.</p>
+<p>Il existe toutefois une solution : redéfinissez plutôt les nouvelles méthodes virtuelles RespondsToPostResolveOnBoard() et OnPostResolveOnBoard() pour obtenir le même effet.</p>
+<pre><code class="lang-c#">public override IEnumerator RespondsToPostResolveOnBoard()
+{
+    return true;
+}
+
+public override IEnumerator OnPostResolveOnBoard()
+{
+    // ajoutez votre code ici
+}
+</code></pre></article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+              </div>
+          
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+              <h5>Dans cet article</h5>
+              <div></div>
+              <!-- <p><a class="back-to-top" href="#top">Retour en haut</a><p> -->
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Retour en haut</a>
+            </span>
+            <div class="pull-left">
+              
+              <span>Généré par <strong>DocFX</strong></span>
+            </div>
+            <div class="toggle-mode pull-right visible-sm visible-xs">
+              <div class="icon">
+                <i aria-hidden="true">☀</i>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="switch-style-m">
+                <span class="slider round"></span>
+              </label>
+              <div class="icon">
+                <i aria-hidden="true">☾</i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

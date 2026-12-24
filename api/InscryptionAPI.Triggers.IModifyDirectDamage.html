@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="fr">
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>InterfaceZ IModifyDirectDamage=InscryptionAPIInterfaceZ IModifyDirectDamage=InscryptionAPI</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="InterfaceZ IModifyDirectDamage=InscryptionAPIInterfaceZ IModifyDirectDamage=InscryptionAPI">
+    <meta name="generator" content="docfx 2.59.0.0">
+    
+    <link rel="shortcut icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    <meta property="docfx:newtab" content="true">
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Afficher la navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding API">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Rechercher" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Résultats de recherche pour <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="Premier" data-prev="Précédent" data-next="Suivant" data-last="Dernier"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Afficher / masquer la table des matières</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="InscryptionAPI.Triggers.IModifyDirectDamage">
+  
+  
+  <h1 id="InscryptionAPI_Triggers_IModifyDirectDamage" data-uid="InscryptionAPI.Triggers.IModifyDirectDamage" class="text-break">Interface IModifyDirectDamage
+  </h1>
+  <div class="markdown level0 summary"><p>Déclencheur de collecte de données qui modifie les dommages pris lors d'une attaque directe.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <h6><strong>Espace de noms</strong>: <a class="xref" href="InscryptionAPI.Triggers.html">InscryptionAPI.Triggers</a></h6>
+  <h6><strong>Assembly</strong>: InscryptionAPI.dll</h6>
+  <h5 id="InscryptionAPI_Triggers_IModifyDirectDamage_syntax">Syntaxee</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public interface IModifyDirectDamage</code></pre>
+  </div>
+  <h3 id="methods">Méthodes</h3>
+  <a id="InscryptionAPI_Triggers_IModifyDirectDamage_OnModifyDirectDamage_" data-uid="InscryptionAPI.Triggers.IModifyDirectDamage.OnModifyDirectDamage*"></a>
+  <h4   id="InscryptionAPI_Triggers_IModifyDirectDamage_OnModifyDirectDamage_CardSlot_System_Int32_PlayableCard_System_Int32_" data-uid="InscryptionAPI.Triggers.IModifyDirectDamage.OnModifyDirectDamage(CardSlot,System.Int32,PlayableCard,System.Int32)">OnModifyDirectDamage</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">int OnModifyDirectDamage(CardSlot target, int damage, PlayableCard attacker, int originalDamage)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">CardSlot</span></td>
+        <td><span class="parametername">target</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td><span class="parametername">damage</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">PlayableCard</span></td>
+        <td><span class="parametername">attacker</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td><span class="parametername">originalDamage</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_IModifyDirectDamage_RespondsToModifyDirectDamage_" data-uid="InscryptionAPI.Triggers.IModifyDirectDamage.RespondsToModifyDirectDamage*"></a>
+  <h4   id="InscryptionAPI_Triggers_IModifyDirectDamage_RespondsToModifyDirectDamage_CardSlot_System_Int32_PlayableCard_System_Int32_" data-uid="InscryptionAPI.Triggers.IModifyDirectDamage.RespondsToModifyDirectDamage(CardSlot,System.Int32,PlayableCard,System.Int32)">RespondsToModifyDirectDamage</h4>
+  <div class="markdown level1 summary"><p>Retourne vrai si cela doit modifier la quantité de dommages pris lors d'une attaque directe.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">bool RespondsToModifyDirectDamage(CardSlot target, int damage, PlayableCard attacker, int originalDamage)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">CardSlot</span></td>
+        <td><span class="parametername">target</span></td>
+        <td><p>La fente de carte ciblée pour l'attaque.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td><span class="parametername">damage</span></td>
+        <td><p>La quantité actuelle de dommages à delt.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">PlayableCard</span></td>
+        <td><span class="parametername">attacker</span></td>
+        <td><p>La carte d'attaque. La carte d'attaque.La carte d'attaque.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td><span class="parametername">originalDamage</span></td>
+        <td><p>La quantité initiale de dommages à delt.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td><p>True si cela doit modifier la quantité de dommages pris d'une attaque directe. True si cela doit modifier la quantité de dommages pris lors d'une attaque directe.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="InscryptionAPI_Triggers_IModifyDirectDamage_TriggerPriority_" data-uid="InscryptionAPI.Triggers.IModifyDirectDamage.TriggerPriority*"></a>
+  <h4   id="InscryptionAPI_Triggers_IModifyDirectDamage_TriggerPriority_CardSlot_System_Int32_PlayableCard_" data-uid="InscryptionAPI.Triggers.IModifyDirectDamage.TriggerPriority(CardSlot,System.Int32,PlayableCard)">TriggerPriority</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Déclaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">int TriggerPriority(CardSlot target, int damage, PlayableCard attacker)</code></pre>
+  </div>
+  <h5 class="parameters">Paramètres</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Nom</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">CardSlot</span></td>
+        <td><span class="parametername">target</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td><span class="parametername">damage</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">PlayableCard</span></td>
+        <td><span class="parametername">attacker</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Retours</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="extensionmethods">Méthodes d’extension</h3>
+  <div>
+      <a class="xref" href="InscryptionAPI.Helpers.Extensions.ListExtensions.html#InscryptionAPI_Helpers_Extensions_ListExtensions_Repeat__1___0_System_Int32_">ListExtensions.Repeat&lt;T&gt;(T, Int32)</a>
+  </div>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+              </div>
+          
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+              <h5>Dans cet article</h5>
+              <div></div>
+              <!-- <p><a class="back-to-top" href="#top">Retour en haut</a><p> -->
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Retour en haut</a>
+            </span>
+            <div class="pull-left">
+              
+              <span>Généré par <strong>DocFX</strong></span>
+            </div>
+            <div class="toggle-mode pull-right visible-sm visible-xs">
+              <div class="icon">
+                <i aria-hidden="true">☀</i>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="switch-style-m">
+                <span class="slider round"></span>
+              </label>
+              <div class="icon">
+                <i aria-hidden="true">☾</i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

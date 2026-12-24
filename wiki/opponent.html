@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="fr">
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Séquenceurs spéciaux | InscryptionAPI </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Special Sequencers | InscryptionAPI ">
+    <meta name="generator" content="docfx 2.59.0.0">
+    
+    <link rel="shortcut icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    <meta property="docfx:newtab" content="true">
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Afficher la navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding API">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Rechercher" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Résultats de recherche pour <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="Premier" data-prev="Précédent" data-next="Suivant" data-last="Dernier"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Afficher / masquer la table des matières</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h2 id="special-sequencers">Séquenceurs spéciaux</h2>
+
+<p>Les séquenceurs spéciaux sont en quelque sorte des « capacités globales » : ils réagissent aux mêmes déclencheurs que les cartes et exécutent du code en conséquence (lorsqu’une carte est jouée ou meurt, au début de chaque tour, etc.). </p>
+<p>Vous pouvez hériter directement de SpecialBattleSequencer, mais il existe une hiérarchie de séquenceurs spéciaux dont vous pourriez hériter selon votre cas d’usage. Vous pouvez tous les examiner avec dnSpy ; voici les trois principaux :</p>
+<ul>
+<li><strong>SpecialBattleSequencer</strong>: Classe de base de tous les séquenceurs spéciaux. À utiliser par défaut.</li>
+<li><strong>BossBattleSequencer</strong>: Utilisé pour les combats de boss</li>
+<li><strong>Part1BossBattleSequencer</strong>: À utiliser pour les combats de boss de la partie 1 (Angler, Prospector, Trapper/Trader et Leshy).</li>
+</ul>
+<p>Les séquenceurs spéciaux sont définis directement sur l’instance NodeData correspondant au nœud de carte touché par le joueur pour lancer le combat. Ils sont identifiés par une chaîne. Pour le définir vous-même, utilisez la classe SpecialSequenceManager de l’API :</p>
+<pre><code class="lang-c#">public class MyCustomBattleSequencer : Part1BossBattleSequencer
+{
+    public static readonly string ID = SpecialSequenceManager.Add(Plugin.PluginGuid, &quot;MySequencer&quot;, typeof(MyCustomBattleSequencer));
+}
+</code></pre><h2 id="opponents">Adversaires</h2>
+<hr>
+<p>Dans le contexte de cette API, les adversaires sont essentiellement des boss. L’énumération Opponent.Type identifie l’adversaire. Certains IDE affichent simplement le type du paramètre comme « Type », à ne pas confondre avec System.Type.</p>
+<p>Comme les autres éléments du jeu, les adversaires sont des classes que vous devez écrire pour gérer les événements particuliers des combats. Selon le type d’adversaire que vous créez, vous devrez utiliser l’une des classes de base suivantes :</p>
+<ul>
+<li><strong>Opponent</strong>: Classe de base de tous les adversaires. En général, il vaut mieux ne pas en hériter directement.</li>
+<li><strong>Part1Opponent</strong>: Utilisé pour les combats dans la cabane de Leshy</li>
+<li><strong>Part1BossOpponent</strong>: Utilisé pour les combats de boss dans la cabane de Leshy</li>
+<li><strong>PixelOpponent</strong>: Utilisé pour les combats du jeu en mode GBC</li>
+<li><strong>PixelBossOpponent</strong>: Utilisé pour les combats de boss du jeu en mode GBC</li>
+<li><strong>Part3Opponent</strong>: Utilisé pour les combats à Botopia</li>
+<li><strong>Part3BossOpponent</strong>: Utilisé pour les combats de boss à Botopia</li>
+</ul>
+<p>Les adversaires personnalisés doivent être accompagnés d’un séquenceur spécial personnalisé (ne demandez pas pourquoi les séquenceurs spéciaux et les adversaires sont deux éléments distincts !). L’extrait suivant montre comment associer un adversaire à son séquenceur :</p>
+<pre><code class="lang-c#">public class MyBossOpponent : Part1BossOpponent
+{
+    public static readonly Opponent.Type ID = OpponentManager.Add(Plugin.PluginGuid, &quot;MyBossOpponent&quot;, MyCustomBattleSequencer.ID, typeof(MyBossOpponent)).Id;
+}
+</code></pre><p>Notez que le troisième paramètre d’OpponentManager.Add est une chaîne correspondant au même identifiant que celui défini pour le séquenceur spécial dans l’exemple précédent.</p>
+<p>Si vous souhaitez que votre type d’adversaire utilise un modèle particulier (voir l’exemple précédent), vous pouvez le définir dans la redéfinition de <code>Awake</code>, <code>Start</code> ou <code>IntroSequence</code>, si vous ne l’avez pas déjà défini dans l’objet EncounterData :</p>
+<pre><code class="lang-c#">public override IEnumerator IntroSequence(EncounterData encounter)
+{
+    encounterData.Blueprint = EncounterManager.AllEncountersCopy.Find(enc =&gt; enc.name == &quot;TurnPlan_2&quot;);
+        List&lt;List&lt;CardInfo&gt;&gt; plan = EncounterBuilder.BuildOpponentTurnPlan(encounterData.Blueprint, difficulty, removeLockedCards);
+    base.ReplaceAndAppendTurnPlan(plan);
+    yield return QueueNewCards();
+        yield return base.IntroSequence(encounter);
+}
+</code></pre><h2 id="ai">IA</h2>
+<hr>
+<p>Dans la plupart des cas, vous n’aurez probablement pas besoin de créer une IA personnalisée. Par défaut, le jeu examine les cartes que l’ordinateur s’apprête à jouer, teste toutes les cases possibles, puis simule un tour complet pour chacune afin de déterminer le meilleur résultat. Cette règle connaît très peu d’exceptions.</p>
+<p>Le combat contre Prospector en est un exemple : l’ordinateur joue toujours le Pack Mule dans la case 0 et un coyote dans la case 1. Comme ces cartes doivent toujours être jouées à ces emplacements, le jeu utilise une IA personnalisée qui remplace l’IA par défaut dans cette situation.</p>
+<p>Pour utiliser une IA personnalisée, créez une classe héritant de DiskCardGame.AI et redéfinissez la méthode virtuelle SelectSlotsForCards. C’est dans cette méthode que vous implémentez la logique de votre IA.</p>
+<p>Pour enregistrer une nouvelle IA dans le jeu, utilisez la classe AIManager de l’API et conservez l’identifiant sous forme de chaîne qui vous est renvoyé :</p>
+<pre><code class="lang-c#">public class MyCustomAI : AI
+{
+    public static readonly string ID = AIManager.Add(Plugin.PluginGuid, &quot;MyAI&quot;, typeof(MyCustomAI)).Id;
+
+    public override List&lt;CardSlot&gt; SelectSlotsForCards(List&lt;CardInfo&gt; cards, CardSlot[] slots)
+    {
+        // Ajouter le code ici
+    }
+}
+</code></pre><p>Pour utiliser votre nouvelle IA, vous devez la définir dans un séquenceur spécial, plus précisément dans la méthode BuildCustomEncounter :</p>
+<pre><code class="lang-c#">public class MyCustomBattleSequencer : Part1BossBattleSequencer
+{
+    public override EncounterData BuildCustomEncounter(CardBattleNodeData nodeData)
+    {
+        EncounterData data = base.BuildCustomEncounter(nodeData);
+        data.aiId = MyCustomAI.ID;
+        return data;
+    }
+}
+</code></pre><h2 id="boss-masks">Masques de boss</h2>
+<hr>
+<p>Lors de la création d’un boss personnalisé, vous souhaiterez peut-être changer le masque que Leshy porte pendant le combat.
+Heureusement, l’API vous facilite la tâche.</p>
+<h3 id="changing-an-existing-mask">Modifier un masque existant</h3>
+<p>Cette méthode permet de modifier un masque déjà ajouté à Inscryption, qu’il fasse partie du jeu de base ou qu’il ait été ajouté par quelqu’un d’autre.</p>
+<pre><code class="lang-csharp">MaskManager.Override(&quot;guid&quot;, &quot;nameOfNewMask&quot;, LeshyAnimationController.Mask.Angler, &quot;pathToTexture&quot;);
+</code></pre><p>Cet exemple montre comment appliquer une texture personnalisée au masque utilisé par Angler.</p>
+<p>REMARQUE : cela modifie également le modèle, ce qui permet d’utiliser une texture sans avoir à déplier les UV du masque d’Angler.
+Si vous souhaitez tout de même utiliser le modèle d’Angler, utilisez <code>.SetModelType(MaskManager.ModelType.Angler)</code>.</p>
+<h3 id="adding-a-random-mask">Ajouter un masque aléatoire</h3>
+<p>Utilisez cette méthode pour ajouter un masque qui sera choisi aléatoirement lorsque Leshy s’apprête à en mettre un.</p>
+<pre><code class="lang-csharp">MaskManager.AddRandom(&quot;guid&quot;, &quot;nameOfNewMask&quot;, LeshyAnimationController.Mask.Prospector, &quot;pathToTexture&quot;);
+</code></pre><p>Cet exemple ajoute un masque : lors du combat contre Prospector, Leshy choisira entre le masque par défaut et celui-ci.</p>
+<p>Vous pouvez ajouter autant de masques aléatoires que vous le souhaitez ; il n’y a pas de limite.</p>
+<h3 id="adding-a-custom-mask">Ajouter un masque personnalisé</h3>
+<pre><code class="lang-csharp">MaskManager.Add(&quot;guid&quot;, &quot;nameOfNewMask&quot;, &quot;pathToTexture&quot;);
+</code></pre><h3 id="adding-a-custom-model">Ajouter un modèle personnalisé</h3>
+<pre><code class="lang-csharp">ResourceLookup resourceLookup = new ResourceLookup();
+resourceLookup.FromAssetBundle(&quot;pathToAssetBundle&quot;, &quot;prefabNameInsideBundle&quot;);
+MaskManager.ModelType modelType = MaskManager.RegisterPrefab(&quot;guid&quot;, &quot;nameOfModel&quot;, resourceLookup);
+
+var mask = MaskManager.Add(&quot;guid&quot;, &quot;nameOfMask&quot;);
+mask.SetModelType(modelType);
+</code></pre><h3 id="putting-on-a-mask">Mettre un masque</h3>
+<p>Cette méthode indique à Leshy de mettre un masque sur son visage.</p>
+<p>Utile si vous avez créé votre propre séquence de boss et souhaitez faire mettre votre nouveau masque à Leshy !</p>
+<pre><code class="lang-csharp">LeshyAnimationController.Instance.PutOnMask(LeshyAnimationController.Mask.Woodcarver, false);
+</code></pre><h3 id="adding-custom-mask-behaviour">Ajouter un comportement de masque personnalisé</h3>
+<pre><code class="lang-csharp">public class Plugin : BaseUnityPlugin
+{
+    private void Awake()
+    {
+        MyCustomMask.Setup();        
+    }
+}
+</code></pre><pre><code class="lang-csharp">public class MyCustomMask : MaskBehaviour
+{
+    public static LeshyAnimationController.Mask ID;
+
+    public static void Setup()
+    {
+        var mask = MaskManager.Add(&quot;guid&quot;, &quot;nameOfNewMask&quot;, &quot;pathToTexture&quot;);
+        mask.SetMaskBehaviour(typeof(MyCustomMask));
+        ID = mask.ID;
+    }
+}
+</code></pre></article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+              </div>
+          
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+              <h5>Dans cet article</h5>
+              <div></div>
+              <!-- <p><a class="back-to-top" href="#top">Retour en haut</a><p> -->
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Retour en haut</a>
+            </span>
+            <div class="pull-left">
+              
+              <span>Généré par <strong>DocFX</strong></span>
+            </div>
+            <div class="toggle-mode pull-right visible-sm visible-xs">
+              <div class="icon">
+                <i aria-hidden="true">☀</i>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="switch-style-m">
+                <span class="slider round"></span>
+              </label>
+              <div class="icon">
+                <i aria-hidden="true">☾</i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

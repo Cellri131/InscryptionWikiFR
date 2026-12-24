@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="fr">
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Gestion des cartes | InscryptionAPI </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Gestion des cartes | InscryptionAPI ">
+    <meta name="generator" content="docfx 2.59.0.0">
+    
+    <link rel="shortcut icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    <meta property="docfx:newtab" content="true">
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Afficher la navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding API">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Rechercher" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Résultats de recherche pour <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="Premier" data-prev="Précédent" data-next="Suivant" data-last="Dernier"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Afficher / masquer la table des matières</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h2 id="card-management">Gestion des cartes</h2>
+
+<hr>
+<p>La gestion des cartes s’effectue avec InscryptionAPI.Card.CardManager. Appelez CardManager.Add avec un objet CardInfo pour ajouter immédiatement la carte à la réserve :</p>
+<pre><code class="lang-c#">CardInfo myCard = ...;
+CardManager.Add(myCard); // Et voilà !
+</code></pre><p>Vous pouvez créer les objets CardInfo comme vous le souhaitez. Des méthodes d’aide sont toutefois disponibles pour simplifier cette opération.
+La plus importante est CardManager.New(name, displayName, attack, health, optional description) : elle crée automatiquement une carte et l’ajoute à la réserve.</p>
+<pre><code class="lang-c#">CardInfo myCard = CardManager.New(&quot;example_card&quot;, &quot;Sample Card&quot;, 2, 2, &quot;This is just a sample card&quot;);
+</code></pre><p>Vous pouvez ensuite modifier la carte à votre guise ; les changements resteront synchronisés avec le jeu :</p>
+<pre><code class="lang-c#">CardInfo myCard = CardManager.New(&quot;example_card&quot;, &quot;Sample Card&quot;, 2, 2, &quot;This is just a sample card&quot;);
+myCard.cost = 2;
+</code></pre><p>Vous pouvez également enchaîner des méthodes d’extension pour effectuer les opérations courantes lors de la création d’une carte. En voici un exemple, suivi de la liste complète :</p>
+<pre><code class="lang-c#">CardInfo myCard = CardManager.New(&quot;example_card&quot;, &quot;Sample Card&quot;, 2, 2, &quot;This is just a sample card&quot;)
+    .SetDefaultPart1Card()
+    .SetCost(bloodCost: 1, bonesCost: 2)
+    .SetPortrait(&quot;/art/sample_portrait.png&quot;, &quot;/art/sample_emissive_portrait.png&quot;)
+    .AddAbilities(Ability.BuffEnemies, Ability.TailOnHit)
+    .SetTail(&quot;Geck&quot;, &quot;/art/sample_lost_tail.png&quot;)
+    .SetRare();
+</code></pre><h3 id="card-extensions">Extensions de cartes</h3>
+<hr>
+<p>Les extensions de carte suivantes sont disponibles (la liste n’est peut-être pas à jour) :</p>
+<ul>
+<li><strong>SetPortrait:</strong> Définit le portrait de la carte et, facultativement, son portrait émissif. Vous pouvez fournir directement une Texture2D ou le chemin vers l’illustration.</li>
+<li><strong>SetEmissivePortrait:</strong> À utiliser si la carte possède déjà un portrait et que vous souhaitez seulement modifier son portrait émissif. Une exception sera levée si elle n’a pas encore de portrait.</li>
+<li><strong>SetAltPortrait:</strong> Définit le portrait alternatif de la carte.</li>
+<li><strong>SetPixelPortrait:</strong> Définit le portrait en pixels de la carte (pour le mode GBC).</li>
+<li><strong>SetCost:</strong> Définit le coût de la carte. Des extensions permettent aussi de définir séparément le sang, les os, l’énergie et le Mox.</li>
+<li><strong>SetDefaultPart1Card:</strong> Définit toutes les métadonnées nécessaires pour rendre cette carte jouable dans la partie 1 (la cabane de Leshy).</li>
+<li><strong>SetGBCPlayable:</strong> Définit toutes les métadonnées nécessaires pour rendre cette carte jouable dans la partie 2.</li>
+<li><strong>SetDefaultPart3Card:</strong> Définit toutes les métadonnées nécessaires pour rendre cette carte jouable dans la partie 3 (la cabane de P03).</li>
+<li><strong>SetRare:</strong> Définit toutes les métadonnées nécessaires pour que cette carte ait l’apparence et le fonctionnement d’une carte rare.</li>
+<li><strong>SetTerrain:</strong> Définit toutes les métadonnées nécessaires pour que cette carte ait l’apparence et le fonctionnement d’un terrain.</li>
+<li><strong>SetPelt:</strong> Définit toutes les métadonnées nécessaires pour que cette carte ait l’apparence et le fonctionnement d’une peau. Permet aussi de choisir si elle déclenche la capacité spéciale des poux des peaux.</li>
+<li><strong>SetTail:</strong> Crée les paramètres de queue. Vous devez également ajouter la capacité TailOnHit pour qu’ils aient un effet.</li>
+<li><strong>SetIceCube:</strong> Crée les paramètres de glaçon. Vous devez également ajouter la capacité IceCube pour qu’ils aient un effet.</li>
+<li><strong>SetEvolve:</strong> Crée les paramètres d’évolution. Vous devez également ajouter la capacité Evolve pour qu’ils aient un effet.</li>
+<li><strong>SetOnePerDeck:</strong> Indique si la carte est unique (un seul exemplaire dans votre deck pour toute la partie).</li>
+<li><strong>SetHideAttackAndHealth:</strong> Détermine si les statistiques de puissance et de santé de la carte sont affichées.</li>
+<li><strong>SetGemify:</strong> Détermine si la carte doit être gemmifiée par défaut.</li>
+<li><strong>SetAffectedByTidalLock:</strong> Détermine si l’effet du sceau Tidal Lock peut tuer la carte.</li>
+<li><strong>AddAbilities:</strong> Ajoute des capacités à la carte, doublons compris.</li>
+<li><strong>AddAppearances:</strong> Ajoute des comportements d’apparence à la carte, sans doublons.</li>
+<li><strong>AddMetaCategories:</strong> Ajoute des métacatégories à la carte, sans doublons.</li>
+<li><strong>AddTraits:</strong> Ajoute des traits à la carte, sans doublons.</li>
+<li><strong>AddTribes:</strong> Ajoute des tribus à la carte, sans doublons.</li>
+<li><strong>AddSpecialAbilities:</strong> Ajoute des capacités spéciales à la carte, sans doublons.</li>
+</ul>
+<h2 id="evolve-tail-ice-cube-and-delayed-loading">Évolution, queue, glaçon et chargement différé</h2>
+<p>Il est possible que la carte vers laquelle vous souhaitez évoluer n’ait pas encore été créée au moment de la construction de votre carte.
+Vous pouvez utiliser le gestionnaire d’événement pour différer la création des paramètres d’évolution, de glaçon et de queue de votre carte, ou employer les méthodes d’extension ci-dessus, qui s’en chargeront pour vous.</p>
+<p>Notez que si vous utilisez ces méthodes d’extension pour créer ces paramètres alors que la carte n’existe pas encore, ils auront la valeur null.
+Les paramètres d’évolution n’apparaîtront qu’après avoir ajouté la carte d’évolution à la liste <strong>et</strong> récupéré une nouvelle copie de la carte avec CardLoader (comme le ferait le jeu).</p>
+<pre><code class="lang-c#">CardManager.New(&quot;Example&quot;, &quot;Base&quot;, &quot;Base Card&quot;, 2, 2).SetEvolve(&quot;Evolve Card&quot;, 1); // « Evolve Card » n’a pas encore été créée
+Plugin.Log.LogInfo(CardLoader.GetCardByName(&quot;Example_Base&quot;).evolveParams == null); // VRAI !
+
+CardInfo myEvolveCard = CardManager.New(&quot;Example&quot;, &quot;Evolve&quot;, &quot;Evolve Card&quot;, 2, 5);
+
+Plugin.Log.LogInfo(CardLoader.GetCardByName(&quot;Example_Base&quot;).evolveParams == null); // FAUX !
+</code></pre><p>REMARQUE : pour les modèles de cartes (voir <a href="">Encounters</a>), Evolve, Tail et Ice Cube ne fonctionneront PAS correctement si vous utilisez le chargement différé.
+Pour résoudre ce problème, créez simplement la carte d’évolution, de queue ou de glaçon avant la carte de base, comme suit :</p>
+<pre><code class="lang-c#">CardInfo myEvolveCard = CardManager.New(&quot;Example&quot;, &quot;Evolve&quot;, &quot;Evolve Card&quot;, 2, 5); // créer d’abord « Evolve Card »
+
+CardManager.New(&quot;Example&quot;, &quot;Base&quot;, &quot;Base Card&quot;, 2, 2).SetEvolve(myEvolveCard, 1); // puis créer la carte de base
+</code></pre><h2 id="editing-existing-cards">Modifier des cartes existantes</h2>
+<p>Pour modifier une carte du jeu de base, trouvez-la dans la liste BaseGameCards de CardManager, puis modifiez-la directement :</p>
+<pre><code class="lang-c#">CardInfo card = CardManager.BaseGameCards.CardByName(&quot;Porcupine&quot;);
+card.AddTraits(Trait.KillsSurvivors);
+</code></pre><p>Une méthode avancée permet de modifier les cartes du jeu de base et, éventuellement, celles ajoutées par d’autres mods. Ajoutez un gestionnaire à l’événement CardManager.ModifyCardList. Il doit accepter une liste d’objets CardInfo et en renvoyer une. Recherchez-y les cartes à modifier et apportez-y les changements souhaités.</p>
+<p>Dans cet exemple, nous ajoutons le trait « Kills Survivors » à toutes les cartes qui possèdent la capacité Touch of Death ou Sharp Quills :</p>
+<pre><code class="lang-c#">CardManager.ModifyCardList += delegate(List&lt;CardInfo&gt; cards)
+{
+    foreach (CardInfo card in cards.Where(c =&gt; c.HasAbility(Ability.Sharp) || c.HasAbility(Ability.Deathtouch)))
+        card.AddTraits(Trait.KillsSurvivors);
+
+    return cards;
+};
+</code></pre><p>Ainsi, les cartes du jeu de base, mais aussi celles ajoutées par d’autres mods, seront modifiées.</p>
+<h2 id="card-appearance-behaviours">Comportements d’apparence des cartes</h2>
+<p>Les comportements d’apparence des cartes sont des classes spéciales qui modifient l’apparence d’une carte dans le jeu.
+Ils peuvent être intégrés à un CardInfo ou ajoutés à une carte en cours de partie.</p>
+<p>Les comportements d’apparence s’implémentent comme les capacités spéciales (pour plus d’informations, consultez <a href="ability_management.html#special-triggered-abilities">ici</a>).</p>
+<pre><code class="lang-c#">public readonly static CardAppearanceBehaviour.Appearance MyAppearanceID = CardAppearanceBehaviourManager.Add(MyPlugin.guid, &quot;Special Appearance&quot;, typeof(MyAppearanceBehaviour)).Id;
+</code></pre><p>Les comportements d’apparence implémentent la classe CardAppearanceBehaviour.
+Vous devez implémenter la méthode abstraite ApplyAppearance, qui permet de redéfinir l’apparence par défaut de la carte.
+Trois autres méthodes virtuelles permettent également de modifier l’apparence de la carte : ResetAppearance, OnCardAddedToDeck et OnPreRenderCard.</p>
+<p>Voici un exemple tiré du jeu de base :</p>
+<pre><code class="lang-c#">public class RedEmission : CardAppearanceBehaviour
+{
+    public override void ApplyAppearance()
+    {
+        base.Card.RenderInfo.forceEmissivePortrait = true;
+        base.Card.StatsLayer.SetEmissionColor(GameColors.Instance.glowRed);
+    }
+
+    public override void ResetAppearance()
+    {
+        base.Card.RenderInfo.forceEmissivePortrait = false;
+        base.Card.StatsLayer.SetEmissionColor(GameColors.Instance.glowSeafoam);
+    }
+}
+</code></pre></article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+              </div>
+          
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+              <h5>Dans cet article</h5>
+              <div></div>
+              <!-- <p><a class="back-to-top" href="#top">Retour en haut</a><p> -->
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Retour en haut</a>
+            </span>
+            <div class="pull-left">
+              
+              <span>Généré par <strong>DocFX</strong></span>
+            </div>
+            <div class="toggle-mode pull-right visible-sm visible-xs">
+              <div class="icon">
+                <i aria-hidden="true">☀</i>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="switch-style-m">
+                <span class="slider round"></span>
+              </label>
+              <div class="icon">
+                <i aria-hidden="true">☾</i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

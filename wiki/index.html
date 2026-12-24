@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang="fr">
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Wiki de modding Inscryption | InscryptionAPI</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Wiki de modding Inscryption | InscryptionAPI">
+    <meta name="generator" content="docfx 2.59.0.0">
+    
+    <link rel="shortcut icon" href="../images/favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    <meta property="docfx:newtab" content="true">
+  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Afficher la navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../images/logo.svg" alt="Inscryption Modding API">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Rechercher" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Résultats de recherche pour <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="Premier" data-prev="Précédent" data-next="Suivant" data-last="Dernier"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Afficher / masquer la table des matières</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h2 id="inscryption-modding-wiki">Wiki de modding Inscryption</h2>
+
+<hr>
+<p>Bienvenue dans le wiki de modding ! Ce document vous aidera à prendre en main la création de mods pour Inscryption avec l’API Inscryption.
+Vous y trouverez des informations détaillées sur les nombreuses fonctionnalités de l’API, leur fonctionnement et leur utilisation.</p>
+<p>Pour consulter la liste complète des classes et membres de l’API, ou rechercher des informations plus techniques, rendez-vous dans la documentation.</p>
+<h2 id="game-tweaks">Modifications du jeu</h2>
+<hr>
+<p>L’API inclut plusieurs modifications de jeu facilitant la prise en charge des actes multiples et offrant davantage de possibilités de personnalisation.</p>
+<p>Le package de l’API inclut également une seconde DLL regroupant plusieurs correctifs communautaires, qui corrigent des bugs ou améliorent le confort de jeu.</p>
+<h3 id="card-cost-displays">Affichage des coûts des cartes</h3>
+<p>Les cartes des parties 1 et 2 peuvent désormais afficher plusieurs coûts simultanément ; celles de la partie 1 peuvent aussi afficher des coûts en énergie et en Mox.</p>
+<h3 id="energy-drone-in-act-onekaycees-mod">Drone énergétique dans la partie 1 et le mode Kaycee</h3>
+<p>Une fois l’API installée, le drone de gestion de l’énergie de la partie 3 peut être activé dans la partie 1 et le mode Kaycee. Il apparaît automatiquement si la réserve de cartes de la partie 1 contient une carte coûtant de l’énergie ou des gemmes ; vous pouvez aussi forcer son apparition dans la configuration de l’API.</p>
+<p>Par défaut, les indicateurs d’énergie et de Mox apparaissent sur la balance de combat ; vous pouvez modifier ce réglage dans le fichier de configuration.</p>
+<p>Vous pouvez également forcer l’apparition de ces drones dans différentes parties du jeu en modifiant les valeurs suivantes :</p>
+<pre><code class="lang-c#">using InscryptionCommunityPatch.ResourceManagers;
+
+EnergyDrone.ZoneConfigs[CardTemple.Nature].ConfigEnergy = true; // active l’énergie
+EnergyDrone.ZoneConfigs[CardTemple.Nature].ConfigDrone = true; // fait apparaître le drone
+EnergyDrone.ZoneConfigs[CardTemple.Nature].ConfigMox = true; // active la gestion du Mox
+EnergyDrone.ZoneConfigs[CardTemple.Nature].ConfigDroneMox = true; // fait apparaître le drone du Mox
+</code></pre><p>Pour le moment, ces paramètres n’ont d’effet que dans les zones CardTemple.Nature (cabane de Leshy) et CardTemple.Undead (cabane de Grimora).</p>
+<h3 id="bones-display-in-act-three--p03-in-kaycees-mod">Affichage des os dans la partie 3 et chez P03 en mode Kaycee</h3>
+<p>Une fois l’API installée, un indicateur séparé des os peut être activé dans la partie 3. Il apparaît automatiquement si la réserve de cartes de cette partie contient une carte coûtant des os ; vous pouvez aussi forcer son apparition dans la configuration de l’API. Il prend la forme d’un écran de télévision suspendu au drone de ressources, sous le module des gemmes.</p>
+<p>Vous pouvez également l’activer de force avec le code suivant :</p>
+<pre><code class="lang-c#">using InscryptionCommunityPatch.ResourceManagers;
+
+Act3BonesDisplayer.ForceBonesDisplayActive = true; // force l’affichage de l’écran des os dans la partie 3.
+</code></pre><p>Lorsque l’écran des os est actif, un boulon tombe également sur chaque carte qui meurt (comme les jetons d’os qui tombent sur les cartes mortes dans la cabane de Leshy).</p>
+<h3 id="deathshield-ability-behaviour">Comportement de la capacité DeathShield</h3>
+<p>L’API modifie le fonctionnement de DeathShield (aussi appelée Nano Armour/Armoured) : la capacité est désormais associée au comportement personnalisé « APIDeathShield », qui hérite de ShieldBehaviour (voir plus bas).</p>
+<h2 id="extra-alternate-portraits">Portraits alternatifs supplémentaires</h2>
+<hr>
+<p>Dans certaines situations d’Inscryption, le portrait d’une carte change.
+Par exemple, SteelTrap remplace le portrait de base de la carte par celui du « piège fermé », et Mud Turtle change de portrait lorsqu’elle perd son bouclier.
+Ces cas restent toutefois très limités : SteelTrap remplace le portrait de toutes les cartes par celui du piège fermé, même si elles ne sont pas des cartes piège du jeu de base ; seule Mud Turtle peut changer de portrait lorsqu’elle perd son bouclier.</p>
+<p>L’API remédie à cela. Vous pouvez désormais attribuer à chaque CardInfo ajoutée des sprites particuliers pour l’effet de SteelTrap et la perte d’un bouclier, avec SetSteelTrapPortrait() et SetBrokenShieldPortrait() respectivement.
+Ces sprites sont stockés séparément du portrait de base et du portrait alternatif, ce qui élargit les possibilités de création.</p>
+<table>
+<thead>
+<tr>
+<th>Nom</th>
+<th>Description</th>
+<th>Méthodes de définition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PixelAlternatePortrait</td>
+<td>Portrait utilisé lors de l’appel de SwitchToAlternatePortrait dans la partie 2.</td>
+<td>SetPixelAlternatePortrait</td>
+</tr>
+<tr>
+<td>SteelTrapPortrait</td>
+<td>Portrait utilisé lorsque le sceau Steel Trap s’active.</td>
+<td>SetSteelTrapPortrait, SetEmissiveSteelTrapPortrait, SetPixelSteelTrapPortrait</td>
+</tr>
+<tr>
+<td>BrokenShieldPortrait</td>
+<td>Portrait utilisé lorsque cette carte a perdu tous ses boucliers.</td>
+<td>SetBrokenShieldPortrait, SetEmissiveBrokenShieldPortrait, SetPixelBrokenShieldPortrait</td>
+</tr>
+<tr>
+<td>SacrificablePortrait</td>
+<td>Portrait utilisé lorsque cette carte se trouve sur le plateau et que le joueur choisit des sacrifices.</td>
+<td>SetSacrificablePortrait, SetEmissiveSacrificablePortrait, SetPixelSacrificablePortrait</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part2modular">Part2Modular</h2>
+<p>L’API ajoute une AbilityMetaCategory personnalisée appelée Part2Modular, accessible depuis AbilityManager.</p>
+<p>Les correctifs communautaires utilisent cette métacatégorie pour déterminer quels sceaux Amorphous peut prendre dans la partie 2 ; vous pouvez l’utiliser librement pour d’autres usages.</p>
+<p>Plusieurs sceaux du jeu de base sont associés à cette métacatégorie par défaut.</p>
+<h2 id="core-features">Fonctionnalités principales</h2>
+<hr>
+<h3 id="extending-enumerations">Étendre les énumérations</h3>
+<p>Le jeu de base utilise plusieurs listes codées en dur, appelées « énumérations » ou « enums », pour gérer les comportements. Par exemple, la capacité « Brittle » est attribuée à une carte à l’aide de la valeur énumérée Ability.Brittle. Il est possible d’étendre ces listes, mais cela demande de la prudence ; la classe GuidManager s’en charge en créant de nouvelles valeurs et en assurant leur cohérence entre les mods.</p>
+<p>Supposons que vous souhaitiez créer un nouvel événement narratif. Ceux-ci sont gérés par l’énumération StoryEvent. Utilisez le modèle suivant pour créer une référence statique unique à cette nouvelle valeur :</p>
+<pre><code class="lang-c#">public static readonly StoryEvent MyEvent = GuidManager.GetEnumValue&lt;StoryEvent&gt;(MyPlugin.guid, &quot;MyNewStoryEvent&quot;);
+</code></pre><p>GuidManager a besoin du GUID de votre plugin ainsi que d’un nom lisible pour la valeur à créer (le GUID évite les conflits si plusieurs mods tentent de créer une valeur portant le même nom).</p>
+<p>Pour récupérer une valeur créée par un autre mod (par exemple, pour créer une carte utilisant une capacité de ce mod), suivez exactement le même modèle. Il vous suffit de connaître le GUID du plugin auquel appartient ce mod :</p>
+<pre><code class="lang-c#">public static readonly Ability OtherAbility = GuidManager.GetEnumValue&lt;Ability&gt;(&quot;other.mod.plugin.guid&quot;, &quot;Ability Name&quot;);
+</code></pre><p>Toutes ces valeurs sont enregistrées dans la sauvegarde modifiée.</p>
+<h3 id="custom-game-save-data">Données de sauvegarde personnalisées</h3>
+<p>Si votre mod doit enregistrer des données, utilisez la classe ModdedSaveManager. Elle donne accès à deux espaces de sauvegarde supplémentaires : « SaveData » (conservé d’une partie à l’autre) et « RunState » (réinitialisé à chaque partie). Vous devez fournir le GUID du plugin de votre mod et une clé de votre choix pour chaque propriété à enregistrer.</p>
+<p>Le plus simple est d’encapsuler ces méthodes d’aide dans des propriétés statiques, comme ceci :</p>
+<pre><code class="lang-c#">public static int NumberOfItems
+{
+    get { return ModdedSaveManager.SaveData.GetValueAsInt(Plugin.PluginGuid, &quot;NumberOfItems&quot;); }
+    set { ModdedSaveManager.SaveData.SetValue(Plugin.PluginGuid, &quot;NumberOfItems&quot;, value); }
+}
+</code></pre><p>Ainsi, la propriété statique « NumberOfItems » est automatiquement synchronisée avec le fichier de sauvegarde.</p>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+              </div>
+          
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+              <h5>Dans cet article</h5>
+              <div></div>
+              <!-- <p><a class="back-to-top" href="#top">Retour en haut</a><p> -->
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Retour en haut</a>
+            </span>
+            <div class="pull-left">
+              
+              <span>Généré par <strong>DocFX</strong></span>
+            </div>
+            <div class="toggle-mode pull-right visible-sm visible-xs">
+              <div class="icon">
+                <i aria-hidden="true">☀</i>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="switch-style-m">
+                <span class="slider round"></span>
+              </label>
+              <div class="icon">
+                <i aria-hidden="true">☾</i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>
